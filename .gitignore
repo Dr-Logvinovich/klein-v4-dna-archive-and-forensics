@@ -1,7 +1,5 @@
 __pycache__/
 *.py[cod]
 .DS_Store
-data_covid_origin/
-data_onco/
 *.part
 *.tmp
