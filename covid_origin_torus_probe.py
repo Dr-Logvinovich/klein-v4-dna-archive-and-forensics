@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-COVID-ORIGIN TORUS FORENSIC AUDIT ENGINE — v1.3.0
+COVID-ORIGIN TORUS FORENSIC AUDIT ENGINE — v1.3.1
 Zero-RNG, Zero-Parameter (p = 0) Klein V_4, Cave-Sarbecovirus Mosaic, BsaI/BsmBI
-Endonuclease, PRRAR/CGG-CGG & Human ENaC-alpha/MSH3 Forensic Audit importing hiv_torus_engine.py.
+Endonuclease, PRRAR/CGG-CGG & Human ENaC-alpha/MSH3 Forensic Audit importing toric_v4_core.py.
 
 Tracks (Zero-RNG, p = 0):
   V0  : 32/32 exact algebraic, combinatorial & forensic self-tests
@@ -356,7 +356,7 @@ def homologous_bsai_bsmbi_audit(seq_map, nt_map, sp_map, target_key="SARS2_Wuhan
                 cave_6s.append((ck, c6))
                 if c6 in site_set: n_exact += 1
         non_site_6s = [c6 for _, c6 in cave_6s if c6 not in site_set]
-        anc_non = max(set(non_site_6s), key=non_site_6s.count) if non_site_6s else None
+        anc_non = max(sorted(set(non_site_6s)), key=lambda x: (non_site_6s.count(x), x)) if non_site_6s else None
         cls_syn, n_nt, n_aa = _check_site_coding_syn(s2, pos0, anc_non, orf_bounds) if anc_non else ("ANCESTRAL_ALL", 0, 0)
         status = "ANCESTRAL_INHERITED" if n_exact >= 2 else ("SHARED_1_CAVE" if n_exact == 1 else "NOVEL_SARS2_GAIN")
         present_rows.append({"pos_1": pos0 + 1, "enzyme": enz, "motif": obs6, "status": status,
@@ -377,7 +377,7 @@ def homologous_bsai_bsmbi_audit(seq_map, nt_map, sp_map, target_key="SARS2_Wuhan
     lost_rows = []
     for s2_p0, info in sorted(lost_cand.items()):
         if len(info["caves"]) < 2: continue
-        anc6 = max(set(info["cave_6s"]), key=info["cave_6s"].count)
+        anc6 = max(sorted(set(info["cave_6s"])), key=lambda x: (info["cave_6s"].count(x), x))
         cls_syn, n_nt, n_aa = _check_site_coding_syn(s2, s2_p0, anc6, orf_bounds)
         lost_rows.append({"pos_1": s2_p0 + 1, "enzyme": info["enz"], "ancestral_cave_motif": anc6,
                           "sars2_motif": info["s2_6"], "caves_having_site": f"{len(info['caves'])}/6",
@@ -503,8 +503,8 @@ def polarize_coding_branch(target_cds, ref_cds_list):
                 c_r = r_cds[3*best[2]:3*best[2]+3]
                 if len(c_r) == 3 and all(ch in "ACGT" for ch in c_r): rcods.append(c_r)
         if len(rcods) < max(1, (len(ref_cds_list) + 1) // 2): continue
-        anc = max(set(rcods), key=rcods.count)
-        if len(ref_cds_list) >= 2 and rcods.count(anc) < 2: continue
+        anc = max(sorted(set(rcods)), key=lambda c: (rcods.count(c), c))
+        if 2 * rcods.count(anc) <= len(rcods): continue
         if anc == tc: continue
         df = [(p, anc[p], tc[p]) for p in range(3) if anc[p] != tc[p]]
         if len(df) != 1: continue
@@ -829,7 +829,8 @@ def self_test_covid_origin():
     c_anc = "ATG" + "CCCGGG"*4 + "GCTTTC"*30 + "GCT" + "AAAGAA"*30
     c_der = "ATG" + "CCCGGG"*4 + "GCTTTT"*10 + "GCTTTC"*20 + "TCT" + "AAAGAA"*30
     bp_t = polarize_coding_branch(c_der, [c_anc, c_anc])
-    assert bp_t["n_syn"] == 10 and bp_t["n_mis"] == 1 and bp_t["n_CT"] == 10 and bp_t["ch12"]["C>T"] == 10 and bp_t["mean_dSW"] < -0.9; passed += 1
+    bp_tie = polarize_coding_branch(c_der, [c_anc, c_anc, c_der, c_der])
+    assert bp_t["n_syn"] == 10 and bp_t["n_mis"] == 1 and bp_t["n_CT"] == 10 and bp_t["ch12"]["C>T"] == 10 and bp_t["mean_dSW"] < -0.9 and bp_tie["n_syn"] == 0 and bp_tie["n_mis"] == 0; passed += 1
     sk_t = scan_12mer_thermodynamic_skyscraper("ATAT"*200 + "CTCCTCGGCGGG" + "ATAT"*200, {"cds": "ATAT"*50 + "CTCCTCGGCGGG" + "ATAT"*50})
     assert sk_t["whole_genome"]["n_gc83_and_cpg2"] == 1 and sk_t["spike"]["n_windows_with_CGGCGG"] >= 1; passed += 1
     cmp_t = compare_fcs_vs_natural_loops({"SARS2_WuhanHu1": {"aa": "A"*10 + "PRRAR" + "A"*10, "cds": "ATT"*10 + "CCTCGGCGGGCA" + "ATT"*10}})
@@ -880,7 +881,7 @@ def generate_covid_origin_figure(payload, out_dir, dpi=300):
                    marker="*" if grp=="Target_SARS2" else ("D" if grp=="Lab_Clone" else "o"),
                    color=gcol[grp], edgecolor="#111", lw=0.7, alpha=0.92, label=f"{grp} (n={len(pts)})", zorder=5 if grp=="Target_SARS2" else 3)
     ann_off_a = {
-        "SARS2_WuhanHu1": (9, 5), "Lab_icSARS2_Clone": (9, -11), "Cave_Laos_BANAL52": (7, 4),
+        "SARS2_WuhanHu1": (9, 5), "Lab_icSARS2_Clone": (9, -11), "Cave_Laos_BANAL52": (8, 7),
         "Mine_Yunnan_RaTG13": (-42, -12), "Cave_Yunnan_RpYN06": (7, -6),
         "Pangolin_GD_MP789": (7, -4), "Lab_WIV1_MA15": (7, 4),
     }
@@ -1076,10 +1077,10 @@ def generate_covid_origin_figure_v3(payload, out_dir, dpi=300):
         ax.plot(rx, [r["sars2_gc_pct"] for r in v13a], "o-", color="#d62728", lw=2.2, ms=7, label="SARS-CoV-2 GC%")
         ax.plot(rx, [r["banal52_gc_pct"] for r in v13a], "s--", color="#2ca02c", lw=2.0, ms=6, label="Wild Laos BANAL-52 GC%")
         for xi, r in enumerate(v13a):
-            ax.annotate(f"{r['sars2_gc_pct']:.1f}%\n(CpG {r['sars2_cpg_pct']:.1f}%)", (xi, r["sars2_gc_pct"]), xytext=(0, 8), textcoords="offset points", ha="center", fontsize=6.5, fontweight="bold", color="#b01010")
+            ax.annotate(f"{r['sars2_gc_pct']:.1f}%\n(CpG {r['sars2_cpg_pct']:.1f}%)", (xi, r["sars2_gc_pct"]), xytext=(-10 if xi == len(v13a) - 1 else 0, 8), textcoords="offset points", ha="center", fontsize=6.5, fontweight="bold", color="#b01010")
             ax.annotate(f"{r['banal52_gc_pct']:.1f}%", (xi, r["banal52_gc_pct"]), xytext=(0, -13), textcoords="offset points", ha="center", fontsize=6.5, fontweight="bold", color="#1b781b")
         ax.set_xticks(rx); ax.set_xticklabels([r["label"] for r in v13a], fontsize=7.6, fontweight="bold")
-        ax.set_ylim(22, 102)
+        ax.set_xlim(-0.35, len(v13a) - 0.50); ax.set_ylim(22, 102)
     ax.set_ylabel("Local Window GC Content (%)")
     ax.set_title("B. Track V13A — Razor-Sharp 12-nt Localization (Wild Cave Flanks Already Indistinguishable at 100–300 nt!)")
     ax.legend(fontsize=7.8, loc="upper right", framealpha=0.94); ax.grid(True, ls=":", alpha=0.35)
@@ -1250,7 +1251,7 @@ def run_pipeline(args):
     print(f"  Wild sarbecoviruses equally/more evenly spaced than SARS-CoV-2: {n_wild_tighter} / {len(wild_rf)} (empirical tail = {(n_wild_tighter+1)/(len(wild_rf)+1):.3f}).")
     if "Lab_icSARS2_Clone" in seq_map:
         ic_rf = next(r for r in v3_rows if r["key"] == "Lab_icSARS2_Clone")
-        print(f"  [CONFIRMED LAB CLONE icSARS-CoV-2 (MT461669.1)]: BsaI+BsmBI={ic_rf['n_BsaI_BsmBI']} sites, BglI={ic_rf['n_BglI']} sites (see Track V9 for exact nt-level engineered silent markers!).")
+        print(f"  [CONFIRMED LAB CLONE icSARS-CoV-2 (MT461669.1)]: BsaI+BsmBI={ic_rf['n_BsaI_BsmBI']} sites, BglI={ic_rf['n_BglI']} sites (see Track V9: 3 natural USA-WA1/2020 Lineage-A SNPs + 15,102 T>A SYN!).")
 
     print("\n" + "="*126 + "\n[TRACK V4] CANONICAL SPIKE (1273 aa), S1/S2 FURIN SITE (PRRAR), CGG-CGG & 6 ACE2 CONTACTS\n" + "="*126)
     v4_rows, sp_map = [], {}

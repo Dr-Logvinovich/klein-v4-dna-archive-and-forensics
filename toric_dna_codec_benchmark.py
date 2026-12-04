@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 ================================================================================
-SELF-CLOCKING TORIC V_4 DNA ARCHIVE — ZERO-RNG BENCHMARK ENGINE v3.4.0
+SELF-CLOCKING TORIC V_4 DNA ARCHIVE — ZERO-RNG BENCHMARK ENGINE v3.4.1
 File: toric_dna_codec_benchmark.py
 ================================================================================
 Clean-Room, Self-Bootstrapping, Zero-RNG benchmark & mathematical proof suite
@@ -21,7 +21,7 @@ aging tissue) and 60 real Human RefSeq genes:
   9.  Toric_V4_Golay23          : 1-clone CRC-32 + Perfect Golay[23,12,7] (t=3; Duplex 2t+e<=6) -> Toric V_4
   10. Toric_V4_BCH63_24         : 1-clone CRC-32 + Primitive BCH[63,24,15] (t=7; Duplex 2t+e<=14, Iso-DNA)
 
-Key v3.4.0 Duplex Mirror & Mathematical Upgrades:
+Key v3.4.1 Duplex Mirror & Mathematical Upgrades:
   * Theorem C1d Sharpness & Mirror Self-Duality: Proves RC(L_armor^(2)) = L_armor^(2)
     (automatic Watson & Crick simultaneous armor) and proves MaxRun=1 is impossible
     even with infinite lookahead, making MaxRun<=2 (15-state SCC, C=1.6462 bits/nt)
@@ -1859,7 +1859,7 @@ def generate_v340_figures(aud_prose, reg_prose, c5_rows, c6_res, n_bits_huff, ou
         ("Std 2-bit\nHamming (t=1)",   n_bits_huff / aud_prose["Std2bit_Whitened_Hamming"]["len_bp"],  cpg["mu50_Std2bit_Hamming_Int_FrechetUB"], (12, 8)),
         ("Std 2-bit\nGolay (t=3)",     n_bits_huff / aud_prose["Std2bit_Whitened_Golay23"]["len_bp"],  cpg["mu50_Std2bit_Golay23_Int_FrechetUB"], (12, -10)),
         ("Std 2-bit\nBCH[31,11] (t=5)",n_bits_huff / aud_prose["Std2bit_Whitened_BCH31_11"]["len_bp"], cpg["mu50_Std2bit_BCH31_11_Int_FrechetUB"],(8, -28)),
-        ("Std 2-bit\nBCH[31,6] (t=7)", n_bits_huff / aud_prose["Std2bit_Whitened_BCH31_6"]["len_bp"],  cpg["mu50_Std2bit_BCH31_6_Int_FrechetUB"], (-64, -22)),
+        ("Std 2-bit\nBCH[31,6] (t=7)", n_bits_huff / aud_prose["Std2bit_Whitened_BCH31_6"]["len_bp"],  cpg["mu50_Std2bit_BCH31_6_Int_FrechetUB"], (-42, -24)),
     ]
     std_sep_y = [
         cpg["mu50_Std2bit_Raw"], cpg["mu50_Std2bit_Hamming_Sep_FrechetUB"],
@@ -1888,7 +1888,7 @@ def generate_v340_figures(aud_prose, reg_prose, c5_rows, c6_res, n_bits_huff, ou
     ax.scatter(dc_r, cpg["mu50_DNA_CODEC_2c"], s=105, marker="s", color="#d62728", edgecolor="#111", lw=0.8, zorder=6)
     ax.annotate("DNA CODEC\n(4 clones)", (dc_r, cpg["mu50_DNA_CODEC_2c"]), xytext=(10, -4), textcoords="offset points", fontsize=7.1, fontweight="bold", color="#b00")
 
-    ax.set_yscale("log"); ax.set_xlim(0.14, 2.25); ax.set_ylim(7e-5, 6.5e-1)
+    ax.set_yscale("log"); ax.set_xlim(0.08, 2.25); ax.set_ylim(7e-5, 6.5e-1)
     ax.set_xlabel("Effective Storage Density (Compressed Bits / Total Synthesized bp)")
     ax.set_ylabel(r"Exact CTMC Half-Life $\mu_{50}$ (CpG-Clock Aging Regime)")
     ax.set_title(r"B. Rate–Lifetime Pareto Frontier (Strict High-Durability Dominance over Interleaved $t=7$ BCH)")
