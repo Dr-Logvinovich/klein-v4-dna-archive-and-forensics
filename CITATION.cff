@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software or manuscript, please cite it as below."
+title: "Klein V4 Symmetry on the Double-Stranded Codon Torus: Self-Clocking Error-Correcting DNA Archives and Zero-RNG Forensic Decomposition of SARS-CoV-2"
+version: "1.0.0"
+date-released: "2026-12-04"
+license: MIT
+repository-code: "https://github.com/Dr-Logvinovich/klein-v4-dna-archive-and-forensics"
+authors:
+  - family-names: Logvinovich
+    given-names: Victor
+    email: "lomakez@icloud.com"
+    orcid: "https://orcid.org/0009-0007-2040-6955"
+    affiliation: "Master of Physical and Mathematical Sciences, Researcher in Pedagogical Sciences (Mathematics), Kobrin, Belarus"
+  - family-names: Perez
+    given-names: Jean-Claude
+    email: "jeanclaudeperez2@gmail.com"
+    orcid: "https://orcid.org/0000-0001-6446-2042"
+    affiliation: "PhD in Mathematics and Computer Science, Retired IBM AI European Research Centre, Montpellier; Luc Montagnier Foundation"
+keywords:
+  - Klein four-group
+  - codon torus
+  - DNA data storage
+  - self-clocking error-correcting codes
+  - SARS-CoV-2 forensic genomics
+  - zero-RNG reproducible computation
