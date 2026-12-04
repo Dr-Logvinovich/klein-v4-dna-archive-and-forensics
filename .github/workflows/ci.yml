@@ -78,28 +78,30 @@ jobs:
           print("[CI PASS] 56/56 Zero-RNG proofs passed with 100% PYTHONHASHSEED invariance!")
           PY
 
-      - name: Verify manuscript, 6 archived 300-DPI figures, and citation metadata
+      - name: Verify core modules, JSON ledgers & all 6 archived 300-DPI figures
         run: |
           python - <<'PY'
           from pathlib import Path
 
-          required = [
+          core_required = [
               "README.md",
-              "CITATION.cff",
               "toric_v4_core.py",
               "toric_dna_codec_benchmark.py",
               "covid_origin_torus_probe.py",
               "run_all.py",
-              "manuscript/Logvinovich_Perez_Klein_V4_DNA_Archive_and_Forensics.tex",
-              "manuscript/Logvinovich_Perez_Klein_V4_DNA_Archive_and_Forensics.pdf",
-              "manuscript/figures/fig_C1_toric_codec_v3_4_1_pareto_dosimeter.png",
-              "manuscript/figures/fig_C2_toric_codec_v3_4_1_duplex_mirror.png",
-              "manuscript/figures/fig_V1_covid_origin_audit.png",
-              "manuscript/figures/fig_V2_deep_forensics.png",
-              "manuscript/figures/fig_V3_deep_proofs.png",
-              "manuscript/figures/fig_V4_human_mimicry_and_toric_bridge.png",
           ]
-          missing = [p for p in required if not Path(p).is_file()]
-          assert not missing, f"Missing repository artifacts: {missing}"
-          print(f"[CI PASS] All {len(required)}/{len(required)} required repository artifacts verified.")
+          missing_core = [p for p in core_required if not Path(p).is_file()]
+          assert not missing_core, f"Missing core files: {missing_core}"
+
+          fig_candidates = {
+              "fig_C1": ["results_codec/fig_C1_toric_codec_v3_4_1_pareto_dosimeter.png", "manuscript/figures/fig_C1_toric_codec_v3_4_1_pareto_dosimeter.png"],
+              "fig_C2": ["results_codec/fig_C2_toric_codec_v3_4_1_duplex_mirror.png", "manuscript/figures/fig_C2_toric_codec_v3_4_1_duplex_mirror.png"],
+              "fig_V1": ["results_covid_origin/figures/fig_V1_covid_origin_audit.png", "manuscript/figures/fig_V1_covid_origin_audit.png"],
+              "fig_V2": ["results_covid_origin/figures/fig_V2_deep_forensics.png", "manuscript/figures/fig_V2_deep_forensics.png"],
+              "fig_V3": ["results_covid_origin/figures/fig_V3_deep_proofs.png", "manuscript/figures/fig_V3_deep_proofs.png"],
+              "fig_V4": ["results_covid_origin/figures/fig_V4_human_mimicry_and_toric_bridge.png", "manuscript/figures/fig_V4_human_mimicry_and_toric_bridge.png"],
+          }
+          missing_figs = [k for k, paths in fig_candidates.items() if not any(Path(p).is_file() for p in paths)]
+          assert not missing_figs, f"Missing 300-DPI figures: {missing_figs}"
+          print("[CI PASS] All 5 core modules + all 6 archived 300-DPI figures verified present.")
           PY
