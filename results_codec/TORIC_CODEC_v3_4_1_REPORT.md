@@ -1,6 +1,6 @@
 # Self-Clocking Toric $V_4$ DNA Archive — Zero-RNG Master Report (v3.4.1)
 
-> `2026-12-04T10:30:54Z` · `Zero-RNG = true` · Proofs: `24/24 PASS` · Hazard: `Exact CTMC (1 - exp(-mu*w))` · Script SHA-256: `96abbbafe1218c8c` · Live Data: `16` TCGA cohorts (`20,400` SNVs) + `60` Human RefSeq genes.
+> `2026-12-04T12:37:41Z` · `Zero-RNG = true` · Proofs: `24/24 PASS` · Hazard: `Exact CTMC (1 - exp(-mu*w))` · Script SHA-256: `a155c67c75d97a64` · Live Data: `16` TCGA cohorts (`20,400` SNVs) + `60` Human RefSeq genes.
 > **Theorem C1c (Causal Minimal Irreducible SCCs):** `RLL(3)` = `47` states ($C = 1.6845$ bits/nt); sharp causal threshold `RLL(6)` = `32` states $\to$ `0` at `RLL(7)`.
 > **Theorem C1d (Unimprovable Self-Dual Armor, Zero Stuffing, MaxRun<=2):** `15`-state irreducible SCC ($C = 1.6462 = 1.0000 + 0.6462$ bits/nt); $\mathrm{RC}(\mathcal{L}) = \mathcal{L}$; `MaxRun=1` proved impossible.
 > **Theorems C3a–c (Mirror Duplex):** Primer-free Crick orientation (`1 XOR rev(u)` + CRC-32), 4+4+8 duplex steric-erasure doubling ($2t+e\le d_{\min}-1$), and reference-free 12-channel TC-NER strand bias.
