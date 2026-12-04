@@ -115,7 +115,7 @@ COVID-ORIGIN TORUS FORENSIC AUDIT ENGINE v1.3.1 (Zero-RNG, p = 0)
 
   [BsaI/BsmBI SPACING AUDIT]: SARS-CoV-2 has 6 fragments, MaxFrag=25.3% (Random Exp=40.8%, Delta=-15.5%, CV=0.53).
   Wild sarbecoviruses equally/more evenly spaced than SARS-CoV-2: 0 / 18 (empirical tail = 0.053).
-  [CONFIRMED LAB CLONE icSARS-CoV-2 (MT461669.1)]: BsaI+BsmBI=5 sites, BglI=1 sites (see Track V9 for exact nt-level engineered silent markers!).
+  [CONFIRMED LAB CLONE icSARS-CoV-2 (MT461669.1)]: BsaI+BsmBI=5 sites, BglI=1 sites (see Track V9: 3 natural USA-WA1/2020 Lineage-A SNPs + 15,102 T>A SYN!).
 
 ==============================================================================================================================
 [TRACK V4] CANONICAL SPIKE (1273 aa), S1/S2 FURIN SITE (PRRAR), CGG-CGG & 6 ACE2 CONTACTS
@@ -208,9 +208,9 @@ COVID-ORIGIN TORUS FORENSIC AUDIT ENGINE v1.3.1 (Zero-RNG, p = 0)
 ==============================================================================================================================
   Branch               | ORF1ab Syn/Mis 1ab N/S  C>T/G>A  G>T/C>A     dSW | Spike Syn/Mis Spk N/S  C>T/T>C
   --------------------------------------------------------------------------------------------------------------------
-  SARS2_WuhanHu1       |    423/36        0.085    4.68x    1.29x  -0.048 |   152/11        0.072    1.02x
-  Laos_BANAL52         |    351/37        0.105    3.66x    2.50x  -0.054 |    90/9         0.100    0.64x
-  Yunnan_RaTG13        |    568/62        0.109    3.47x    1.27x  -0.060 |   167/12        0.072    0.89x
+  SARS2_WuhanHu1       |    287/25        0.087    4.71x    1.00x  +0.000 |   111/6         0.054    0.85x
+  Laos_BANAL52         |    232/31        0.134    2.83x    4.50x  +0.000 |    55/4         0.073    0.52x
+  Yunnan_RaTG13        |    435/55        0.126    2.87x    1.12x  -0.004 |   123/8         0.065    0.71x
   Lab_MA15 (vs Tor2)   |      2/5         2.500    4.00x    0.00x  -0.143 |     1/2         2.000    0.00x
 
 ==============================================================================================================================
@@ -307,14 +307,14 @@ COVID-ORIGIN TORUS FORENSIC AUDIT ENGINE v1.3.1 (Zero-RNG, p = 0)
   [PRO-NATURE #2] Natural Mosaic Structure : 61 mosaic switches across 9 wild cave lineages (vs ONLY 2 surgical cuts in confirmed lab chimera WIV1-MA15).
   [PRO-NATURE #3] Natural ACE2 Binding     : Exact canonical Spike (1273 aa) ACE2-6='LFQSNY' is 6/6 IDENTICAL to wild Laos caves BANAL-52/103 & Pangolin MP789.
   [PRO-NATURE #4] BsaI/BsmBI Cave Lineage  : 5/5 SARS-CoV-2 BsaI/BsmBI sites are ALREADY ANCESTRAL in wild cave bats (incl. 643-bp fragment 17329..17972 in RaTG13/BANAL116/247).
-  [PRO-NATURE #5] Natural Purifying Branch : ORF1ab/Spike N/S = 0.085/0.072 & C>T/G>A=4.68x — identical to wild caves, vs Lab MA15 N/S = 2.50/2.00!
+  [PRO-NATURE #5] Natural Purifying Branch : ORF1ab/Spike N/S = 0.087/0.054 & C>T/G>A=4.71x — identical to wild caves, vs Lab MA15 N/S = 2.50/2.00!
   [PRO-NATURE #6] Natural FCS in BetaCoVs  : 3/3 non-sarbeco Betacoronaviruses (MERS, HKU1, OC43) evolved S1/S2 furin sites naturally.
   [ANOMALY    #1] Unique Sarbeco PRRAR FCS : 0/18 wild Sarbecoviruses carry an S1/S2 furin site (0% in all 12 caves + 2 pangolins + 4 SARS-1); 0 exact 12/12 donors across ~1.5M bp.
   [ANOMALY    #2] Exact CGG-CGG & Skyscrpr : Spike has 0/40 CGG outside PRRAR vs 2/2 inside PRRAR (Exact Hypergeometric P = 1/C(42,2) = 1.16e-03; Wild-18 P = 6.87e-05); Genome 12-mer rank = 14/29,892 (0.0468%)!
   [ANOMALY    #3] BsaI/BsmBI Lost/Turnover : 3 ancestral cave sites lost (3 syn), spacing emp_p=0.053 vs 7-enzyme control (see Track V13B turnover vs BANAL-52/RaTG13).
 
 ==============================================================================================================================
-[ALL DONE in 55.4 s] Covid-Origin Forensic Audit v1.3.1 Sealed!
+[ALL DONE in 31.6 s] Covid-Origin Forensic Audit v1.3.1 Sealed!
   JSON   : /Volumes/Мои документы/covid/results_covid_origin/covid_origin_v1_3_1_results.json
   Report : /Volumes/Мои документы/covid/results_covid_origin/COVID_ORIGIN_MASTER_REPORT.md
   Fig V1 : /Volumes/Мои документы/covid/results_covid_origin/figures/fig_V1_covid_origin_audit.png

@@ -1,6 +1,6 @@
 # SARS-CoV-2 Forensic Origin Audit (v1.3.1, Zero-RNG, p = 0)
 
-> `2026-12-04T10:31:37Z` · Self-Tests: `32/32 PASS` · Canonical Spike: `1273 aa` · 25 Complete Betacoronaviruses.
+> `2026-12-04T12:37:59Z` · Self-Tests: `32/32 PASS` · Canonical Spike: `1273 aa` · 25 Complete Betacoronaviruses.
 
 ## Track V6A — Homologous Site-by-Site BsaI/BsmBI Lineage Audit
 
@@ -28,9 +28,9 @@
 
 | Branch | ORF1ab Syn/Mis | ORF1ab N/S | C>T/G>A | G>T/C>A | Spike Syn/Mis | Spike N/S |
 |---|---:|---:|---:|---:|---:|---:|
-| **SARS2_WuhanHu1** | 423/36 | 0.085 | 4.68x | 1.29x | 152/11 | 0.072 |
-| **Laos_BANAL52** | 351/37 | 0.105 | 3.66x | 2.50x | 90/9 | 0.100 |
-| **Yunnan_RaTG13** | 568/62 | 0.109 | 3.47x | 1.27x | 167/12 | 0.072 |
+| **SARS2_WuhanHu1** | 287/25 | 0.087 | 4.71x | 1.00x | 111/6 | 0.054 |
+| **Laos_BANAL52** | 232/31 | 0.134 | 2.83x | 4.50x | 55/4 | 0.073 |
+| **Yunnan_RaTG13** | 435/55 | 0.126 | 2.87x | 1.12x | 123/8 | 0.065 |
 | **Lab_MA15 (vs Tor2)** | 2/5 | 2.500 | 4.00x | 0.00x | 1/2 | 2.000 |
 
 ## Track V11B — PRRAR vs Natural BetaCoV Furin Sites & Wild Cave Loops
