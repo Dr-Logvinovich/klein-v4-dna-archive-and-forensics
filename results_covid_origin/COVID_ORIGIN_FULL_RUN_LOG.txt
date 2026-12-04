@@ -1,0 +1,324 @@
+==============================================================================================================================
+COVID-ORIGIN TORUS FORENSIC AUDIT ENGINE v1.3.1 (Zero-RNG, p = 0)
+==============================================================================================================================
+[COVID-ORIGIN SELF-TEST v1.3.1] Running 32 exact Zero-RNG algebraic & forensic checks...
+[PASS] 32/32 exact Zero-RNG Covid-Origin Forensic self-tests passed!
+
+==============================================================================================================================
+[TRACK V1] 25-GENOME LIVE NCBI CAVE SARBECOVIRUS, LAB-CLONE & NATURAL-FCS KLEIN V_4 ATLAS
+==============================================================================================================================
+  [OK]   SARS2_WuhanHu1       (NC_045512.2, Target_SARS2 ) | 29,903 bp | SARS-CoV-2 Wuhan-Hu-1 RefSeq (Dec 2019)
+  [OK]   Cave_Laos_BANAL52    (MZ937000.1 , Cave_SC2r_Bat) | 29,838 bp | Laos limestone cave R. malayanus (96.8% overall)
+  [OK]   Cave_Laos_BANAL103   (MZ937001.1 , Cave_SC2r_Bat) | 29,632 bp | Laos limestone cave R. pusillus (ACE2-binding)
+  [OK]   Cave_Laos_BANAL116   (MZ937002.1 , Cave_SC2r_Bat) | 29,437 bp | Laos limestone cave R. malayanus
+  [OK]   Cave_Laos_BANAL236   (MZ937003.2 , Cave_SC2r_Bat) | 29,844 bp | Laos limestone cave R. marshalli (infects human cell
+  [OK]   Cave_Laos_BANAL247   (MZ937004.1 , Cave_SC2r_Bat) | 29,645 bp | Laos limestone cave R. malayanus
+  [OK]   Mine_Yunnan_RaTG13   (MN996532.2 , Cave_SC2r_Bat) | 29,855 bp | Yunnan Mojiang mine R. affinis (2013; 96.1%)
+  [OK]   Cave_Yunnan_RpYN06   (MZ081381.1 , Cave_SC2r_Bat) | 29,793 bp | Yunnan cave R. pusillus (97.2% ORF1ab backbone)
+  [OK]   Cave_Yunnan_PrC31    (MW703458.1 , Cave_SC2r_Bat) | 29,765 bp | Yunnan cave R. blythi (2018; natural mosaic)
+  [OK]   Cave_Thai_RacCS203   (MW251308.1 , Cave_SC2r_Bat) | 29,832 bp | Thailand cave R. acuminatus (2020)
+  [OK]   Cave_Japan_Rco319    (LC556375.1 , Cave_SC2r_Bat) | 29,718 bp | Japan Iwate cave R. cornutus (2013)
+  [OK]   Cave_Zhej_ZC45       (MG772933.1 , Cave_SC2r_Bat) | 29,802 bp | Zhejiang R. pusillus (2017)
+  [OK]   Cave_Zhej_ZXC21      (MG772934.1 , Cave_SC2r_Bat) | 29,732 bp | Zhejiang R. pusillus (2015)
+  [OK]   Pangolin_GD_MP789    (MT121216.1 , Pangolin_SC2r) | 29,521 bp | Guangdong pangolin (2019; 6/6 ACE2 RBD match)
+  [OK]   Pangolin_GX_P5L      (MT040335.1 , Pangolin_SC2r) | 29,806 bp | Guangxi pangolin (2017)
+  [OK]   SARS1_Tor2           (NC_004718.3, SARS1_Clade  ) | 29,751 bp | SARS-CoV-1 Tor2 human RefSeq (2003)
+  [OK]   Cave_Yunnan_WIV1     (KF367457.1 , SARS1_Clade  ) | 30,309 bp | Yunnan Kunming cave R. sinicus WIV1 (2012)
+  [OK]   Cave_Yunnan_WIV16    (KT444582.1 , SARS1_Clade  ) | 30,290 bp | Yunnan cave R. sinicus WIV16 (2013)
+  [OK]   Cave_Yunnan_SHC014   (KC881005.1 , SARS1_Clade  ) | 29,787 bp | Yunnan cave R. sinicus RsSHC014 (2011)
+  [OK]   Lab_WIV1_MA15        (PZ810323.1 , Lab_Clone    ) | 29,723 bp | CONFIRMED LAB CHIMERA: WIV1-MA15 (Baric, dep. 2026)
+  [OK]   Lab_icSARS2_Clone    (MT461669.1 , Lab_Clone    ) | 29,903 bp | CONFIRMED LAB CLONE: icSARS-CoV-2 (Baric 2020)
+  [OK]   Lab_MA15_Adapted     (DQ497008.1 , Lab_Clone    ) | 29,727 bp | CONFIRMED LAB ADAPTED: SARS-CoV MA15 (2007)
+  [OK]   NatFCS_MERS_CoV      (NC_019843.3, Natural_FCS  ) | 30,119 bp | MERS-CoV RefSeq (natural S1/S2 FCS RSVR)
+  [OK]   NatFCS_HCoV_HKU1     (NC_006577.2, Natural_FCS  ) | 29,926 bp | Human CoV HKU1 RefSeq (natural FCS RRKRR)
+  [OK]   NatFCS_HCoV_OC43     (NC_006213.1, Natural_FCS  ) | 30,741 bp | Human CoV OC43 RefSeq (natural FCS RRSRR)
+
+  Genome               Group          | Len bp    GC% CpG O/E  PR2ok%  3600D% | cos(SARS2) cos(BAN52)
+  ------------------------------------------------------------------------------------------------------------
+  SARS2_WuhanHu1       Target_SARS2   | 29,903 37.97%   0.408   80.3%   29.0% |    +1.0000    +0.8782
+  Cave_Laos_BANAL52    Cave_SC2r_Bat  | 29,838 37.97%   0.403   79.5%   28.4% |    +0.8782    +1.0000
+  Cave_Laos_BANAL103   Cave_SC2r_Bat  | 29,632 38.07%   0.408   77.8%   28.4% |    +0.8724    +0.9161
+  Cave_Laos_BANAL116   Cave_SC2r_Bat  | 29,437 38.13%   0.413   83.5%   31.5% |    +0.8255    +0.8502
+  Cave_Laos_BANAL236   Cave_SC2r_Bat  | 29,844 38.04%   0.399   80.0%   29.7% |    +0.8635    +0.9308
+  Cave_Laos_BANAL247   Cave_SC2r_Bat  | 29,645 38.17%   0.419   83.6%   29.5% |    +0.8287    +0.8571
+  Mine_Yunnan_RaTG13   Cave_SC2r_Bat  | 29,855 38.03%   0.408   76.2%   28.8% |    +0.8502    +0.8324
+  Cave_Yunnan_RpYN06   Cave_SC2r_Bat  | 29,793 38.14%   0.416   78.3%   35.3% |    +0.8387    +0.8241
+  Cave_Yunnan_PrC31    Cave_SC2r_Bat  | 29,765 38.79%   0.442   77.9%   30.4% |    +0.7374    +0.7418
+  Cave_Thai_RacCS203   Cave_SC2r_Bat  | 29,832 38.27%   0.430   76.5%   24.0% |    +0.7494    +0.7185
+  Cave_Japan_Rco319    Cave_SC2r_Bat  | 29,718 40.22%   0.436   76.7%   24.2% |    +0.4622    +0.4662
+  Cave_Zhej_ZC45       Cave_SC2r_Bat  | 29,802 38.90%   0.448   82.3%   27.7% |    +0.6209    +0.6022
+  Cave_Zhej_ZXC21      Cave_SC2r_Bat  | 29,732 38.82%   0.450   79.5%   28.4% |    +0.6108    +0.5943
+  Pangolin_GD_MP789    Pangolin_SC2r  | 29,521 38.19%   0.391   74.4%   26.9% |    +0.6832    +0.6695
+  Pangolin_GX_P5L      Pangolin_SC2r  | 29,806 38.51%   0.417   75.1%   12.6% |    +0.5451    +0.5396
+  SARS1_Tor2           SARS1_Clade    | 29,751 40.76%   0.460   69.0%   11.5% |    +0.4544    +0.4639
+  Cave_Yunnan_WIV1     SARS1_Clade    | 30,309 40.77%   0.465   65.1%    9.9% |    +0.4850    +0.4660
+  Cave_Yunnan_WIV16    SARS1_Clade    | 30,290 40.90%   0.471   62.9%    5.4% |    +0.4712    +0.4699
+  Cave_Yunnan_SHC014   SARS1_Clade    | 29,787 40.91%   0.467   63.1%    8.6% |    +0.4715    +0.4582
+  Lab_WIV1_MA15        Lab_Clone      | 29,723 40.83%   0.467   71.5%   10.5% |    +0.4664    +0.4577
+  Lab_icSARS2_Clone    Lab_Clone      | 29,903 37.97%   0.408   80.3%   28.9% |    +0.9994    +0.8785
+  Lab_MA15_Adapted     Lab_Clone      | 29,727 40.80%   0.460   69.7%   11.7% |    +0.4548    +0.4657
+  NatFCS_MERS_CoV      Natural_FCS    | 30,119 41.24%   0.555   86.6%   20.5% |    +0.1086    +0.1200
+  NatFCS_HCoV_HKU1     Natural_FCS    | 29,926 32.06%   0.458   64.7%   47.1% |    +0.1926    +0.1678
+  NatFCS_HCoV_OC43     Natural_FCS    | 30,741 36.79%   0.481   76.3%   36.6% |    +0.1752    +0.1684
+
+==============================================================================================================================
+[TRACK V2] SLIDING-WINDOW 500-bp MOSAIC RECOMBINATION X-RAY: SARS-CoV-2 vs WILD CAVES & CONFIRMED LAB CHIMERA
+==============================================================================================================================
+  SARS-CoV-2 vs 14 Wild Cave/Pangolin Sarbecoviruses: 61 mosaic recombination switches across 118 windows!
+  Top Closest Wild Donors Across SARS-CoV-2 Genome (500-bp windows won):
+    Cave_Yunnan_RpYN06     :  27 / 118 windows ( 22.9%)
+    Cave_Laos_BANAL52      :  22 / 118 windows ( 18.6%)
+    Cave_Laos_BANAL247     :  17 / 118 windows ( 14.4%)
+    Cave_Laos_BANAL103     :  16 / 118 windows ( 13.6%)
+    Cave_Laos_BANAL236     :  14 / 118 windows ( 11.9%)
+    Mine_Yunnan_RaTG13     :  13 / 118 windows ( 11.0%)
+    Cave_Yunnan_PrC31      :   5 / 118 windows (  4.2%)
+    Cave_Thai_RacCS203     :   3 / 118 windows (  2.5%)
+  [CALIBRATION — CONFIRMED LAB CHIMERA WIV1-MA15 (PZ810323.1)]: ONLY 2 surgical switches ({'MA15_Backbone': 102, 'WIV1_Donor': 15})!
+  SARS-CoV-2 Spike RBD Region (22.5–23.5 kb) Closest Wild Matches:
+    22,251..22,750 bp : #1 Cave_Laos_BANAL52 (47.5%) | #2 Mine_Yunnan_RaTG13 (43.0%)
+    22,501..23,000 bp : #1 Cave_Laos_BANAL52 (53.5%) | #2 Cave_Laos_BANAL103 (52.9%)
+    22,751..23,250 bp : #1 Cave_Laos_BANAL52 (38.7%) | #2 Cave_Laos_BANAL103 (38.7%)
+    23,001..23,500 bp : #1 Cave_Laos_BANAL52 (42.8%) | #2 Cave_Laos_BANAL103 (39.7%)
+    23,251..23,750 bp : #1 Cave_Laos_BANAL52 (50.2%) | #2 Cave_Laos_BANAL236 (50.2%)
+
+==============================================================================================================================
+[TRACK V3] BsaI / BsmBI & BglI ENDONUCLEASE FINGERPRINT (SARS-CoV-2 vs 12 CAVE BATS vs 3 CONFIRMED LAB CLONES)
+==============================================================================================================================
+  Genome               Group          | BsaI BsmBI Sum Frags | MaxFrag% RandExp%  Delta%    CV | BglI Overhangs
+  ----------------------------------------------------------------------------------------------------------------
+  SARS2_WuhanHu1       Target_SARS2   |    2     3   5     6 |    25.3%    40.8%  -15.5%  0.53 |    1       5/5
+  Cave_Laos_BANAL52    Cave_SC2r_Bat  |    2     2   4     5 |    61.1%    45.7%  +15.5%  1.11 |    1       4/4
+  Cave_Laos_BANAL103   Cave_SC2r_Bat  |    3     2   5     6 |    35.9%    40.8%   -4.9%  0.76 |    1       5/5
+  Cave_Laos_BANAL116   Cave_SC2r_Bat  |    6     3   9    10 |    32.3%    29.3%   +3.0%  0.96 |    2       8/9
+  Cave_Laos_BANAL236   Cave_SC2r_Bat  |    4     2   6     7 |    35.7%    37.0%   -1.4%  0.91 |    1       6/6
+  Cave_Laos_BANAL247   Cave_SC2r_Bat  |    6     2   8     9 |    32.7%    31.4%   +1.3%  0.95 |    2       7/8
+  Mine_Yunnan_RaTG13   Cave_SC2r_Bat  |    3     3   6     7 |    35.0%    37.0%   -2.1%  0.75 |    1       6/6
+  Cave_Yunnan_RpYN06   Cave_SC2r_Bat  |    4     4   8     9 |    27.6%    31.4%   -3.8%  0.65 |    1       8/8
+  Cave_Yunnan_PrC31    Cave_SC2r_Bat  |    6     1   7     8 |    32.6%    34.0%   -1.4%  0.94 |    1       7/7
+  Cave_Thai_RacCS203   Cave_SC2r_Bat  |    3     4   7     8 |    25.2%    34.0%   -8.8%  0.60 |    2       7/7
+  Cave_Japan_Rco319    Cave_SC2r_Bat  |    4     6  10    11 |    17.0%    27.5%  -10.5%  0.48 |    1     10/10
+  Cave_Zhej_ZC45       Cave_SC2r_Bat  |    9     5  14    15 |    20.5%    22.1%   -1.6%  0.88 |    1     12/14
+  Cave_Zhej_ZXC21      Cave_SC2r_Bat  |    9     5  14    15 |    20.5%    22.1%   -1.7%  0.94 |    2     12/14
+  Pangolin_GD_MP789    Pangolin_SC2r  |    6     3   9    10 |    24.9%    29.3%   -4.3%  0.82 |    2       8/9
+  Pangolin_GX_P5L      Pangolin_SC2r  |    5     3   8     9 |    25.8%    31.4%   -5.7%  0.55 |    1       8/8
+  SARS1_Tor2           SARS1_Clade    |    6     6  12    13 |    24.1%    24.5%   -0.3%  0.86 |    3     12/12
+  Cave_Yunnan_WIV1     SARS1_Clade    |    5     6  11    12 |    22.6%    25.9%   -3.3%  0.75 |    4     11/11
+  Cave_Yunnan_WIV16    SARS1_Clade    |    7     5  12    13 |    22.6%    24.5%   -1.9%  0.82 |    5     12/12
+  Cave_Yunnan_SHC014   SARS1_Clade    |    5     5  10    11 |    27.2%    27.5%   -0.3%  0.82 |    3     10/10
+  Lab_WIV1_MA15        Lab_Clone      |    6     7  13    14 |    18.2%    23.2%   -5.0%  0.76 |    5     13/13
+  Lab_icSARS2_Clone    Lab_Clone      |    2     3   5     6 |    25.3%    40.8%  -15.5%  0.53 |    1       5/5
+  Lab_MA15_Adapted     Lab_Clone      |    6     6  12    13 |    24.2%    24.5%   -0.3%  0.86 |    3     12/12
+  NatFCS_MERS_CoV      Natural_FCS    |    5     3   8     9 |    33.2%    31.4%   +1.8%  1.02 |    3       8/8
+  NatFCS_HCoV_HKU1     Natural_FCS    |    3     1   4     5 |    86.6%    45.7%  +40.9%  1.67 |    0       4/4
+  NatFCS_HCoV_OC43     Natural_FCS    |    5     3   8     9 |    31.5%    31.4%   +0.1%  0.83 |    0       8/8
+
+  [BsaI/BsmBI SPACING AUDIT]: SARS-CoV-2 has 6 fragments, MaxFrag=25.3% (Random Exp=40.8%, Delta=-15.5%, CV=0.53).
+  Wild sarbecoviruses equally/more evenly spaced than SARS-CoV-2: 0 / 18 (empirical tail = 0.053).
+  [CONFIRMED LAB CLONE icSARS-CoV-2 (MT461669.1)]: BsaI+BsmBI=5 sites, BglI=1 sites (see Track V9 for exact nt-level engineered silent markers!).
+
+==============================================================================================================================
+[TRACK V4] CANONICAL SPIKE (1273 aa), S1/S2 FURIN SITE (PRRAR), CGG-CGG & 6 ACE2 CONTACTS
+==============================================================================================================================
+  Genome               Group          |   AA PRRAR    FCS CGG2 |  CGG/Arg OutPRR  CGG% | ACE2-6 | S1/S2 Junction
+  --------------------------------------------------------------------------------------------------------------------------
+  SARS2_WuhanHu1       Target_SARS2   | 1273   YES   RRAR  YES |  2/42     0/40   4.8% | LFQSNY | ASYQTQTNSPRRARSVASQSIIAY
+  Cave_Laos_BANAL52    Cave_SC2r_Bat  | 1269    NO   NONE   NO |  0/40     0/40   0.0% | LFQSNY | ASYQTQTNSRSVASQSIIAY
+  Cave_Laos_BANAL103   Cave_SC2r_Bat  | 1265    NO   NONE   NO |  0/40     0/40   0.0% | LFQSNY | ASYQTQTNSRSVASQSIIAY
+  Cave_Laos_BANAL116   Cave_SC2r_Bat  | 1227    NO   NONE   NO |  1/39     1/39   2.6% | ?????? | ASYNSPAARVGTNSIIAY
+  Cave_Laos_BANAL236   Cave_SC2r_Bat  | 1265    NO   NONE   NO |  0/40     0/40   0.0% | LFKSNY | ASYQTQTNSRSVASQSIIAY
+  Cave_Laos_BANAL247   Cave_SC2r_Bat  | 1227    NO   NONE   NO |  1/39     1/39   2.6% | ?????? | ASYNSPAARVGTNSIIAY
+  Mine_Yunnan_RaTG13   Cave_SC2r_Bat  | 1269    NO   NONE   NO |  0/39     0/39   0.0% | ?LYRDH | ASYQTQTNSRSVASQSIIAY
+  Cave_Yunnan_RpYN06   Cave_SC2r_Bat  | 1246    NO   NONE   NO |  1/40     1/40   2.5% | ?????? | ASYHAASILRSTSQKAIVAYT
+  Cave_Yunnan_PrC31    Cave_SC2r_Bat  | 1246    NO   NONE   NO |  0/40     0/40   0.0% | ?????? | ASYHTAPILRSTSQKAIVAYT
+  Cave_Thai_RacCS203   Cave_SC2r_Bat  | 1227    NO   NONE   NO |  1/39     1/39   2.6% | ?????? | ASYNSPVARVGTNSIIAY
+  Cave_Japan_Rco319    Cave_SC2r_Bat  | 1235    NO   NONE   NO |  1/40     1/40   2.5% | ?????? | AEHVNNSYDCDIPIGAGICATYHTPSML
+  Cave_Zhej_ZC45       Cave_SC2r_Bat  | 1246    NO   NONE   NO |  0/41     0/41   0.0% | ?????? | ASYHTASILRSTSQKAIVAYT
+  Cave_Zhej_ZXC21      Cave_SC2r_Bat  | 1245    NO   NONE   NO |  0/41     0/41   0.0% | ?????? | ASYHTASILRSTGQKAIVAYT
+  Pangolin_GD_MP789    Pangolin_SC2r  | 1265    NO   NONE   NO |  0/40     0/40   0.0% | LFQSNY | ASYQTQTNSRSVSSQAIIAYT
+  Pangolin_GX_P5L      Pangolin_SC2r  | 1267    NO   NONE   NO |  0/41     0/41   0.0% | LL???? | ASYHSMSSFRSVNQRSIIAY
+  SARS1_Tor2           SARS1_Clade    | 1255    NO   NONE   NO |  1/39     1/39   2.6% | YLLNTY | ASYHTVSLLRSTSQKSIVAY
+  Cave_Yunnan_WIV1     SARS1_Clade    | 1256    NO   NONE   NO |  0/42     0/42   0.0% | SF???? | ASYHTVSSLRSTSQKSIVAY
+  Cave_Yunnan_WIV16    SARS1_Clade    | 1255    NO   NONE   NO |  0/41     0/41   0.0% | SF???? | ASYHTVSSLRSTSQKSIVAY
+  Cave_Yunnan_SHC014   SARS1_Clade    | 1256    NO   NONE   NO |  0/43     0/43   0.0% | ?????? | ASYHTVSSLRSTSQKSIVAY
+  Lab_WIV1_MA15        Lab_Clone      | 1256    NO   NONE   NO |  0/42     0/42   0.0% | SF???? | ASYHTVSSLRSTSQKSIVAY
+  Lab_icSARS2_Clone    Lab_Clone      | 1273   YES   RRAR  YES |  2/42     0/40   4.8% | LFQSNY | ASYQTQTNSPRRARSVASQSIIAY
+  Lab_MA15_Adapted     Lab_Clone      | 1255    NO   NONE   NO |  1/39     1/39   2.6% | YLLNTY | ASYHTVSLLRSTSQKSIVAY
+  NatFCS_MERS_CoV      Natural_FCS    | 1353    NO   RSVR   NO |  2/44     2/44   4.5% | ?????? | LPDTPSTLTPRSVRSVPGEMRLAS
+  NatFCS_HCoV_HKU1     Natural_FCS    | 1356    NO   RRKR   NO |  0/36     0/36   0.0% | ?????? | DYNSPSSSSSRRKRRSISASYRFV
+  NatFCS_HCoV_OC43     Natural_FCS    | 1353    NO   RRSR   NO |  2/38     2/38   5.3% | ?????? | SGYCVDYSKNRRSRGAITTGYRFT
+
+==============================================================================================================================
+[TRACK V6A] HOMOLOGOUS SITE-BY-SITE BsaI/BsmBI LINEAGE AUDIT (INHERITED FROM CAVES vs NOVEL vs LOST)
+==============================================================================================================================
+  [A] All 5 BsaI/BsmBI Sites PRESENT in SARS-CoV-2:
+         Pos Enz    Motif   | Lineage Status       InCaves | AltCave Coding Effect  nt/aa
+      ------------------------------------------------------------------------------------
+       2,193 BsmBI  GAGACG  | ANCESTRAL_INHERITED      5/8 | GAGATG  SYN_SILENT     1nt/0aa
+       9,751 BsmBI  GAGACG  | ANCESTRAL_INHERITED      7/8 | AAGGCG  SYN_SILENT     2nt/0aa
+      17,329 BsmBI  GAGACG  | ANCESTRAL_INHERITED      4/8 | GAGACA  SYN_SILENT     1nt/0aa
+      17,972 BsaI   GAGACC  | ANCESTRAL_INHERITED      4/8 | GAGATC  SYN_SILENT     1nt/0aa
+      24,102 BsaI   GAGACC  | ANCESTRAL_INHERITED      3/8 | GAGATC  SYN_SILENT     1nt/0aa
+
+  [B] Ancestral Cave BsaI/BsmBI Sites LOST on SARS-CoV-2 Branch (>=2/6 close caves):
+         Pos Enz    AncCave -> SARS2   | InCaves | Loss Effect    nt/aa
+      ------------------------------------------------------------------------
+      10,444 BsaI   GAGACC  -> GAGGCC  |     6/6 | SYN_SILENT     1nt/0aa
+      11,648 BsaI   GGTCTC  -> GGCCTC  |     6/6 | SYN_SILENT     1nt/0aa
+      23,292 BsaI   GAGACC  -> GTGATC  |     2/6 | SYN_SILENT     2nt/0aa
+
+==============================================================================================================================
+[TRACK V6B] BLIND 7-ENZYME SPACING CONTROL (IS BsaI+BsmBI UNIQUELY EVEN, OR MULTIPLE-TESTING NOISE?)
+==============================================================================================================================
+  Enzyme Set   | Sites MaxFrag% RandExp%  Delta% Wild<=S2 emp_p(D) |    CV WildCV<=S2 emp_p(CV)
+  ------------------------------------------------------------------------------------------------------
+  BsaI+BsmBI   |     5    25.3%    40.8%  -15.5%   0/18      0.053 |  0.53    1/18        0.105
+  BsaI_only    |     2    60.1%    61.1%   -1.0%  13/18      0.737 |  0.57    2/18        0.158
+  BsmBI_only   |     3    42.0%    52.1%  -10.0%   4/18      0.263 |  0.49    5/18        0.316
+  BbsI_only    |    12    26.8%    24.5%   +2.3%  12/18      0.684 |  0.90   12/18        0.684
+  SapI_only    |     8    57.1%    31.4%  +25.7%  13/18      0.737 |  1.57   13/18        0.737
+  EarI_only    |    19    24.1%    18.0%   +6.1%   8/18      0.474 |  1.23    8/18        0.474
+  BglI_only    |     1    97.2%    75.0%  +22.2%  13/18      0.737 |  0.94   11/18        0.632
+
+==============================================================================================================================
+[TRACK V7] 12-nt PRRAR INSERTION MICROSCOPE (SPLICE PHASE, GC%, CpG, FauI & WHOLE-GENOME CGG RARITY)
+==============================================================================================================================
+  SARS-CoV-2 S1/S2 Junction AA : QTQTNSPRRARSVASQ
+  Codon-Frame PRRA 12-nt       : CCTCGGCGGGCA (contains CGG-CGG & FauI=True)
+  Optimal Splice vs BANAL-52   : offset=16 (phase mod 3 = +1!), match=30/33, insert='CTCCTCGGCGGG'
+  12-nt Insert Thermodynamics  : GC = 83.3% (vs 38.0% genome!), CpG count = 2 (16.7% density vs 1.5% genome!)
+  Unbiased Background CGG-CGG  : Wild-18 Sarbeco Spike = 6/724 (0.83%) -> P(CGG2) = 6.87e-05 (1 in 14,560)
+                                 SARS-2 Whole-Genome (excl. PRRAR) = 7/284 (2.46%) -> P(CGG2) = 6.08e-04 (1 in 1,646)
+
+  Genome               | WG CGG/Arg WG CGG% WG CGG2 | Spike CGG/Arg Spike CGG%
+  --------------------------------------------------------------------------------
+  SARS2_WuhanHu1       |   9/286      3.15%       1 |     2/42           4.76%
+  Cave_Laos_BANAL52    |   8/284      2.82%       0 |     0/40           0.00%
+  Cave_Laos_BANAL103   |   8/284      2.82%       0 |     0/40           0.00%
+  Cave_Laos_BANAL236   |   8/282      2.84%       0 |     0/40           0.00%
+  Mine_Yunnan_RaTG13   |   7/284      2.46%       0 |     0/39           0.00%
+  Cave_Yunnan_RpYN06   |   8/281      2.85%       0 |     1/40           2.50%
+  Pangolin_GD_MP789    |   2/154      1.30%       0 |     0/40           0.00%
+  SARS1_Tor2           |   4/299      1.34%       0 |     1/39           2.56%
+  NatFCS_MERS_CoV      |  17/293      5.80%       0 |     2/44           4.55%
+  NatFCS_HCoV_OC43     |  15/272      5.51%       0 |     2/38           5.26%
+
+==============================================================================================================================
+[TRACK V8] CODING BRANCH POLARIZATION (dN/dS, Ti/Tv, C>T/T>C, dSW: SARS-CoV-2 vs CAVES vs LAB-ADAPTED MA15)
+==============================================================================================================================
+  Branch               | ORF1ab Syn/Mis 1ab N/S  C>T/G>A  G>T/C>A     dSW | Spike Syn/Mis Spk N/S  C>T/T>C
+  --------------------------------------------------------------------------------------------------------------------
+  SARS2_WuhanHu1       |    423/36        0.085    4.68x    1.29x  -0.048 |   152/11        0.072    1.02x
+  Laos_BANAL52         |    351/37        0.105    3.66x    2.50x  -0.054 |    90/9         0.100    0.64x
+  Yunnan_RaTG13        |    568/62        0.109    3.47x    1.27x  -0.060 |   167/12        0.072    0.89x
+  Lab_MA15 (vs Tor2)   |      2/5         2.500    4.00x    0.00x  -0.143 |     1/2         2.000    0.00x
+
+==============================================================================================================================
+[TRACK V9] CONFIRMED LAB CLONE X-RAY: WHAT REAL LABORATORY ENGINEERING ACTUALLY LOOKS LIKE (MT461669.1 & DQ497008.1)
+==============================================================================================================================
+  [1] icSARS-CoV-2 (MT461669.1, Baric 2020) vs Wuhan-Hu-1 (NC_045512.2): 4 total nt diffs (3 SYN silent / 1 NONSYN):
+      pos 8,782 | C>T | ORF1a    | SYN       | S2839S(AGC->AGT)     | Enz: -
+      pos 15,102 | T>A | ORF1b    | SYN       | A551A(GCT->GCA)      | Enz: -
+      pos 18,060 | C>T | ORF1b    | SYN       | L1537L(CTC->CTT)     | Enz: -
+      pos 28,144 | T>C | ORF8     | NONSYN    | L84S(TTA->TCA)       | Enz: -
+  [2] MA15 (DQ497008.1, mouse-passaged) vs Tor2 (NC_004718.3): same_len=False, diffs=len_diff
+
+==============================================================================================================================
+[TRACK V11] 12-nt THERMODYNAMIC SKYSCRAPER SCAN (ALL 29,892 WINDOWS) & PRRAR vs NATURAL FCS/CAVE LOOPS
+==============================================================================================================================
+  [V11A Whole Genome] 29,892 sliding 12-mers: GC>=83.3% = 22 | GC>=83.3% AND CpG>=2 = 14 (0.0468%) | CGGCGG windows = 7
+  [V11A Spike CDS   ] 3,808 sliding 12-mers: GC>=83.3% = 6 | GC>=83.3% AND CpG>=2 = 6 (0.1576%) | CGGCGG windows = 7
+  All Whole-Genome 12-mer Skyscrapers (GC>=83.3% & CpG>=2):
+      pos 1,257 | GGCAGACGGGCG | GC= 83.3% | CpG=2
+      pos 6,358 | GGACGCGCAGGG | GC= 83.3% | CpG=2
+      pos 23,601 | CTCCTCGGCGGG | GC= 83.3% | CpG=2
+      pos 23,602 | TCCTCGGCGGGC | GC= 83.3% | CpG=2
+      pos 23,603 | CCTCGGCGGGCA | GC= 83.3% | CpG=2
+      pos 23,604 | CTCGGCGGGCAC | GC= 83.3% | CpG=2
+      pos 23,605 | TCGGCGGGCACG | GC= 83.3% | CpG=3
+      pos 23,606 | CGGCGGGCACGT | GC= 83.3% | CpG=3
+
+  [V11B] Genome               Class          Motif  12-nt         | SpikeGC MotifGC  DeltaGC  CpG CGG2
+         ----------------------------------------------------------------------------------------------
+         SARS2_WuhanHu1       Target_PRRAR   PRRAR  CCTCGGCGGGCA  |   37.3%   83.3%   +46.0%    2 YES
+         NatFCS_MERS_CoV      Natural_FCS    PRSVR  CCTCGCAGTGTG  |   40.8%   66.7%   +25.8%    1 NO
+         NatFCS_HCoV_HKU1     Natural_FCS    RRKRR  CGTCGTAAACGT  |   31.2%   50.0%   +18.8%    3 NO
+         NatFCS_HCoV_OC43     Natural_FCS    RRSRG  AGACGAAGTCGT  |   35.7%   50.0%   +14.3%    2 NO
+         Cave_Laos_BANAL116   Wild_CaveLoop  PAAR   CCTGCAGCGCGT  |   38.8%   75.0%   +36.2%    2 NO
+         Cave_Laos_BANAL247   Wild_CaveLoop  PAAR   CCTGCAGCGCGT  |   39.0%   75.0%   +36.0%    2 NO
+         Cave_Thai_RacCS203   Wild_CaveLoop  PVAR   CCTGTAGCACGT  |   38.9%   58.3%   +19.4%    1 NO
+
+==============================================================================================================================
+[TRACK V12] 25-GENOME TEMPLATE-SWITCHING DONOR SEARCH (BOTH STRANDS ~1.5M bp), S1/S2 HAIRPINS & TRS-B MAP
+==============================================================================================================================
+  Exact/Near matches to 'CTCCTCGGCGGG' across all 25 genomes (excl. SARS-2 PRRAR): 12/12=0, 11/12=0, 10/12=1, 9/12=80
+  Top Closest Candidate Donors Across All 25 Betacoronaviruses (Watson + Crick):
+      NatFCS_MERS_CoV      | 10/12 (+) @ pos 2,438 | CTCCTGGGCTGG
+      Cave_Japan_Rco319    |  9/12 (-) @ pos 8,126 | CTCCCTGACGGG
+      Cave_Laos_BANAL103   |  9/12 (-) @ pos   324 | CTCCTCCACGGA
+      Cave_Laos_BANAL116   |  9/12 (-) @ pos   129 | CTCCTCCACGGA
+      Cave_Laos_BANAL236   |  9/12 (-) @ pos   364 | CTCCTCCACGGA
+      Cave_Laos_BANAL247   |  9/12 (-) @ pos   327 | CTCCTCCACGGA
+  Local S1/S2 Inverted Repeat (RNA Hairpin Stem, ±35 nt): SARS-2=5 bp (GACTA..TAGTC) | BANAL-52=0 bp ()
+  TRS-B (ACGAAC) Core Counts: SARS2_WuhanHu1=9, Cave_Laos_BANAL52=9, Cave_Laos_BANAL103=9, Mine_Yunnan_RaTG13=10, Lab_WIV1_MA15=9
+
+==============================================================================================================================
+[TRACK V13] PRRAR LOCALIZATION RADIUS (12 nt -> 300 nt) & BLIND 5-ENZYME ANCESTRAL SITE TURNOVER AUDIT
+==============================================================================================================================
+  [V13A] Window Scale       | SARS2 GC% BAN52 GC% Delta GC% | SARS2 CpG% BAN52 CpG%
+         ----------------------------------------------------------------------------
+         12 nt (insert)     |     83.3%     33.3%    +50.0% |     18.18%      9.09%
+         36 nt (±12 flank)  |     55.6%     41.7%    +13.9% |      8.57%      2.86%
+         100 nt (±44)       |     47.0%     45.0%     +2.0% |      4.04%      3.03%
+         300 nt (±144)      |     41.0%     39.7%     +1.3% |      2.01%      2.01%
+         Whole Spike        |     37.3%     37.3%     +0.0% |      0.76%      0.76%
+
+  [V13B] Enzyme Group |  SARS-2 (Keep/Gain/Lost=Tot) |  BANAL-52 (Keep/Gain/Lost=Tot) |  RaTG13 (Keep/Gain/Lost=Tot)
+         ------------------------------------------------------------------------------------------------------------
+         BsaI+BsmBI   |      5/ 0/ 2 (T= 2, L=  29%) |        4/ 0/ 3 (T= 3, L=  43%) |      4/ 2/ 3 (T= 5, L=  43%)
+         BbsI         |      9/ 3/ 3 (T= 6, L=  25%) |       11/ 0/ 1 (T= 1, L=   8%) |      9/ 6/ 3 (T= 9, L=  25%)
+         SapI         |      8/ 0/ 1 (T= 1, L=  11%) |        9/ 0/ 0 (T= 0, L=   0%) |      7/ 1/ 2 (T= 3, L=  22%)
+         EarI         |     16/ 3/ 2 (T= 5, L=  11%) |       17/ 1/ 1 (T= 2, L=   6%) |     14/ 3/ 4 (T= 7, L=  22%)
+         BglI         |      1/ 0/ 0 (T= 0, L=   0%) |        1/ 0/ 0 (T= 0, L=   0%) |      1/ 0/ 0 (T= 0, L=   0%)
+
+==============================================================================================================================
+[TRACK V14] LIVE HUMAN ENaC-alpha / WT-MSH3 MIMICRY AUDIT, CROSS-SARBECO SPIKE SKYSCRAPERS & TORIC V_4 BRIDGE
+==============================================================================================================================
+  [OK]   Human_SCNN1A_ENaCa   (NM_001038.6) |  3,149 nt | Human ENaC-alpha (8-aa furin motif RRARSVAS; Anand et al. 2020)
+  [OK]   Human_MSH3_WT        (NM_002439.5) |  4,443 nt | Human wild-type MSH3 mRNA (control vs patented codon-opt MSH3 19-mer)
+  [V14A Human_SCNN1A_ENaCa] Exact 8-aa 'RRARSVAS' FOUND @ aa 238: Human 24-nt='CGTCGAGCCCGTAGCGTGGCCTCC' vs SARS-2='CGGCGGGCACGTAGTGTAGCTAGT' | nt identity=15/24 (62.5%) | Arg-Arg=CGT-CGA (CGG-CGG=False)
+        Best 12-mer vs CTCCTCGGCGGG        : 9/12 (-) @ pos 234 ('CTCCGCCGTGGG')
+        Best 19-mer vs CTCCTCGGCGGGCACGTAG : 13/19 (+) @ pos 700 ('CGCCTCACGGGGCCCGTCG')
+  [V14A Human_MSH3_WT] Exact 8-aa 'RRARSVAS': NONE
+        Best 12-mer vs CTCCTCGGCGGG        : 10/12 (+) @ pos 33 ('CTCCTCGCCAGG')
+        Best 19-mer vs CTCCTCGGCGGGCACGTAG : 13/19 (-) @ pos 2,836 ('TTCTTCTGCAGGAACATAG')
+  [V14A Closed-Form 3.1 Gb Human Genome Null]: Expected exact 12-mer hits = 369.5 | Expected exact 19-mer hits = 0.0226
+
+  [V14B Cross-Sarbeco Spike Skyscrapers (GC>=83.3% & CpG>=2)]: Wild-18 Sarbecoviruses = 17 / 67,365 windows (0.0252%); Wild genomes with 0 Spike skyscrapers = 8/18!
+  [V14C Pillar I-II Toric V_4 Armor Bridge]:
+        SARS-CoV-2 (Wild Cloud) : CpG/kb=14.68 | APOBEC3/kb=77.8 | Hom4/kb=20.37 | MaxRun=33
+        Laos BANAL-52 (Wild)    : CpG/kb=14.51 | APOBEC3/kb=77.7 | Hom4/kb=20.48 | MaxRun=33
+        Pillar I Toric V_4 C1d  : CpG/kb=0.00 | APOBEC3/kb=0.0 | Hom4/kb=0.00 | MaxRun=2 (Self-Dual Watson & Crick!)
+
+==============================================================================================================================
+[TRACK V10] FINAL ZERO-RNG UNBIASED FORENSIC SCORECARD & COMBINATORIAL PROOFS (v1.3.1)
+==============================================================================================================================
+  [PRO-NATURE #1] Klein V_4 Torus Cloud    : SARS-CoV-2 sits INSIDE the Laos/Yunnan cave cloud (cos=+0.8782 vs BANAL-52, CpG=0.408).
+  [PRO-NATURE #2] Natural Mosaic Structure : 61 mosaic switches across 9 wild cave lineages (vs ONLY 2 surgical cuts in confirmed lab chimera WIV1-MA15).
+  [PRO-NATURE #3] Natural ACE2 Binding     : Exact canonical Spike (1273 aa) ACE2-6='LFQSNY' is 6/6 IDENTICAL to wild Laos caves BANAL-52/103 & Pangolin MP789.
+  [PRO-NATURE #4] BsaI/BsmBI Cave Lineage  : 5/5 SARS-CoV-2 BsaI/BsmBI sites are ALREADY ANCESTRAL in wild cave bats (incl. 643-bp fragment 17329..17972 in RaTG13/BANAL116/247).
+  [PRO-NATURE #5] Natural Purifying Branch : ORF1ab/Spike N/S = 0.085/0.072 & C>T/G>A=4.68x — identical to wild caves, vs Lab MA15 N/S = 2.50/2.00!
+  [PRO-NATURE #6] Natural FCS in BetaCoVs  : 3/3 non-sarbeco Betacoronaviruses (MERS, HKU1, OC43) evolved S1/S2 furin sites naturally.
+  [ANOMALY    #1] Unique Sarbeco PRRAR FCS : 0/18 wild Sarbecoviruses carry an S1/S2 furin site (0% in all 12 caves + 2 pangolins + 4 SARS-1); 0 exact 12/12 donors across ~1.5M bp.
+  [ANOMALY    #2] Exact CGG-CGG & Skyscrpr : Spike has 0/40 CGG outside PRRAR vs 2/2 inside PRRAR (Exact Hypergeometric P = 1/C(42,2) = 1.16e-03; Wild-18 P = 6.87e-05); Genome 12-mer rank = 14/29,892 (0.0468%)!
+  [ANOMALY    #3] BsaI/BsmBI Lost/Turnover : 3 ancestral cave sites lost (3 syn), spacing emp_p=0.053 vs 7-enzyme control (see Track V13B turnover vs BANAL-52/RaTG13).
+
+==============================================================================================================================
+[ALL DONE in 55.4 s] Covid-Origin Forensic Audit v1.3.1 Sealed!
+  JSON   : /Volumes/Мои документы/covid/results_covid_origin/covid_origin_v1_3_1_results.json
+  Report : /Volumes/Мои документы/covid/results_covid_origin/COVID_ORIGIN_MASTER_REPORT.md
+  Fig V1 : /Volumes/Мои документы/covid/results_covid_origin/figures/fig_V1_covid_origin_audit.png
+  Fig V2 : /Volumes/Мои документы/covid/results_covid_origin/figures/fig_V2_deep_forensics.png
+  Fig V3 : /Volumes/Мои документы/covid/results_covid_origin/figures/fig_V3_deep_proofs.png
+  Fig V4 : /Volumes/Мои документы/covid/results_covid_origin/figures/fig_V4_human_mimicry_and_toric_bridge.png
+==============================================================================================================================

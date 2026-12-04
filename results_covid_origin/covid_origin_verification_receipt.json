@@ -1,0 +1,19 @@
+{
+  "engine": "covid_origin_torus_probe.py",
+  "version": "1.3.1",
+  "timestamp_utc": "2026-12-04T10:31:37Z",
+  "zero_rng": true,
+  "free_parameters": 0,
+  "script_sha256": "8e635e4902b986b45361fe5ef9de39e71e647a0d163e05b96337e08251f63d60",
+  "core_sha256": "fcf306f7ce69c8000b51c64d8f41653f37d05a6f11ccad4578eada760a1317b2",
+  "self_test": {
+    "passed": 32,
+    "total": 32,
+    "status": "PASS"
+  },
+  "n_genomes": 25,
+  "figure1_sha256": "2c65f1f684f77c0df5194d5353719e2eda3801f354118cbcac2011d881466013",
+  "figure2_sha256": "22d1186911e80a54737efd8e0361ade25f73ad6e24c4b69202e6cca30b53b57c",
+  "figure3_sha256": "2a15af67cb162a1889447a2d6c78a0ffc69f254cac17fcd538a1941e5045031e",
+  "figure4_sha256": "9c6feb0d3b1833912e716e243f1c285a6c6ceb320b852358bcd7bb53a0443c97"
+}
