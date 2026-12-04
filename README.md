@@ -3,94 +3,209 @@
 ### Self-Clocking Error-Correcting DNA Archives and Zero-RNG Forensic Decomposition of SARS-CoV-2
 
 [![Zero-RNG CI](https://github.com/Dr-Logvinovich/klein-v4-dna-archive-and-forensics/actions/workflows/ci.yml/badge.svg)](https://github.com/Dr-Logvinovich/klein-v4-dna-archive-and-forensics/actions/workflows/ci.yml)
-[![Proofs](https://img.shields.io/badge/Zero--RNG%20Proofs-56%2F56%20PASS-brightgreen.svg)](#quick-verification-offline-4-seconds)
-[![Parameters](https://img.shields.io/badge/Free%20Parameters-p%20%3D%200-blue.svg)](#overview)
-[![License: MIT](https://img.shields.io/badge/License-MIT-teal.svg)](LICENSE)
+[![Zero-RNG Proofs](https://img.shields.io/badge/Zero--RNG%20Proofs-56%2F56%20PASS-brightgreen.svg)](#quick-verification-offline-4-seconds)
+[![Free Parameters](https://img.shields.io/badge/Free%20Parameters-p%20%3D%200-blue.svg)](#1-unified-mathematical-kernel-the-klein-v_4-codon-torus)
+[![Hash-Seed Determinism](https://img.shields.io/badge/PYTHONHASHSEED-Bitwise%20Invariant-success.svg)](#quick-verification-offline-4-seconds)
+[![License: MIT](https://img.shields.io/badge/License-MIT-teal.svg)](CITATION.cff)
 
-**Authors:**
-**Victor Logvinovich** ([ORCID: 0009-0007-2040-6955](https://orcid.org/0009-0007-2040-6955)) & **Jean-Claude Perez** ([ORCID: 0000-0001-6446-2042](https://orcid.org/0000-0001-6446-2042))
+**Authors:**  
+**Victor Logvinovich** ([ORCID: 0009-0007-2040-6955](https://orcid.org/0009-0007-2040-6955)) — *Master of Physical and Mathematical Sciences, Researcher in Pedagogical Sciences (Mathematics), Kobrin, Belarus*  
+**Jean-Claude Perez** ([ORCID: 0000-0001-6446-2042](https://orcid.org/0000-0001-6446-2042)) — *PhD in Mathematics and Computer Science, Retired IBM AI European Research Centre, Montpellier; Luc Montagnier Foundation*
 
-> **Manuscript (18 pages, 300-DPI figures, LaTeX source & compiled PDF):**
-> [`manuscript/Logvinovich_Perez_Klein_V4_DNA_Archive_and_Forensics.pdf`](manuscript/Logvinovich_Perez_Klein_V4_DNA_Archive_and_Forensics.pdf) · [`LaTeX Source`](manuscript/Logvinovich_Perez_Klein_V4_DNA_Archive_and_Forensics.tex)
+> **Full Monograph (18 pages, 11 tables, 6 publication figures at 300 DPI):**  
+> **[Download Compiled PDF](manuscript/Logvinovich_Perez_Klein_V4_DNA_Archive_and_Forensics.pdf)** · **[LaTeX Source](manuscript/Logvinovich_Perez_Klein_V4_DNA_Archive_and_Forensics.tex)** · **[Citation Metadata (`CITATION.cff`)](CITATION.cff)**
 
 ---
 
-## Overview
+## Executive Summary
 
-This repository provides a **100% standalone, clean-room, strictly deterministic (Zero-RNG, $p = 0$)** Python suite implementing the Klein four-group $V_4 = \{I, T, R, S\}$ algebra simultaneously on single-nucleotide character channels $(\chi_{\mathrm{SW}}, \chi_{\mathrm{RY}}, \chi_{\mathrm{KM}})$ and adjacent triplet-pair tensors $B \in \mathbb{R}^{64 \times 64}$ over the discrete codon torus $\mathbb{T}_4^3 = (\mathbb{Z}/4\mathbb{Z})^3$.
+**Zero random numbers. Zero fitted parameters ($p = 0$). Zero external local dependencies. 56/56 machine-checked algebraic and forensic assertions verified in CI.**
 
-The entire codebase consists of **four self-contained Python modules** with zero local external dependencies (`numpy` and `matplotlib` only), verified by **56/56 machine-checked algebraic and forensic assertions** (24 Pillar I + 32 Pillar II) and guaranteed bitwise-invariant across Python hash seeds (`PYTHONHASHSEED=1` vs. `42`):
+This repository unifies **forward bio-information engineering** (ultra-durable, self-clocking DNA data storage) and **inverse viral forensic genomics** (complete zero-parameter decomposition of SARS-CoV-2) under a single discrete symmetry: the **Klein four-group** $V_4 = \{I, T, R, S\} \cong (\mathbb{Z}/2\mathbb{Z})^2$ acting simultaneously on single-nucleotide character channels $(\chi_{\mathrm{SW}}, \chi_{\mathrm{RY}}, \chi_{\mathrm{KM}})$ and adjacent triplet-pair tensors $B \in \mathbb{R}^{64 \times 64}$ over the discrete codon torus $\mathbb{T}_4^3 = (\mathbb{Z}/4\mathbb{Z})^3$.
 
-* **Pillar I — Forward Bio-Information Engineering (`toric_dna_codec_benchmark.py`, `v3.4.1`):** Self-clocking, self-dual DNA archival storage (`CpG = 0`, `APOBEC3 = 0`, `MaxRun <= 2` on both Watson and Crick strands with zero bit-stuffing; **Theorem C1d** proved unimprovable because `MaxRun = 1` is algebraically impossible), exact 192-channel continuous-time Markov chain (CTMC) survival benchmarks on **20,400 live hg38 NCI GDC TCGA SNVs** (16 cohorts) and **60 Human RefSeq genes**, duplex steric-erasure doubling ($2t + e \le d_{\min} - 1$; **Theorems C3a–c**), and reference-free 96/192-channel COSMIC & TC-NER strand-bias dosimetry (**Theorem C2+**).
-* **Pillar II — Inverse Viral Forensics (`covid_origin_torus_probe.py`, `v1.3.1`):** Inversion of the identical $V_4$ kernel across **25 complete NCBI Betacoronaviruses** (12 wild cave-bat sarbecoviruses, 2 pangolins, 4 SARS-1 clade genomes, 3 confirmed laboratory controls `WIV1-MA15`, `icSARS-CoV-2`, `MA15`, and 3 natural-FCS Betacoronaviruses) plus live **Human `SCNN1A` (ENaC-$\alpha$)** and **wild-type `MSH3`**. Partitions SARS-CoV-2 into **99.96% wild cave-bat sarbecovirus baseline** (refuting synthetic backbone/chimera, engineered ACE2 binding, serial passaging, and `BsaI/BsmBI` restriction-map engineering) versus a single **0.04% (12-nt) delta-function discontinuity (`PRRAR` / `CTCCTCGGCGGG` / tandem `CGG-CGG`)**, linked back to Pillar I via the **Klein $V_4$ steric-parity lock (Proposition 1)**.
+Everything in the 18-page monograph — every theorem, every empirical benchmark across **20,400 live hg38 NCI GDC TCGA somatic mutations**, **60 Human RefSeq genes**, **25 complete NCBI Betacoronaviruses**, and live **Human `SCNN1A` (ENaC-$\alpha$) / wild-type `MSH3`**, plus all six 300-DPI figures — is autonomously reproduced from scratch by four self-contained Python modules (`toric_v4_core.py`, `toric_dna_codec_benchmark.py`, `covid_origin_torus_probe.py`, `run_all.py`).
+
+### What This Repository Proves
+
+| Pillar | Engine & Version | Proofs | Core Quantitative Result |
+|---|---|---:|---|
+| **Pillar I (Forward Engineering)** | `toric_dna_codec_benchmark.py` (`v3.4.1`) | **24 / 24 PASS** | Proves unimprovable self-dual DNA armor (`CpG = 0`, `APOBEC3 = 0`, `MaxRun <= 2` on **both** Watson & Crick strands, zero bit-stuffing; `MaxRun = 1` proved impossible). Beats 50/50 interleaved `Std2bit_Golay23` across **6/6 TCGA regimes** (up to **4.49×** SS / **5.44×** duplex), dominates iso-DNA $t=7$ `Std2bit_BCH31_6` across **5/6 regimes** (up to **2.34×** SS / **2.55×** duplex), doubles Golay$[23,12,7]$ tolerance to $2t+e \le 6$ at **zero extra DNA** (**1.64×–1.68×** gain), and delivers reference-free 96/192-ch COSMIC & TC-NER strand-bias dosimetry. |
+| **Pillar II (Inverse Forensics)** | `covid_origin_torus_probe.py` (`v1.3.1`) | **32 / 32 PASS** | Razors SARS-CoV-2 into **99.96% wild cave-bat sarbecovirus baseline** — refuting synthetic genome, known-donor chimera, engineered ACE2 binding, serial passaging, and `BsaI/BsmBI` restriction-map engineering — versus a single **0.04% (12-nt) delta-function discontinuity (`PRRAR` / `CTCCTCGGCGGG` / sole in-frame tandem `CGG-CGG`)**, tied back to Pillar I via the **Klein $V_4$ steric-parity lock (Proposition 1)**. |
 
 ---
 
 ## Quick Verification (Offline, < 4 seconds)
 
 ```bash
-git clone https://github.com/Dr-Logvinovich/klein-v4-dna-archive-and-forensics.git
+git clone [https://github.com/Dr-Logvinovich/klein-v4-dna-archive-and-forensics.git](https://github.com/Dr-Logvinovich/klein-v4-dna-archive-and-forensics.git)
 cd klein-v4-dna-archive-and-forensics
-pip install -r requirements.txt
+pip install numpy matplotlib
 
-# 1. Instant offline verification of all 56/56 exact Zero-RNG proofs (CI default):
+# 1. Instant offline verification of all 56/56 exact Zero-RNG proofs (same as GitHub Actions CI):
 python3 run_all.py --self-test
 
-# 2. Verify strict PYTHONHASHSEED determinism:
+# 2. Verify strict bitwise PYTHONHASHSEED invariance:
 PYTHONHASHSEED=1  python3 run_all.py --self-test > /tmp/run1.log
 PYTHONHASHSEED=42 python3 run_all.py --self-test > /tmp/run42.log
 ```
 
-### Full Clean-Room Autonomous Reproduction (~90 seconds, Live NCBI + NCI GDC + Ensembl)
+### Full Autonomous Clean-Room Reproduction (~90 seconds, Live NCBI + NCI GDC + Ensembl)
 
 ```bash
 python3 run_all.py
 ```
 
-This autonomously downloads and caches all 60 Human RefSeq genes, 16 NCI GDC TCGA cohorts (20,400 Ensembl hg38-verified SNVs), 25 complete NCBI Betacoronavirus genomes, and Human `SCNN1A`/`MSH3` mRNAs, reproduces every JSON ledger, Markdown report, and 300-DPI figure, and seals `MASTER_VERIFICATION_RECEIPT.json`.
+`run_all.py` autonomously fetches and deterministically caches all 60 Human RefSeq genes, 16 NCI GDC TCGA cohorts (20,400 Ensembl hg38-verified SNVs), 25 complete NCBI Betacoronaviruses, and live Human `SCNN1A`/`MSH3` mRNAs, regenerates all JSON ledgers, Markdown reports, and 300-DPI figures, and seals `MASTER_VERIFICATION_RECEIPT.json`.
 
 ---
 
-## Pillar I Highlights: Self-Clocking Toric $V_4$ DNA Archive (`v3.4.1`)
+## 1. Unified Mathematical Kernel: The Klein $V_4$ Codon Torus
 
-| Live TCGA Regime (20,400 hg38 SNVs) | Ti/Tv | `Toric_Golay` (9,729 bp) vs `Std_Golay` 50/50 Int | `Toric_BCH63` (13,356 bp) vs `Std_BCH31_6` Int (Iso-DNA) | Theorem C3b Duplex Self-Gain | `TorGol` Duplex vs `StdGol` Duplex | `TorB63` Duplex vs `StdB7` Duplex |
-|---|---:|---:|---:|---:|---:|---:|
-| **Pan-TCGA** (12 cohorts, 18k) | 1.53 | **1.71×** | **1.00×** | 1.67× | **1.92×** | **1.02×** |
-| **Benign / Indolent** (4 aging, 2.4k) | 1.88 | **1.76×** | **1.02×** | 1.68× | **2.00×** | **1.05×** |
-| **CpG-Clock** (COAD + GBM + PAAD) | 2.27 | **2.29×** | **1.24×** | 1.65× | **2.65×** | **1.29×** |
-| **APOBEC-4** (BLCA/CESC/BRCA/HNSC) | 1.47 | **1.88×** | **1.09×** | 1.64× | **2.08×** | **1.11×** |
-| **Melanoma UV** (SKCM) | 11.20 | **4.49×** | **2.34×** | 1.67× | **5.44×** | **2.55×** |
-| **Smoking Lung** (LUAD + LUSC)* | 0.56 | **1.05×** | 0.65×* | 1.67× | **1.15×** | 0.65×* |
+At the **single-nucleotide level**, the three non-trivial characters of $V_4$ on $\Sigma = \{\mathrm{A, C, G, T}\}$:
 
-*All ratios are conservative Fréchet lower bounds (`Toric / Std2bit_FréchetUB`) on `Prose_1167ch` with fair embedded CRC-32; `Music_Score_1167ch` confirms payload independence. \*Transversion-dominated physical boundary (`Ti/Tv = 0.56`) reported explicitly.*
+$$\chi_{\mathrm{SW}}(\mathrm{G,C}) = +1,\; \chi_{\mathrm{SW}}(\mathrm{A,T}) = -1 \qquad \chi_{\mathrm{RY}}(\mathrm{A,G}) = +1,\; \chi_{\mathrm{RY}}(\mathrm{C,T}) = -1 \qquad \chi_{\mathrm{KM}}(\mathrm{G,T}) = +1,\; \chi_{\mathrm{KM}}(\mathrm{A,C}) = -1$$
 
-![Pillar I Pareto & COSMIC Dosimeter](manuscript/figures/fig_C1_toric_codec_v3_4_1_pareto_dosimeter.png)
+satisfy exact Gram orthogonality $M_{12}^{\top} M_{12} = 8 I_3$ across all 12 directed substitutions and transform under Watson–Crick complementation $\bar{b}$ as:
+
+$$\chi_{\mathrm{SW}}(\bar{b}) = +\chi_{\mathrm{SW}}(b), \qquad \chi_{\mathrm{RY}}(\bar{b}) = -\chi_{\mathrm{RY}}(b), \qquad \chi_{\mathrm{KM}}(\bar{b}) = -\chi_{\mathrm{KM}}(b).$$
+
+* **Transitions** ($\mathrm{C} \leftrightarrow \mathrm{T}$, $\mathrm{G} \leftrightarrow \mathrm{A}$) obey $\Delta\chi_{\mathrm{RY}} = 0$ identically — steric ring parity is strictly blind to cytosine deamination, UV $\mathrm{C}>\mathrm{T}$ photolesions, APOBEC3 editing, and ABE $\mathrm{A}>\mathrm{G}$ editing.
+* At the **triplet-pair tensor level** on $\mathbb{T}_4^3 = (\mathbb{Z}/4\mathbb{Z})^3$, normalized lag-3 count matrices $M = B/N \in \mathbb{R}^{64\times 64}$ decompose orthogonally under $V_4 = \{I, T, R, S\}$ into four Pythagorean subspaces $M = W_{++} \oplus W_{+-} \oplus W_{-+} \oplus W_{--}$ (verified to $< 10^{-14}$), where $W_{--}$ gives an exact alignment-free chiral structural fingerprint $\cos(W_{--}(x), W_{--}(y))$ and $W_{-+}$ isolates PR2-compliant directionality (decomposed into the rank-496 dinucleotide screen envelope and its rank-3600 orthogonal complement).
+
+---
+
+## 2. Pillar I: Self-Clocking Toric $V_4$ DNA Archive & Duplex Mirror Engine (`v3.4.1`)
+
+### Core Algebraic Theorems (Machine-Checked in `Track C0`: 24/24 PASS)
+
+* **Theorem 1 (Theorems C1a–d — Causal Frustration vs. Unimprovable Self-Dual Armor):**
+  1. *Causal 0-lookahead frustration (C1b–c):* State `TC` followed by logical bit `1` ($\{\mathrm{A,G}\}$) forces either `TCA` (APOBEC3) or `TCG` (CpG), collapsing the unconstrained causal automaton to **0/64 states**. Bounding pyrimidine runs to $\mathrm{RLL}(k)$ restores an irreducible SCC peaking at $k=3$ (47 states, $\lambda_{\max} = 3.2143$, $C = 1.6845\text{ bits/nt}$) with a sharp threshold at $k=6$ (32 states) $\to k=7$ (**0 states**).
+  2. *Unimprovable lookahead self-dual armor (C1d):* With finite-window Viterbi lookahead (or an explicit linear-time constructive lift), **every** binary string $u \in \{0,1\}^L$ lifts with **zero bit-stuffing** ($R_{\mathrm{RY}} = 1.0000\text{ bit/nt}$) into $\mathcal{L}_{\mathrm{armor}}^{(2)}$ ($\mathrm{CpG} = 0$, $\mathrm{APOBEC3} = 0$, $\mathrm{MaxRun} \le 2$; 15-state irreducible SCC, $\lambda_{\max} = 3.130180$, $C = 1.6462\text{ bits/nt}$).
+  3. *Mirror self-duality & sharpness:* $\mathrm{RC}(\mathcal{L}_{\mathrm{armor}}^{(2)}) = \mathcal{L}_{\mathrm{armor}}^{(2)}$ across all 64 trimers — **automatic simultaneous armor on both Watson and Crick strands**. Furthermore, `MaxRun = 1` is **proved algebraically impossible** even with infinite lookahead ($0^4 \to \mathrm{CTCT/TCTC} \supset \mathrm{TCT}$; $1^4 \to \mathrm{AGAG/GAGA} \supset \mathrm{AGA}$).
+* **Theorem 2 (Theorems C2+ & C3a–c — Self-Certifying Dosimetry & Duplex Erasure Doubling):**
+  1. *Reference-free self-clocking (C2+):* Deterministic re-compilation recovers the exact initial sequence $x_0$ with zero stored reference, outputting exact 96/192-channel COSMIC spectra, `CC>TT` double-base substitutions, mean H-bond shift $\overline{\Delta\mathrm{SW}}$, and Poisson deamination dose $\hat{\mu}_{\mathrm{deam}} = -\ln(1 - f_{\mathrm{C>T}})$.
+  2. *Primer-free mirror strand auto-orientation (C3a):* Reading the Crick strand yields $u(\mathrm{RC}(x)) = \mathbf{1} \oplus \mathrm{rev}(u(x))$; paired with embedded CRC-32, polarity is auto-detected with $< 2^{-32}$ error and zero primers.
+  3. *Duplex steric-erasure doubling (C3b–c):* Partitioning all 16 duplex pairs $(w,c)$ by $\chi_{\mathrm{RY}}(w) + \chi_{\mathrm{RY}}(c)$ yields **$16 = 4\text{ canonical} + 4\text{ wobble Ti } (\mathrm{G:T, A:C}) + 8\text{ steric Tv } (\mathrm{R:R, Y:Y})$**. Wobble transitions cause **0 errors and 0 erasures**, while every single-strand transversion is flagged as an **exact located erasure**, doubling Golay$[23,12,7]$ from $t=3$ to $2t+e \le 6$ and BCH$[63,24,15]$ from $t=7$ to $2t+e \le 14$ at **zero extra DNA**, while attributing every individual lesion to Watson, Crick, or fixed double-stranded SNVs with 0.00% error.
+
+### Biochemical Armor: 60 Real Human RefSeq Genes vs. Engineered DNA Storage (`Track C4`)
+
+| System / Genomic Class | $n$ | GC% | CpG O/E | APOBEC3/kb | Hom4/kb | Pan All Hazard | Pan RY Hazard | CpG3 All Hazard | A4 RY Hazard |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Human TSG (RefSeq) | 20 | 44.9% | 0.324 | 93.4 | 22.85 | 0.918 | 0.387 | 0.875 | 0.408 |
+| Human Oncogene (RefSeq) | 20 | 47.1% | 0.447 | 78.5 | 19.83 | 0.988 | 0.390 | 0.979 | 0.402 |
+| Human Essential (RefSeq) | 20 | 52.1% | 0.414 | 78.7 | 14.24 | 1.052 | 0.405 | 1.057 | 0.408 |
+| `DNA_CODEC_P1` (4-clone) | 1 | 50.2% | 1.074 | 95.0 | 0.00 | 1.408 | 0.413 | 1.680 | 0.453 |
+| `Std2bit_Golay23` (1-clone) | 1 | 50.3% | 1.046 | 60.3 | 21.94 | 1.301 | 0.384 | 1.553 | 0.385 |
+| **`Toric_V4_Raw`** | 1 | 52.4% | **0.000** | **0.0** | **0.00** | **0.766** | **0.350** | **0.711** | **0.279** |
+| **`Toric_V4_Golay23`** | 1 | 52.5% | **0.000** | **0.0** | **0.00** | **0.772** | **0.353** | **0.709** | **0.284** |
+| **`Toric_V4_BCH63_24`** | 1 | 52.6% | **0.000** | **0.0** | **0.00** | **0.772** | **0.353** | **0.709** | **0.284** |
+
+### Exact 192-Channel CTMC Pareto Dominance Across 6 Live TCGA Regimes (20,400 hg38 SNVs)
+
+| Live TCGA Regime (16 Cohorts) | Ti/Tv | `TorGol` $\mu_{50}$ (9,729 bp) | `TorB63` $\mu_{50}$ (13,356 bp) | `StdGolInt` UB | `BCH7Int` UB (13,113 bp) | `TorGol` / `StdGolInt` | `TorB63` / `BCH7Int` (Iso-DNA) | Duplex Self-Gain | `TorGol` Dup / `StdGol` Dup | `TorB63` Dup / `BCH7` Dup |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Pan-TCGA** (12 cohorts, 18k) | 1.53 | `6.49e-2` | `1.15e-1` | `3.79e-2` | `1.15e-1` | **1.71×** | **1.00×** | 1.67× | **1.92×** | **1.02×** |
+| **Benign / Indolent** (4 aging, 2.4k) | 1.88 | `6.43e-2` | `1.14e-1` | `3.65e-2` | `1.12e-1` | **1.76×** | **1.02×** | 1.68× | **2.00×** | **1.05×** |
+| **CpG-Clock** (COAD + GBM + PAAD) | 2.27 | `8.03e-2` | `1.42e-1` | `3.50e-2` | `1.15e-1` | **2.29×** | **1.24×** | 1.65× | **2.65×** | **1.29×** |
+| **APOBEC-4** (BLCA/CESC/BRCA/HNSC) | 1.47 | `8.13e-2` | `1.44e-1` | `4.32e-2` | `1.32e-1` | **1.88×** | **1.09×** | 1.64× | **2.08×** | **1.11×** |
+| **Melanoma UV** (SKCM) | 11.20 | `2.51e-1` | `4.43e-1` | `5.60e-2` | `1.89e-1` | **4.49×** | **2.34×** | 1.67× | **5.44×** | **2.55×** |
+| **Smoking Lung** (LUAD + LUSC)* | 0.56 | `3.58e-2` | `6.33e-2` | `3.41e-2` | `9.81e-2` | **1.05×** | 0.65×* | 1.67× | **1.15×** | 0.65×* |
+
+*All ratios are conservative Fréchet lower bounds (`Toric / Std2bit_FréchetUB`) on `Prose_1167ch` with fair embedded CRC-32; `Music_Score_1167ch` confirms full payload independence (`1.01×–2.30×` iso-DNA across 5/6 regimes). \*Honest transversion-dominated physical boundary (`Ti/Tv = 0.56`) reported explicitly.*
+
+### Live Self-Certifying COSMIC/DBS & Mirror Duplex Stress Tests (`Tracks C5 & C6B`)
+
+| Stress Scenario (`Toric_V4_Golay23`) | Mode & Polarity | Key Exact Readout (Zero Reference) | Payload & $x_0$ |
+|---|---|---|---:|
+| **Aging Deamination (`C:G>T:A`)** | Single-strand (`Watson`) | Top6 `C>T`, Ti = 5.38%, Tv = 0.31%, $\overline{\Delta\mathrm{SW}} = -0.949$, `G[C>T]T` (132), $\hat{\mu}_{\mathrm{deam}} = 0.108$ | **100% OK** |
+| **UV Photodamage (Heavy `C>T`)** | Single-strand (`Watson`) | Top6 `C>T`, Ti = 16.37%, Tv = 0.50%, $\overline{\Delta\mathrm{SW}} = -0.973$, **`CC>TT = 86`**, $\hat{\mu}_{\mathrm{deam}} = 0.374$ | **100% OK** |
+| **Oxidative ROS (`G:C>T:A`)** | Single-strand (`Watson`) | Top6 `C>A`, Ti = 0.87%, Tv = 1.35%, $\overline{\Delta\mathrm{SW}} = -1.000$, `G[C>A]T` (33) | **100% OK** |
+| **ABE Re-Zipping (`A:T>G:C`)** | Single-strand (`Watson`) | Top6 `T>C`, Ti = 14.49%, Tv = 0.31%, **$\overline{\Delta\mathrm{SW}} = +0.978$**, `C[T>C]A` (306) | **100% OK** |
+| **Transition Storm (50% Ti)** | Single-strand (`Watson`) | Ti = 49.99%, Tv = 0.00%, $\mathrm{Ti/Tv} = \infty$, `CC>TT = 113`, $\hat{\mu}_{\mathrm{deam}} = 0.672$ | **100% OK** |
+| **`Het_6Tv_Block0` + 24% Wobble** | Duplex (`Watson_First`) | Single-strand Golay **fails** on 4 Tv in Block 0; Duplex resolves **2,329 wobbles + 6 erasures** (1,169 ssW / 1,166 ssC) | **100% OK** |
+| **Crick-First Swapped ABE** | Duplex (**Auto-Flipped!**) | Primer-free Crick orientation auto-detected; resolves **663 wobbles + 146 erasures** (0 ssW / 809 ssC) | **100% OK** |
+| **TC-NER Strand Bias (`G>T` vs `C>A`)** | Duplex (`Watson_First`) | 437 fixed dsSNVs; exact transcriptional asymmetry **$\log_2(\mathrm{G>T}/\mathrm{C>A}) = +2.59$** | **100% OK** |
+
+![Pillar I Master Pareto & COSMIC Dosimeter](manuscript/figures/fig_C1_toric_codec_v3_4_1_pareto_dosimeter.png)
+*Figure 1 — Exact 192-channel CTMC survival on CpG-Clock, rate–lifetime Pareto frontier against stream-separated and 50/50 interleaved `Std2bit`, conservative Fréchet-LB dominance across 5/6 TCGA regimes, and Theorem C2+ live COSMIC/DBS dosimeter.*
+
 ![Pillar I Mirror Duplex Doubling](manuscript/figures/fig_C2_toric_codec_v3_4_1_duplex_mirror.png)
+*Figure 2 — Theorems C3a–c Mirror Duplex verification: uniform 1.64×–1.68× self-doubling at zero extra DNA, up to 5.44× vs. interleaved `Std2bit_Golay`, live 6-Tv block recovery, primer-free Crick auto-flip, and TC-NER strand bias.*
 
 ---
 
-## Pillar II Highlights: Zero-RNG Forensic Decomposition of SARS-CoV-2 (`v1.3.1`)
+## 3. Pillar II: Zero-RNG Forensic Decomposition of SARS-CoV-2 (`v1.3.1`)
 
-| Category | Forensic Finding | Exact Quantitative Proof (Zero-RNG, $p = 0$) |
+Inverting the exact same Klein $V_4$ kernel across **25 complete NCBI Betacoronaviruses** (12 wild cave-bat sarbecoviruses, 2 pangolins, 4 SARS-1 clade genomes, 3 confirmed laboratory positive controls `WIV1-MA15`, `icSARS-CoV-2`, `MA15`, and 3 natural-FCS Betacoronaviruses) plus live **Human `SCNN1A` (ENaC-$\alpha$, `NM_001038.6`)** and **wild-type `MSH3` (`NM_002439.5`)** partitions SARS-CoV-2 cleanly into two regimes:
+
+### Part A — 99.96% Wild Cave-Bat Sarbecovirus Baseline (Refuting 4 Lab-Origin Claims)
+
+1. **No Synthetic Backbone or Known-Donor Chimera (`Tracks V1 & V2`):** SARS-CoV-2 (`GC = 37.97%`, `CpG O/E = 0.408`, `PR2 = 80.3%`, `3600D = 29.0%`) sits directly inside the Laos/Yunnan cave cloud ($\cos(W_{--}, \text{BANAL-52}) = +0.8782$, `BANAL-103` $+0.8724$, `RaTG13` $+0.8502$). Sliding 500-bp windows reveal **61 natural mosaic recombination switches** across 9 wild cave lineages (`BANAL-52` wins all 5 Spike RBD windows) versus **exactly 2 surgical cuts** in confirmed lab chimera `WIV1-MA15` (`PZ810323.1`).
+2. **Natural Human-ACE2 Receptor Binding (`Track V4`):** Canonical Spike ORF (1,273 aa) carries `ACE2-6 = LFQSNY` — **6/6 identical** to wild Laos cave bats `BANAL-52`/`BANAL-103` and Guangdong Pangolin `MP789`.
+3. **No Serial Passaging (`Tracks V8 & V9`):** Deterministic coding-branch polarization proves classic wild purifying selection on SARS-CoV-2 (`ORF1ab` `287/25`, $N/S = 0.087$, $\mathrm{C>T/G>A} = 4.71\times$, $\mathrm{G>T/C>A} = 1.00\times$; `Spike` `111/6`, $N/S = 0.054$), indistinguishable from wild `BANAL-52` (`0.134/0.073`) and `RaTG13` (`0.126/0.065`), versus positive-selection explosion in mouse-passaged `MA15` (`2.500/2.000`). Pairwise X-ray of Baric's reverse-genetics clone `icSARS-CoV-2` (`MT461669.1`) isolates 3 natural USA-WA1/2020 SNPs (`8,782`, `18,060`, `28,144`) + 1 synonymous clone mark (`15,102 T>A`, `A551A`).
+4. **Closure of the `BsaI/BsmBI` Endonuclease Claim (`Tracks V3, V6A, V6B, V13B`):** All **5/5** `BsaI/BsmBI` sites present in SARS-CoV-2 (`2193`, `9751`, `17329`, `17972`, `24102`) are **ancestrally inherited from wild cave bats** (0 novel gains). Blind 5-enzyme ancestral turnover across sister branches proves `BsaI+BsmBI` turnover on SARS-CoV-2 ($T = 2, L = 29\%$) is **lower** than wild `BANAL-52` ($T = 3, 43\%$), wild `RaTG13` ($T = 5, 43\%$), and control enzymes `BbsI` ($T = 6$) and `EarI` ($T = 5$).
+
+### Part B — 0.04% Isolated 12-nt Delta-Function Discontinuity (`PRRAR` / `CTCCTCGGCGGG` / `CGG-CGG`)
+
+Against that 99.96% wild cave baseline, `Tracks V4, V7, V11–V13A, V14A–B` isolate a single 12-nucleotide discontinuity at S1/S2:
+
+* **0/18 wild sarbecoviruses** carry an S1/S2 furin cleavage site; **0 exact 12/12 or 11/12 copy-choice donors** exist across all 25 Betacoronaviruses (~1.5 Mbp, both strands); ancestral `BANAL-52` has **0 bp** local RNA hairpin stem ($\pm 35$ nt).
+* **6/6 Spike 12-mer thermodynamic skyscrapers** ($\mathrm{GC} \ge 83.3\%$, $\mathrm{CpG} \ge 2$) sit exclusively on `PRRAR` (vs. `17/67,365 = 0.0252%` across 18 wild sarbecovirus Spikes, with **0** in every close relative: `BANAL-52/103/236`, `RaTG13`, `RpYN06`, `ZC45`, `ZXC21`, `MP789`).
+* **Razor-sharp 12-nt localization radius (`Track V13A`):** a **+50.0% GC spike** at 12 nt (`83.3%` vs `33.3%` in `BANAL-52`) collapses to `+13.9%` at 36 nt, `+2.0%` at 100 nt, and **`+1.3%` at 300 nt** where CpG densities become identical (`2.01%` vs `2.01%`).
+* **Exact combinatorial `CGG-CGG` anomaly (`Tracks V4 & V7`):** `0/40` `CGG` outside `PRRAR` in Spike vs `2/2` inside `PRRAR` ($P_{\mathrm{hyp}} = 1/\binom{42}{2} = 1.16 \times 10^{-3}$; Wild-18 background $P = (6/724)^2 = 6.87 \times 10^{-5}$, **1 in 14,560**). Sole in-frame tandem `CGG-CGG` across all **23 non-SARS-CoV-2 Spike ORFs** and all **9 controls** in the 10-genome whole-coding (`ORF1ab+Spike`) panel.
+* **Live Human `SCNN1A` (ENaC-$\alpha$) & WT `MSH3` (`Track V14A`):** Human `SCNN1A` shares 8/8 amino acids (`RRARSVAS` @ aa 238) at only **62.5% nucleotide identity** (`15/24`, codons `CGT-CGA`, no `CGG-CGG`, best 12-mer `9/12`, best 19-mer `13/19`), establishing convergent functional mimicry rather than nucleotide transfer. Wild-type Human `MSH3` lacks both `RRARSVAS` and the 19-mer (max `13/19`; closed-form 3.1 Gb haploid human genome null: $E_{12} = 369.5$, $E_{19} = 0.0226$).
+
+### Unbiased Balanced Forensic Scorecard (`Track V10`)
+
+| Category | Finding | Exact Quantitative Proof (Zero-RNG, $p = 0$) |
 |---|---|---|
 | **Pro-Nature #1** | Klein $V_4$ Torus Cloud | $\cos(W_{--}, \text{BANAL-52}) = +0.8782$, $\mathrm{GC} = 37.97\%$, $\mathrm{CpG\ O/E} = 0.408$ |
-| **Pro-Nature #2** | Natural Recombination Mosaic | **61 mosaic switches** across 9 wild caves vs. **2 surgical cuts** in confirmed lab chimera `WIV1-MA15` |
-| **Pro-Nature #3** | Natural Human ACE2 Binding | Canonical Spike (1,273 aa) `ACE2-6 = LFQSNY` is **6/6 identical** to wild Laos `BANAL-52/103` & Pangolin `MP789` |
-| **Pro-Nature #4** | `BsaI/BsmBI` Cave Inheritance | **5/5 sites** inherited from wild caves; blind 5-enzyme turnover $T = 2$ (29%) $<$ `BANAL-52` (3, 43%), `RaTG13` (5, 43%), `BbsI` (6), `EarI` (5) |
-| **Pro-Nature #5** | Wild Purifying Selection | `ORF1ab/Spike` $N/S = 25/287\,(0.087)$ and $6/111\,(0.054)$, `C>T/G>A = 4.71×` (matches caves) vs. serial-passaged `MA15` (`2.500/2.000`) |
+| **Pro-Nature #2** | Natural Recombination Mosaic | **61 switches** across 9 wild caves vs. **2 surgical cuts** in lab chimera `WIV1-MA15` |
+| **Pro-Nature #3** | Natural Human ACE2 Binding | Canonical Spike (1,273 aa) `ACE2-6 = LFQSNY` is **6/6 identical** to `BANAL-52/103` & `MP789` |
+| **Pro-Nature #4** | `BsaI/BsmBI` Cave Inheritance | **5/5 sites** inherited from wild caves; turnover $T = 2$ (29%) $<$ `BANAL-52` (3, 43%), `RaTG13` (5, 43%), `BbsI` (6), `EarI` (5) |
+| **Pro-Nature #5** | Wild Purifying Selection | `ORF1ab/Spike` $N/S = 25/287\,(0.087)$ / $6/111\,(0.054)$, $\mathrm{C>T/G>A} = 4.71\times$ vs. lab `MA15` (`2.500/2.000`) |
 | **Pro-Nature #6** | Natural BetaCoV FCS | **3/3** non-sarbeco Betacoronaviruses (`MERS`, `HKU1`, `OC43`) evolved natural S1/S2 furin sites |
-| **Anomaly #1** | Unique Sarbeco `PRRAR` FCS | **0/18** wild sarbecoviruses carry S1/S2 FCS; **0** exact 12/12 or 11/12 donors in $\sim 1.5\text{ Mbp}$; **0 bp** ancestral `BANAL-52` RNA hairpin |
-| **Anomaly #2** | Tandem `CGG-CGG` & Skyscraper | **0/40** `CGG` outside `PRRAR` ($P_{\mathrm{hyp}} = 1/\binom{42}{2} = 1.16 \times 10^{-3}$; Wild-18 $P = 6.87 \times 10^{-5}$); **6/6** Spike skyscrapers exclusively on `PRRAR`; $+50.0\%$ GC spike at 12 nt collapses to $+1.3\%$ at 300 nt |
-| **Human Mimicry** | Live ENaC-$\alpha$ & WT `MSH3` | Human `SCNN1A` shares 8/8 aa (`RRARSVAS`) at 62.5% nt identity (`CGT-CGA`, no `CGG-CGG`); WT `MSH3` lacks both `RRARSVAS` and the 19-mer (max 13/19) |
+| **Anomaly #1** | Unique Sarbeco `PRRAR` FCS | **0/18** wild sarbecoviruses carry S1/S2 FCS; **0** 12/12 or 11/12 donors in $\sim 1.5\text{ Mbp}$; **0 bp** `BANAL-52` hairpin |
+| **Anomaly #2** | Tandem `CGG-CGG` & Skyscraper | **0/40** `CGG` outside `PRRAR` ($P_{\mathrm{hyp}} = 1.16 \times 10^{-3}$; Wild-18 $P = 6.87 \times 10^{-5}$); **6/6** Spike skyscrapers on `PRRAR` |
+| **Anomaly #3\*** | `BsaI/BsmBI` Spacing ($p = 0.053$) | *Closed by Tracks V6A & V13B:* routine ancestral loss ($T = 2$, lower than `BANAL-52`, `RaTG13`, `BbsI`, `EarI`) |
 
-![Pillar II Forensic Atlas](manuscript/figures/fig_V1_covid_origin_audit.png)
+![Pillar II Master 25-Genome Atlas](manuscript/figures/fig_V1_covid_origin_audit.png)
+*Figure 3 — Track V1 Klein $V_4$ atlas, Track V2 natural cave mosaic (61 switches vs. 2 in `WIV1-MA15`), Track V3 `BsaI/BsmBI` spacing, and Track V4 Spike `CGG` rarity & S1/S2 FCS audit.*
+
 ![Pillar II Deep Forensics](manuscript/figures/fig_V2_deep_forensics.png)
+*Figure 4 — Track V6B 7-enzyme spacing control, Track V6A site-by-site `BsaI/BsmBI` cave inheritance (5/5 green), Track V7 whole-genome vs. Spike `CGG` usage, and Track V8 polarized branch $N/S$ selection.*
+
 ![Pillar II Deep Proofs](manuscript/figures/fig_V3_deep_proofs.png)
+*Figure 5 — Track V11B `PRRAR` vs. natural BetaCoV furin sites & wild cave loops, Track V13A razor-sharp 12-nt localization radius, Track V8 12-channel strand asymmetry, and Track V13B blind 5-enzyme turnover.*
+
 ![Pillar II Cross-Sarbeco Skyscrapers & Pillar I-II Bridge](manuscript/figures/fig_V4_human_mimicry_and_toric_bridge.png)
+*Figure 6 — Track V14B Spike 12-mer skyscraper counts across wild sarbecoviruses and Track V14C unified Pillar I–II armor plane contrasting 25 natural/lab coronaviruses against the Theorem C1d exact origin `(0.0, 0.0)`.*
 
 ---
 
-## Repository Structure & SHA-256 Verification Ledger
+## 4. Dual Unification Bridge, Anti-Overclaim Firewall & Falsifiable Roadmap
+
+### Proposition 1 — Klein $V_4$ Steric-Parity Lock of `CGN` Arginine Codons
+
+The exact same steric invariant $\chi_{\mathrm{RY}}$ that immunizes Pillar I archives against transitions ($\Delta\chi_{\mathrm{RY}} = 0$) partitions the six Arginine codons strictly into $\mathcal{R}_{\mathrm{CG}} = \{\mathrm{CGA, CGC, CGG, CGT}\}$ ($\chi_{\mathrm{RY}}(b_1) = -1$) and $\mathcal{R}_{\mathrm{AG}} = \{\mathrm{AGA, AGG}\}$ ($\chi_{\mathrm{RY}}(b_1) = +1$):
+* **Zero transition escape:** No sequence of synonymous transitions ($\Delta\chi_{\mathrm{RY}} = 0$) can ever convert `CGG` into a CpG-free Arginine codon (`AGA`/`AGG`).
+* **Unique 1-step escape:** All three transitions of `CGG` fail to remove CpG synonymously (`TGG` Trp, `CAG` Gln, `CGA` Arg+CpG). The unique 1-step synonymous CpG escape is the transversion **`C>A` (`CGG -> AGG`)**, while reaching the canonical sarbecovirus codon `AGA` requires Hamming distance 2.
+
+### Explicit Anti-Overclaim Firewall
+
+1. **Pillar I Transversion Boundary:** Under transversion-dominated smoking lung mutations (`Ti/Tv = 0.56`), iso-DNA 2-bit interleaved `BCH[31,6]` retains higher half-life than `Toric_V4_BCH63_24` (`0.65×`). `Toric_V4` dominates whenever `Ti/Tv >= 1.4` (5/6 human mutational regimes).
+2. **Pillar II Natural GC-Rich Loops:** Wild Laos cave bats `BANAL-116/247` carry GC-rich S1/S2 loops (`PAAR`, 75.0% GC, 2 CpG) and `HCoV-HKU1` carries 3 CpG in `RRKRR`. What remains uniquely acute in SARS-CoV-2 is the joint conjunction of 0/18 wild sarbecovirus FCS, the 12-nt +50.0% GC impulse inside `BANAL-52` flanks, and the sole in-frame tandem `CGG-CGG` ($P = 6.87 \times 10^{-5}$).
+3. **Exact Epistemic Limit:** Single-consensus sequence mathematics refutes de novo synthesis, known-donor chimeras, serial passaging, and `BsaI/BsmBI` engineering while isolating the open question to 12 nt (`CTCCTCGGCGGG`). Distinguishing an unsampled wild 12-nt insertion from a targeted 12-nt insertion into a wild cave-bat backbone lies beyond single-consensus comparison alone.
+
+### Three Falsifiable Extensions Beyond Single-Consensus Limits
+
+1. **Flank-Anchored Raw SRA Quasispecies Audit:** Stream pre-pandemic cave-bat SRA libraries (`BANAL`, `RaTG13`, `RpYN06`) and early Huanan market swabs for $\ge 45$-nt reads anchored simultaneously on bat-specific flanking SNPs and partial/full S1/S2 insertions (eliminating bare 12-mer false positives and index hopping).
+2. **Tree-Based Homoplasy Test of Proposition 1:** Quantify branch-level synonymous escape rates (`CGG -> AGG` vs. `CGG -> CGA`) across the 2020–2026 UShER SARS-CoV-2 phylogeny at Spike `R682/R683` vs. the 7 `ORF1ab` `CGG` controls.
+3. **Flank-Anchored *Rhinolophus* & RefSeq Viral Donor Scan:** Extend Track V12 to all RefSeq viral genomes and *Rhinolophus* transcriptomes using 16–22 nt microhomology-anchored windows under an exact closed-form local-GC/CpG null ($E[\text{hits}] \ll 10^{-3}$).
+
+---
+
+## 5. Repository Structure & Cryptographic SHA-256 Ledger
 
 ```text
 klein-v4-dna-archive-and-forensics/
@@ -99,9 +214,8 @@ klein-v4-dna-archive-and-forensics/
 ├── toric_dna_codec_benchmark.py          # v3.4.1 — Pillar I DNA Archive & Mirror Duplex engine (24/24)
 ├── covid_origin_torus_probe.py           # v1.3.1 — Pillar II SARS-CoV-2 Forensic Audit engine (32/32)
 ├── run_all.py                            # v1.0.0 — Unified clean-room runner & receipt sealer (56/56)
-├── requirements.txt                      # numpy, matplotlib
 ├── CITATION.cff                          # Machine-readable citation metadata
-├── LICENSE                               # MIT License
+├── README.md                             # Full scientific overview & cryptographic ledger
 └── manuscript/
     ├── Logvinovich_Perez_Klein_V4_DNA_Archive_and_Forensics.tex
     ├── Logvinovich_Perez_Klein_V4_DNA_Archive_and_Forensics.pdf
@@ -116,12 +230,12 @@ klein-v4-dna-archive-and-forensics/
 | `run_all.py` | v1.0.0 (Unified 56/56 Clean-Room Launcher) | `b05609d59b8e55cffd345731` |
 | `toric_codec_v3_4_1_results.json` | Pillar I Full Zero-RNG JSON Ledger | `d8bf6eae78f81bfbef805d05` |
 | `covid_origin_v1_3_1_results.json` | Pillar II Full Zero-RNG JSON Ledger | `c0b5580539412fc4bffa6721` |
-| `fig_C1_toric_codec_v3_4_1_pareto_dosimeter.png` | 300 DPI (Pillar I Pareto & Dosimeter) | `1a1806bb7fa619904ca5db78` |
-| `fig_C2_toric_codec_v3_4_1_duplex_mirror.png` | 300 DPI (Mirror Duplex Doubling) | `fabfdfa62f8507f97bea424f` |
-| `fig_V1_covid_origin_audit.png` | 300 DPI (Pillar II 25-Genome Atlas) | `4c96e7f56fff9b2373d71f67` |
-| `fig_V2_deep_forensics.png` | 300 DPI (Lineage / CGG / Branch Selection) | `27aa76de557bc81f4abdddc6` |
-| `fig_V3_deep_proofs.png` | 300 DPI (Radius / Strand Bias / Turnover) | `26a4808f6ecf1fd7e1e1126c` |
-| `fig_V4_human_mimicry_and_toric_bridge.png` | 300 DPI (Cross-Sarbeco & Pillar I–II Bridge) | `1959dc79e6b50f6a0ac91010` |
+| `fig_C1_toric_codec_v3_4_1_pareto_dosimeter.png` | 300 DPI (4-Panel Pillar I Pareto & Dosimeter) | `1a1806bb7fa619904ca5db78` |
+| `fig_C2_toric_codec_v3_4_1_duplex_mirror.png` | 300 DPI (2-Panel Mirror Duplex Doubling) | `fabfdfa62f8507f97bea424f` |
+| `fig_V1_covid_origin_audit.png` | 300 DPI (4-Panel Pillar II Atlas) | `4c96e7f56fff9b2373d71f67` |
+| `fig_V2_deep_forensics.png` | 300 DPI (4-Panel Lineage/CGG/Selection) | `27aa76de557bc81f4abdddc6` |
+| `fig_V3_deep_proofs.png` | 300 DPI (4-Panel Radius/Turnover) | `26a4808f6ecf1fd7e1e1126c` |
+| `fig_V4_human_mimicry_and_toric_bridge.png` | 300 DPI (2-Panel V14B/V14C Bridge) | `1959dc79e6b50f6a0ac91010` |
 
 ---
 
@@ -133,6 +247,6 @@ klein-v4-dna-archive-and-forensics/
   title        = {Klein V4 Symmetry on the Double-Stranded Codon Torus: Self-Clocking Error-Correcting DNA Archives and Zero-RNG Forensic Decomposition of SARS-CoV-2},
   year         = {2026},
   month        = dec,
-  url          = {https://github.com/Dr-Logvinovich/klein-v4-dna-archive-and-forensics}
+  url          = {[https://github.com/Dr-Logvinovich/klein-v4-dna-archive-and-forensics](https://github.com/Dr-Logvinovich/klein-v4-dna-archive-and-forensics)}
 }
 ```
