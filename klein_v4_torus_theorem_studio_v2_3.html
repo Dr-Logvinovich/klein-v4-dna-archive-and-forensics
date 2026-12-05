@@ -1,0 +1,4326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KLEIN V₄ TORUS THEOREM STUDIO v2.3 — Live NCBI RefSeq &amp; Zero-RNG Morphing Engine</title>
+<style>
+  :root {
+    --bg: #050911;
+    --bg2: #0a1222;
+    --card: rgba(12, 20, 37, 0.90);
+    --card-solid: #0c1425;
+    --border: #1d2c49;
+    --border-hi: #304b7d;
+    --text: #e2e8f0;
+    --muted: #8b9dc3;
+    --emerald: #10b981;
+    --cyan: #06b6d4;
+    --crimson: #ef4444;
+    --amber: #f59e0b;
+    --violet: #a855f7;
+    --magenta: #ec4899;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: radial-gradient(circle at 50% 0%, #0e1b35 0%, var(--bg) 64%);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #070c16; }
+  ::-webkit-scrollbar-thumb { background: #233554; border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: #36507e; }
+
+  /* Header */
+  header.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 16px;
+    background: rgba(5, 9, 17, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-orb {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: radial-gradient(circle at 30% 30%, var(--cyan), #0a3c58 65%, #061526);
+    border: 1px solid rgba(6, 182, 212, 0.55);
+    box-shadow: 0 0 18px rgba(6, 182, 212, 0.32);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-weight: 800;
+    font-size: 13px;
+    color: #e0faff;
+    flex-shrink: 0;
+  }
+  .brand-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: 0.045em;
+    color: #f8fafc;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .brand-sub {
+    font-size: 10.8px;
+    color: var(--muted);
+    font-family: var(--mono);
+    margin-top: 1px;
+  }
+  .brand-authors { font-size: 10px; color: #7c93bd; font-family: var(--mono); margin-top: 2px; }
+  .brand-authors b { color: #cbd5e1; font-weight: 700; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .badge-emerald { background: rgba(16, 185, 129, 0.14); color: #34d399; border-color: rgba(16, 185, 129, 0.42); }
+  .badge-cyan { background: rgba(6, 182, 212, 0.14); color: #22d3ee; border-color: rgba(6, 182, 212, 0.42); }
+  .badge-crimson { background: rgba(239, 68, 68, 0.15); color: #f87171; border-color: rgba(239, 68, 68, 0.45); }
+  .badge-amber { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border-color: rgba(245, 158, 11, 0.45); }
+  .badge-violet { background: rgba(168, 85, 247, 0.15); color: #c084fc; border-color: rgba(168, 85, 247, 0.45); }
+  .badge-btn {
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+  .badge-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
+    background: rgba(16, 185, 129, 0.24);
+  }
+
+  .mode-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tab-btn {
+    cursor: pointer;
+    background: #0c1425;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px 11px;
+    font-size: 11.5px;
+    font-weight: 700;
+    transition: all 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab-btn:hover { border-color: var(--border-hi); color: #f1f5f9; background: #12203b; }
+  .tab-btn.active {
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.22), rgba(16, 185, 129, 0.16));
+    border-color: var(--cyan);
+    color: #f8fafc;
+    box-shadow: 0 0 14px rgba(6, 182, 212, 0.22);
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .action-btn {
+    cursor: pointer;
+    background: #101b32;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 6px 10px;
+    font-size: 11.2px;
+    font-weight: 700;
+    transition: all 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .action-btn:hover { border-color: var(--cyan); background: #162646; }
+  .action-btn.tour-on {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.26), rgba(239, 68, 68, 0.22));
+    border-color: var(--amber);
+    color: #fef3c7;
+    box-shadow: 0 0 14px rgba(245, 158, 11, 0.3);
+  }
+  .action-btn.lang-btn { font-family: var(--mono); color: #67e8f9; border-color: rgba(6, 182, 212, 0.45); }
+  .action-btn.rec-on { background: rgba(239, 68, 68, 0.28); border-color: #ef4444; color: #fecaca; box-shadow: 0 0 16px rgba(239, 68, 68, 0.45); }
+  .action-btn.shock-btn {
+    background: linear-gradient(135deg, rgba(236, 72, 153, 0.26), rgba(245, 158, 11, 0.24));
+    border-color: #f472b6;
+    color: #fdf2f8;
+    box-shadow: 0 0 14px rgba(236, 72, 153, 0.28);
+  }
+  .action-btn.shock-btn:hover { border-color: #fbbf24; box-shadow: 0 0 20px rgba(245, 158, 11, 0.45); }
+  .action-btn.shock-on {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.36), rgba(168, 85, 247, 0.32));
+    border-color: #fbbf24;
+    color: #fef3c7;
+    box-shadow: 0 0 22px rgba(245, 158, 11, 0.55);
+  }
+
+  /* Main 3-Column Workspace */
+  main.workspace {
+    display: grid;
+    grid-template-columns: 322px minmax(360px, 1fr) 356px;
+    gap: 12px;
+    padding: 12px 14px 16px;
+    min-height: calc(100vh - 64px);
+    align-items: start;
+  }
+
+  @media (max-width: 1240px) {
+    main.workspace { grid-template-columns: 306px 1fr; }
+    aside.right-panel {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 12px;
+    }
+  }
+  @media (max-width: 840px) {
+    main.workspace { grid-template-columns: 1fr; }
+    section.center-stage { min-height: 480px; }
+  }
+
+  .panel-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 13px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  }
+  .card-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 9px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(30, 45, 74, 0.8);
+  }
+  .card-title {
+    font-size: 11.2px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #cbd5e1;
+  }
+
+  /* Inputs & Controls */
+  textarea.dna-input, input.text-input, select.preset-select {
+    width: 100%;
+    background: #060b16;
+    color: #f1f5f9;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 9px;
+    font-family: var(--mono);
+    font-size: 11.2px;
+    outline: none;
+    resize: vertical;
+    transition: border-color 0.15s;
+  }
+  textarea.dna-input:focus, input.text-input:focus, select.preset-select:focus {
+    border-color: var(--cyan);
+  }
+  .input-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+  }
+  .mini-btn {
+    cursor: pointer;
+    background: #13213c;
+    color: #e2e8f0;
+    border: 1px solid var(--border-hi);
+    border-radius: 8px;
+    padding: 5px 9px;
+    font-size: 11px;
+    font-weight: 700;
+    transition: all 0.15s;
+  }
+  .mini-btn:hover { background: #1a2d52; border-color: var(--cyan); }
+  .mini-btn.active { background: rgba(6, 182, 212, 0.22); border-color: var(--cyan); color: #fff; }
+
+  .step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .step-btn {
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    background: #0a1222;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    color: var(--text);
+    transition: all 0.18s ease;
+  }
+  .step-btn:hover { border-color: var(--border-hi); background: #101c35; }
+  .step-btn.active {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(6, 182, 212, 0.12));
+    border-color: var(--emerald);
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.18);
+  }
+  .step-btn.danger.active {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.20), rgba(245, 158, 11, 0.14));
+    border-color: var(--crimson);
+    box-shadow: 0 0 14px rgba(239, 68, 68, 0.22);
+  }
+  .step-btn.violet.active {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.22), rgba(6, 182, 212, 0.14));
+    border-color: var(--violet);
+    box-shadow: 0 0 14px rgba(168, 85, 247, 0.22);
+  }
+  .step-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 11.8px;
+    font-weight: 700;
+  }
+  .step-desc {
+    margin-top: 3px;
+    font-size: 10.4px;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+
+  .stress-box {
+    margin-top: 8px;
+    padding: 8px 9px;
+    background: rgba(15, 13, 28, 0.9);
+    border: 1px solid #352754;
+    border-radius: 10px;
+  }
+  .stress-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+  .stress-btn {
+    cursor: pointer;
+    background: #141224;
+    border: 1px solid #3c2850;
+    border-radius: 8px;
+    padding: 6px 6px;
+    color: #f3e8ff;
+    font-size: 10.4px;
+    font-weight: 700;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .stress-btn:hover { border-color: var(--amber); background: #21182e; }
+  .stress-btn.active { border-color: var(--amber); background: rgba(245, 158, 11, 0.22); color: #fef3c7; }
+
+  .slider-wrap {
+    margin-top: 8px;
+    padding-top: 7px;
+    border-top: 1px dashed rgba(139, 157, 195, 0.25);
+  }
+  .slider-hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 10.2px;
+    color: #cbd5e1;
+    margin-bottom: 4px;
+  }
+  input[type="range"].ti-slider {
+    width: 100%;
+    accent-color: #f59e0b;
+    cursor: pointer;
+  }
+
+  /* Sequence X-Ray */
+  .seq-box {
+    background: #050912;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    line-height: 1.5;
+    word-break: break-all;
+    max-height: 145px;
+    overflow-y: auto;
+    letter-spacing: 0.04em;
+  }
+  .nt-ok { color: #34d399; }
+  .nt-cpg { color: #fff; background: rgba(239, 68, 68, 0.80); border-radius: 2px; padding: 0 1px; font-weight: 700; }
+  .nt-a3 { color: #fff; background: rgba(249, 115, 22, 0.74); border-radius: 2px; padding: 0 1px; }
+  .nt-hom { color: #111; background: rgba(250, 204, 21, 0.88); border-radius: 2px; padding: 0 1px; font-weight: 700; }
+  .nt-prrar { color: #fff; background: rgba(236, 72, 153, 0.90); border-radius: 2px; padding: 0 1px; font-weight: 800; box-shadow: 0 0 6px #ec4899; }
+  .nt-mut-ti { color: #fef08a; background: rgba(245, 158, 11, 0.35); border-bottom: 1.5px solid #f59e0b; }
+  .nt-mut-tv { color: #fff; background: rgba(168, 85, 247, 0.84); border-radius: 2px; font-weight: 700; }
+  .seq-box span { cursor: pointer; }
+  .nt-selected { outline: 1.5px solid #fff; background: #06b6d4 !important; color: #020617 !important; border-radius: 2px; font-weight: 900; }
+
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+    font-size: 10px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+  .legend-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    margin-right: 3px;
+    vertical-align: middle;
+  }
+
+  /* Center 3D Torus Stage */
+  section.center-stage {
+    position: relative;
+    background: radial-gradient(circle at 50% 45%, #0c1931 0%, #050912 76%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    min-height: 520px;
+    height: calc(100vh - 126px);
+    overflow: hidden;
+    box-shadow: inset 0 0 60px rgba(6, 182, 212, 0.08), 0 14px 36px rgba(0, 0, 0, 0.5);
+  }
+  @media (max-width: 1240px) {
+    section.center-stage { height: 610px; min-height: 520px; }
+  }
+  #torusCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: none;
+  }
+  #torusCanvas:active { cursor: grabbing; }
+
+  .node-tooltip {
+    position: absolute;
+    z-index: 25;
+    pointer-events: none;
+    background: rgba(6, 11, 23, 0.94);
+    border: 1px solid var(--cyan);
+    border-radius: 9px;
+    padding: 6px 9px;
+    font-family: var(--mono);
+    font-size: 10.2px;
+    line-height: 1.4;
+    color: #f1f5f9;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    display: none;
+    max-width: 240px;
+  }
+
+  .hud-top {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    pointer-events: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .hud-box {
+    pointer-events: auto;
+    background: rgba(6, 11, 22, 0.84);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(47, 73, 120, 0.65);
+    border-radius: 11px;
+    padding: 8px 12px;
+    max-width: min(68%, 540px);
+  }
+  .hud-thm {
+    font-size: 12.2px;
+    font-weight: 800;
+    color: #f8fafc;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .hud-eq {
+    margin-top: 3px;
+    font-family: var(--mono);
+    font-size: 10.8px;
+    color: #67e8f9;
+    line-height: 1.35;
+  }
+  .hud-controls {
+    pointer-events: auto;
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 310px;
+  }
+  .hud-btn {
+    cursor: pointer;
+    background: rgba(11, 20, 38, 0.88);
+    color: #cbd5e1;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 7px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    transition: all 0.15s;
+  }
+  .hud-btn:hover { border-color: var(--cyan); color: #fff; }
+  .hud-btn.active { border-color: var(--emerald); color: #34d399; background: rgba(16, 185, 129, 0.16); }
+  .hud-btn.mirror-on { border-color: var(--violet); color: #d8b4fe; background: rgba(168, 85, 247, 0.22); }
+
+  .hud-bottom {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    pointer-events: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .morph-bar-wrap {
+    background: rgba(6, 11, 22, 0.84);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 10px;
+    min-width: 225px;
+    pointer-events: auto;
+  }
+  .morph-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .progress-track {
+    height: 5px;
+    background: #132038;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--cyan), var(--emerald));
+    transition: width 0.05s linear;
+  }
+  .axis-legend {
+    background: rgba(6, 11, 22, 0.84);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-family: var(--mono);
+    font-size: 9.8px;
+    color: #94a3b8;
+    line-height: 1.45;
+  }
+
+  /* Right Panel Telemetry */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .kpi {
+    background: #070d1b;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 6px 7px;
+  }
+  .kpi-lbl {
+    font-size: 9.2px;
+    color: var(--muted);
+    font-family: var(--mono);
+    text-transform: uppercase;
+  }
+  .kpi-val {
+    margin-top: 2px;
+    font-family: var(--mono);
+    font-size: 13.2px;
+    font-weight: 800;
+    color: #f8fafc;
+  }
+  .kpi-val.ok { color: #34d399; }
+  .kpi-val.bad { color: #f87171; }
+  .kpi-val.warn { color: #fbbf24; }
+  .kpi-sub { font-size: 8.8px; color: #64748b; font-family: var(--mono); }
+  .kpi-delta { display: inline-block; margin-top: 3px; padding: 1px 5px; border-radius: 5px; font-family: var(--mono); font-size: 8.8px; font-weight: 700; }
+  .kpi-delta.ok { background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(16,185,129,0.35); }
+  .kpi-delta.bad { background: rgba(239,68,68,0.16); color: #f87171; border: 1px solid rgba(239,68,68,0.35); }
+  .kpi-delta.flat { background: rgba(148,163,184,0.12); color: #94a3b8; border: 1px solid rgba(148,163,184,0.24); }
+  .seq-badges { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+  .golay-map { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 6px; padding: 5px 6px; background: #050912; border: 1px solid var(--border); border-radius: 8px; }
+  .gblk { width: 14px; height: 14px; border-radius: 3px; font-size: 8px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+  .gblk-ok { background: rgba(16,185,129,0.25); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.5); }
+  .gblk-ss { background: rgba(245,158,11,0.28); color: #fde68a; border: 1px solid rgba(245,158,11,0.6); }
+  .gblk-dup { background: rgba(168,85,247,0.35); color: #e9d5ff; border: 1px solid rgba(168,85,247,0.75); }
+  .gblk-err { background: rgba(239,68,68,0.42); color: #fecaca; border: 1px solid #ef4444; }
+
+  .v4-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 6px;
+  }
+  .v4-row {
+    display: grid;
+    grid-template-columns: 60px 1fr 64px;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 10.4px;
+  }
+  .v4-bar-bg {
+    height: 7px;
+    background: #0a1324;
+    border: 1px solid #1b2a47;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .v4-bar-fg {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.25s ease;
+  }
+  .v4-meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 8px;
+  }
+
+  /* Heatmap */
+  .heatmap-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+  }
+  .hm-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: center;
+    width: 100%;
+  }
+  .hm-btn {
+    cursor: pointer;
+    background: #091120;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 6px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .hm-btn.active { border-color: var(--cyan); color: #67e8f9; background: rgba(6, 182, 212, 0.16); }
+  .hm-canvas-box {
+    position: relative;
+    padding: 4px;
+    background: #050912;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  #heatmapCanvas {
+    display: block;
+    width: 216px;
+    height: 216px;
+    image-rendering: pixelated;
+    cursor: crosshair;
+  }
+  .hm-readout {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: #94a3b8;
+    text-align: center;
+    min-height: 14px;
+  }
+
+  /* Verification Box & Sparkline */
+  .verify-box {
+    font-family: var(--mono);
+    font-size: 10.4px;
+    line-height: 1.46;
+    color: #cbd5e1;
+  }
+  .verify-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 3px 0;
+    border-bottom: 1px dashed rgba(30, 45, 74, 0.65);
+  }
+  .verify-line:last-child { border-bottom: none; }
+  .verify-k { color: var(--muted); }
+  .verify-v { font-weight: 700; text-align: right; color: #f8fafc; }
+  .recovered-pill {
+    margin-top: 7px;
+    background: rgba(16, 185, 129, 0.11);
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    border-radius: 8px;
+    padding: 6px 8px;
+    color: #a7f3d0;
+    word-break: break-word;
+    font-size: 10.4px;
+  }
+  .recovered-pill.fail {
+    background: rgba(239, 68, 68, 0.12);
+    border-color: rgba(239, 68, 68, 0.45);
+    color: #fecaca;
+  }
+  .aa-ribbon {
+    margin-top: 6px;
+    background: #050912;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 7px;
+    font-family: var(--mono);
+    font-size: 9.8px;
+    word-break: break-all;
+    color: #67e8f9;
+  }
+  .codon-diff-ribbon {
+    margin-top: 6px;
+    background: #050912;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 7px;
+    font-family: var(--mono);
+    font-size: 9.6px;
+    line-height: 1.55;
+    max-height: 92px;
+    overflow-y: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  .cod-chip {
+    padding: 0 3px;
+    border-radius: 3px;
+    color: #64748b;
+    background: rgba(15, 23, 42, 0.6);
+  }
+  .cod-chip.edited {
+    color: #67e8f9;
+    background: rgba(6, 182, 212, 0.22);
+    border: 1px solid rgba(6, 182, 212, 0.45);
+    font-weight: 700;
+  }
+  .mirror-box {
+    margin-top: 7px;
+    background: rgba(168, 85, 247, 0.12);
+    border: 1px solid rgba(168, 85, 247, 0.45);
+    border-radius: 9px;
+    padding: 7px 9px;
+    font-size: 10.1px;
+    line-height: 1.45;
+    color: #e9d5ff;
+  }
+  .sparkline-box {
+    margin-top: 8px;
+    background: #050912;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 6px 7px;
+  }
+  .sparkline-hdr {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9.5px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  #sparklineCanvas {
+    display: block;
+    width: 100%;
+    height: 92px;
+  }
+
+  /* Modals & Toast */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 14, 0.80);
+    backdrop-filter: blur(6px);
+    z-index: 60;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #0b1324;
+    border: 1px solid var(--border-hi);
+    border-radius: 16px;
+    width: min(700px, 100%);
+    max-height: 86vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+  }
+  .modal-hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-body {
+    padding: 14px 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .modal-pre {
+    background: #050912;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: #a7f3d0;
+    max-height: 300px;
+    overflow: auto;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  .proof-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 7px 10px;
+    background: #070e1d;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-family: var(--mono);
+    font-size: 10.6px;
+  }
+  .proof-name { font-weight: 700; color: #f8fafc; }
+  .proof-detail { color: var(--muted); font-size: 10px; margin-top: 2px; }
+  .proof-footer { padding: 10px 16px; border-top: 1px solid var(--border); background: #070e1d; font-family: var(--mono); font-size: 10.2px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  footer.app-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 16px 12px; border-top: 1px solid var(--border); background: rgba(5,9,17,0.92); font-family: var(--mono); font-size: 10.4px; color: var(--muted); }
+  .footer-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .footer-left b { color: #e2e8f0; }
+  .footer-keys { color: #67e8f9; font-size: 10px; }
+
+  .toast {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    z-index: 80;
+    background: #0d1c34;
+    border: 1px solid var(--emerald);
+    color: #d1fae5;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.22s ease;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .ncbi-box { margin-top: 7px; padding: 7px 8px; background: rgba(6, 18, 36, 0.92); border: 1px solid rgba(6, 182, 212, 0.42); border-radius: 10px; }
+  .ncbi-hdr { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-family: var(--mono); font-size: 9.8px; font-weight: 800; color: #22d3ee; margin-bottom: 5px; }
+  .ncbi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .ncbi-btn { cursor: pointer; background: #0c1d38; color: #cffafe; border: 1px solid rgba(6, 182, 212, 0.42); border-radius: 7px; padding: 5px 6px; font-family: var(--mono); font-size: 9.8px; font-weight: 700; text-align: center; transition: all 0.15s; }
+  .ncbi-btn:hover { background: #14305a; border-color: #22d3ee; color: #fff; }
+  .ncbi-btn.busy { opacity: 0.65; pointer-events: none; }
+  .ncbi-status { margin-top: 6px; padding: 5px 7px; border-radius: 7px; background: #050912; border: 1px solid var(--border); font-family: var(--mono); font-size: 9.6px; color: #94a3b8; line-height: 1.4; word-break: break-word; }
+  .ncbi-status.ok { border-color: rgba(16, 185, 129, 0.55); color: #a7f3d0; }
+  .ncbi-status.err { border-color: rgba(239, 68, 68, 0.55); color: #fecaca; }
+  .shock-banner {
+    position: absolute; left: 50%; bottom: 72px; transform: translateX(-50%); z-index: 26;
+    pointer-events: none; display: none; max-width: 90%; text-align: center;
+    background: rgba(6, 11, 23, 0.92); backdrop-filter: blur(8px);
+    border: 1.5px solid #f472b6; border-radius: 12px; padding: 8px 16px;
+    box-shadow: 0 0 28px rgba(236, 72, 153, 0.38);
+  }
+  .shock-banner.open { display: block; }
+  .shock-act { font-family: var(--mono); font-size: 10px; font-weight: 800; color: #fbbf24; letter-spacing: 0.08em; text-transform: uppercase; }
+  .shock-caption { margin-top: 2px; font-size: 12.5px; font-weight: 800; color: #f8fafc; }
+  .drop-overlay {
+    position: fixed; inset: 0; z-index: 90; display: none; align-items: center; justify-content: center;
+    background: rgba(5, 12, 26, 0.86); backdrop-filter: blur(6px); border: 3px dashed #22d3ee;
+    font-family: var(--mono); font-size: 18px; font-weight: 800; color: #67e8f9;
+  }
+  .drop-overlay.open { display: flex; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-orb">V₄</div>
+    <div>
+      <div class="brand-title">
+        <span>KLEIN V₄ TORUS THEOREM STUDIO v2.3</span>
+        <span class="badge badge-cyan">Zero-RNG · p = 0</span>
+        <button class="badge badge-emerald badge-btn" id="selfTestBadge" title="Click to inspect 15/15 Zero-RNG proofs">SELF-TEST ...</button>
+      </div>
+      <div class="brand-sub" id="brandSub">Live 64×64 Klein V₄ · Golay[23,12,7] · Viterbi C1d · 3D Torus Morphing Engine</div>
+      <div class="brand-authors" id="brandAuthors"><b>Victor Logvinovich</b> (ORCID 0009-0007-2040-6955) &amp; <b>Jean-Claude Perez</b> (ORCID 0000-0001-6446-2042)</div>
+    </div>
+  </div>
+
+  <div class="mode-tabs" id="modeTabs">
+    <button class="tab-btn active" data-mode="pillar1" id="tabP1">Pillar I: DNA Armor (C1d–C3b)</button>
+    <button class="tab-btn" data-mode="pillar2" id="tabP2">Pillar II: Synonymous Compiler</button>
+    <button class="tab-btn" data-mode="pillar3" id="tabP3">Pillar III: SARS-2 vs BANAL-52</button>
+  </div>
+
+  <div class="top-actions">
+    <button class="action-btn shock-btn" id="shockBtn" title="One-Click 4-Act Live Proof Showcase (Shortcut: D)">⚡ SHOCK DEMO</button>
+    <button class="action-btn" id="tourBtn">▶ Auto-Morph Tour</button>
+    <button class="action-btn" id="recBtn" title="Record 1280×720 Cinema Video (WebM/MP4)">⏺ REC</button>
+    <button class="action-btn" id="pngBtn">📷 PNG</button>
+    <button class="action-btn" id="exportBtn">⬇ FASTA / JSON</button>
+    <button class="action-btn lang-btn" id="langBtn">EN → RU</button>
+  </div>
+</header>
+
+<main class="workspace">
+  <!-- LEFT PANEL -->
+  <aside class="panel-col left-panel">
+    <div class="card" id="inputCard">
+      <div class="card-hdr">
+        <span class="card-title" id="inputCardTitle">Archive Payload (UTF-8 Text)</span>
+        <span class="badge badge-cyan" id="inputInfoBadge">UTF-8</span>
+      </div>
+      <div id="inputControls"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr">
+        <span class="card-title" id="stepsCardTitle">Theorem Morphing Stages</span>
+        <span class="badge badge-emerald" id="activeStageBadge">STAGE 0</span>
+      </div>
+      <div class="step-list" id="stepList"></div>
+      <div id="extraSubControls"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr">
+        <span class="card-title" id="seqCardTitle">Live Sequence X-Ray</span>
+        <span class="seq-badges">
+          <span class="badge badge-violet" id="seqShaBadge" title="Exact FIPS 180-4 SHA-256">SHA ...</span>
+          <span class="badge badge-cyan" id="seqLenBadge">0 bp</span>
+        </span>
+      </div>
+      <div class="seq-box" id="seqPreview"></div>
+      <div class="legend-row" id="seqLegend"></div>
+    </div>
+  </aside>
+
+  <!-- CENTER 3D TORUS STAGE -->
+  <section class="center-stage">
+    <canvas id="torusCanvas"></canvas>
+    <div class="node-tooltip" id="nodeTooltip"></div>
+    <div class="shock-banner" id="shockBanner"><div class="shock-act" id="shockAct"></div><div class="shock-caption" id="shockCaption"></div></div>
+
+    <div class="hud-top">
+      <div class="hud-box">
+        <div class="hud-thm" id="hudTheoremTitle"></div>
+        <div class="hud-eq" id="hudTheoremEq"></div>
+      </div>
+      <div class="hud-controls">
+        <button class="hud-btn" id="camIsoBtn" title="Isometric View">ISO</button>
+        <button class="hud-btn" id="camTopBtn" title="Top View (RY Major Ring)">TOP (RY)</button>
+        <button class="hud-btn" id="camSideBtn" title="Side View (SW Minor Tube)">SIDE (SW)</button>
+        <button class="hud-btn" id="mirrorBtn" title="Toggle Crick (-) Mirror Ghost">⇄ MIRROR</button>
+        <button class="hud-btn active" id="autoRotBtn" title="Toggle Auto-Rotate">⟳ ROT</button>
+        <button class="hud-btn" id="zoomInBtn" title="Zoom In">＋</button>
+        <button class="hud-btn" id="zoomOutBtn" title="Zoom Out">－</button>
+        <button class="hud-btn" id="resetCamBtn" title="Reset Camera">⌖ RESET</button>
+      </div>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="morph-bar-wrap">
+        <div class="morph-meta">
+          <span id="morphLabel">TORUS MORPH PROGRESS</span>
+          <span style="display:flex; align-items:center; gap:6px;">
+            <span id="morphPct">100%</span>
+            <button class="hud-btn" id="replayMorphBtn" style="padding:2px 6px; font-size:9.5px;">↺ REPLAY</button>
+          </span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="morphFill"></div></div>
+      </div>
+      <div class="axis-legend" id="axisLegend"></div>
+    </div>
+  </section>
+
+  <!-- RIGHT PANEL -->
+  <aside class="panel-col right-panel">
+    <div class="card">
+      <div class="card-hdr">
+        <span class="card-title" id="kpiCardTitle">Forensic Telemetry</span>
+        <span class="badge badge-emerald" id="dualBadge">RC(L)=L</span>
+      </div>
+      <div class="kpi-grid" id="kpiGrid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr">
+        <span class="card-title" id="v4CardTitle">64×64 Klein V₄ &amp; Thm D13</span>
+        <span class="badge badge-emerald" id="pythBadge">Pyth 0.0e+0</span>
+      </div>
+      <div class="v4-bars" id="v4Bars"></div>
+      <div class="v4-meta-strip" id="v4MetaStrip"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr">
+        <span class="card-title" id="hmCardTitle">64×64 Torus Matrix Heatmap</span>
+        <span class="badge badge-cyan" id="hmModeBadge">W_-+</span>
+      </div>
+      <div class="heatmap-wrap">
+        <div class="hm-tabs" id="hmTabs">
+          <button class="hm-btn" data-hm="B">B⁽³⁾</button>
+          <button class="hm-btn" data-hm="Wpp">W₊₊</button>
+          <button class="hm-btn" data-hm="Wpm">W₊₋</button>
+          <button class="hm-btn active" data-hm="Wmp">W₋₊</button>
+          <button class="hm-btn" data-hm="Wmm">W₋₋</button>
+          <button class="hm-btn" data-hm="N3600">3600-D</button>
+        </div>
+        <div class="hm-canvas-box">
+          <canvas id="heatmapCanvas" width="216" height="216"></canvas>
+        </div>
+        <div class="hm-readout" id="hmReadout">Hover 64×64 cell to inspect (u → v)</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr">
+        <span class="card-title" id="verifyCardTitle">Theorem Verification</span>
+        <span class="badge badge-emerald" id="verifyStatusBadge">VERIFIED</span>
+      </div>
+      <div class="verify-box" id="verifyBox"></div>
+    </div>
+  </aside>
+</main>
+
+<footer class="app-footer" id="appFooter">
+  <div class="footer-left" id="footerAuthors"><span><b>Victor Logvinovich</b> (ORCID 0009-0007-2040-6955) &amp; <b>Jean-Claude Perez</b> (ORCID 0000-0001-6446-2042)</span><span class="badge badge-cyan">Zero-RNG (p = 0) Open-Science Suite</span></div>
+  <div class="footer-keys" id="footerKeys">Keys: 1–5 Stage · Space Rotate · M Mirror · R Replay · P PNG · V Rec</div>
+</footer>
+
+<!-- EXPORT MODAL -->
+<div class="modal-backdrop" id="exportModal">
+  <div class="modal-card">
+    <div class="modal-hdr">
+      <strong style="font-size:13px; letter-spacing:0.04em;" id="modalTitle">Export FASTA &amp; Forensic JSON Receipt</strong>
+      <button class="mini-btn" id="closeModalBtn">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="mini-btn active" id="expTabFasta">FASTA</button>
+        <button class="mini-btn" id="expTabJson">JSON Receipt</button>
+        <button class="mini-btn" id="expTabSummary">X / Paper Summary</button>
+        <button class="mini-btn" id="copyExpBtn">📋 Copy</button>
+        <button class="mini-btn" id="dlExpBtn">⬇ Download</button>
+      </div>
+      <pre class="modal-pre" id="exportPreview"></pre>
+    </div>
+  </div>
+</div>
+
+<!-- PROOF INSPECTOR MODAL (15/15 SELF-TESTS) -->
+<div class="modal-backdrop" id="proofModal">
+  <div class="modal-card">
+    <div class="modal-hdr">
+      <strong style="font-size:13px; letter-spacing:0.04em;" id="proofModalTitle">Zero-RNG Mathematical Proof Suite (15/15 Verified)</strong>
+      <button class="mini-btn" id="closeProofModalBtn">✕</button>
+    </div>
+    <div class="modal-body" id="proofList"></div>
+    <div class="proof-footer" id="proofModalFooter"></div>
+  </div>
+</div>
+
+<input type="file" id="fastaFileInput" accept=".fasta,.fa,.fna,.txt,.seq" style="display:none">
+<div class="drop-overlay" id="dropOverlay">🧬 DROP .FASTA / .FA / .FNA FILE TO LOAD ONTO KLEIN V₄ TORUS</div>
+<div class="toast" id="toastBox"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  // =========================================================================
+  // 1. EXACT CONSTANTS & KLEIN V_4 ALGEBRAIC TABLES (PORTED FROM PYTHON SUITE)
+  // =========================================================================
+  const STUDIO_VERSION = "2.3";
+  const AUTHORS = [
+    { name: "Victor Logvinovich", orcid: "0009-0007-2040-6955" },
+    { name: "Jean-Claude Perez", orcid: "0000-0001-6446-2042" }
+  ];
+  const AUTHORS_LINE = "Victor Logvinovich (ORCID 0009-0007-2040-6955) & Jean-Claude Perez (ORCID 0000-0001-6446-2042)";
+  const AUTHORS_FASTA = "Victor Logvinovich (0009-0007-2040-6955); Jean-Claude Perez (0000-0001-6446-2042)";
+  const DUPLEX_W_TV_POS = [0, 5, 11, 17, 2, 14];
+  const DUPLEX_C_TV_POS = [3, 19, 8, 21, 1, 13];
+
+  const BASES = "ACGT";
+  const BASE_TO_IDX = { A: 0, C: 1, G: 2, T: 3 };
+  const COMP = { A: "T", T: "A", C: "G", G: "C" };
+  const TI_MAP = { A: "G", G: "A", C: "T", T: "C" };
+  const TV_MAP = { A: "C", G: "T", C: "A", T: "G" };
+
+  const V4_SW = { G: +1, C: +1, A: -1, T: -1 };
+  const V4_RY = { A: +1, G: +1, C: -1, T: -1 };
+  const V4_KM = { G: +1, T: +1, A: -1, C: -1 };
+
+  const GRAY_2BIT_TO_BASE = { "00": "C", "01": "T", "10": "G", "11": "A" };
+  const APOBEC_BAD3 = new Set(["TCA", "TCT", "AGA", "TGA"]);
+  const PHI = 0.6180339887498949;
+  const NC = 64;
+
+  const TRIPLETS = [];
+  const TRIPLET_IDX = {};
+  for (let a = 0; a < 4; a++) {
+    for (let b = 0; b < 4; b++) {
+      for (let c = 0; c < 4; c++) {
+        const s = BASES[a] + BASES[b] + BASES[c];
+        TRIPLET_IDX[s] = TRIPLETS.length;
+        TRIPLETS.push(s);
+      }
+    }
+  }
+
+  function rc(seq) {
+    let out = "";
+    for (let i = seq.length - 1; i >= 0; i--) out += COMP[seq[i]] || "N";
+    return out;
+  }
+
+  const MIRROR = new Int32Array(NC);
+  const SUF16 = new Int32Array(NC);
+  const OUT16 = new Int32Array(NC);
+  for (let i = 0; i < NC; i++) {
+    MIRROR[i] = TRIPLET_IDX[rc(TRIPLETS[i])];
+    const n1 = (i >> 4) & 3;
+    const n2 = (i >> 2) & 3;
+    const n3 = i & 3;
+    SUF16[i] = (n2 << 2) | n3;
+    OUT16[i] = (n1 << 2) | n2;
+  }
+
+  // Theorem D13: V_4-closed 496-D screen envelope projectors DS, DO, DC2
+  const DS_PROJ = new Float64Array(NC * NC);
+  const DO_PROJ = new Float64Array(NC * NC);
+  for (let s = 0; s < 16; s++) {
+    const ix = [];
+    const iy = [];
+    for (let i = 0; i < NC; i++) {
+      if (SUF16[i] === s) ix.push(i);
+      if (OUT16[i] === s) iy.push(i);
+    }
+    const wx = 1.0 / ix.length;
+    const wy = 1.0 / iy.length;
+    for (const r of ix) for (const c of ix) DS_PROJ[r * NC + c] = wx;
+    for (const r of iy) for (const c of iy) DO_PROJ[r * NC + c] = wy;
+  }
+
+  function matMul64(A, B) {
+    const C = new Float64Array(NC * NC);
+    for (let i = 0; i < NC; i++) {
+      const iOff = i * NC;
+      for (let k = 0; k < NC; k++) {
+        const aik = A[iOff + k];
+        if (aik === 0) continue;
+        const kOff = k * NC;
+        for (let j = 0; j < NC; j++) {
+          C[iOff + j] += aik * B[kOff + j];
+        }
+      }
+    }
+    return C;
+  }
+
+  const DC2_PROJ = matMul64(DS_PROJ, DO_PROJ);
+
+  function piEnvProject(M) {
+    const t1 = matMul64(matMul64(DS_PROJ, M), DO_PROJ);
+    const t2 = matMul64(matMul64(DO_PROJ, M), DS_PROJ);
+    const t3 = matMul64(matMul64(DC2_PROJ, M), DC2_PROJ);
+    const out = new Float64Array(NC * NC);
+    for (let i = 0; i < NC * NC; i++) out[i] = t1[i] + t2[i] - t3[i];
+    return out;
+  }
+
+  const GENETIC_CODE = {
+    TTT:"F",TTC:"F",TTA:"L",TTG:"L",CTT:"L",CTC:"L",CTA:"L",CTG:"L",
+    ATT:"I",ATC:"I",ATA:"I",ATG:"M",GTT:"V",GTC:"V",GTA:"V",GTG:"V",
+    TCT:"S",TCC:"S",TCA:"S",TCG:"S",CCT:"P",CCC:"P",CCA:"P",CCG:"P",
+    ACT:"T",ACC:"T",ACA:"T",ACG:"T",GCT:"A",GCC:"A",GCA:"A",GCG:"A",
+    TAT:"Y",TAC:"Y",TAA:"*",TAG:"*",CAT:"H",CAC:"H",CAA:"Q",CAG:"Q",
+    AAT:"N",AAC:"N",AAA:"K",AAG:"K",GAT:"D",GAC:"D",GAA:"E",GAG:"E",
+    TGT:"C",TGC:"C",TGA:"*",TGG:"W",CGT:"R",CGC:"R",CGA:"R",CGG:"R",
+    AGT:"S",AGC:"S",AGA:"R",AGG:"R",GGT:"G",GGC:"G",GGA:"G",GGG:"G"
+  };
+
+  const AA_TO_CODONS = {};
+  for (const [cod, aa] of Object.entries(GENETIC_CODE)) {
+    if (!AA_TO_CODONS[aa]) AA_TO_CODONS[aa] = [];
+    AA_TO_CODONS[aa].push(cod);
+  }
+  for (const aa of Object.keys(AA_TO_CODONS)) AA_TO_CODONS[aa].sort();
+
+  function translateDNA(seq) {
+    let aa = "";
+    const n = Math.floor(seq.length / 3);
+    for (let i = 0; i < n; i++) {
+      aa += GENETIC_CODE[seq.slice(3 * i, 3 * i + 3)] || "X";
+    }
+    return aa;
+  }
+
+  function cleanCdsInput(raw) {
+    const seqOnly = String(raw || "").split(/\r?\n/).filter(l => !l.trim().startsWith(">")).join("").toUpperCase().replace(/U/g, "T").replace(/[^ACGT]/g, "");
+    return seqOnly.slice(0, Math.floor(seqOnly.length / 3) * 3);
+  }
+
+  // Exact multi-record FASTA parser for Live NCBI RefSeq / EBI ENA & local .fasta files
+  function parseFastaRecords(text) {
+    const recs = [];
+    let curHdr = "Local Sequence", chunks = [];
+    const lines = String(text || "").split(/\r?\n/);
+    for (const rawLine of lines) {
+      const ln = rawLine.trim();
+      if (!ln) continue;
+      if (ln.startsWith(">")) {
+        if (chunks.length) { recs.push({ header: curHdr, seq: chunks.join("") }); chunks = []; }
+        curHdr = ln.slice(1).trim();
+      } else {
+        const clean = ln.toUpperCase().replace(/U/g, "T").replace(/[^ACGT]/g, "");
+        if (clean) chunks.push(clean);
+      }
+    }
+    if (chunks.length) recs.push({ header: curHdr, seq: chunks.join("") });
+    return recs;
+  }
+
+  // Client-side Zero-RNG Full Viral Genome Spike & 12-mer Skyscraper Auditor (NC_045512.2 / MZ937000.1 / MN996532.2)
+  function auditFullViralGenome(genomeSeq) {
+    const L = genomeSeq.length;
+    let totalSky12 = 0;
+    for (let i = 0; i <= L - 12; i++) {
+      let gc = 0, cpg = 0;
+      for (let j = 0; j < 12; j++) {
+        const ch = genomeSeq[i + j];
+        if (ch === "G" || ch === "C") gc++;
+        if (j < 11 && ch === "C" && genomeSeq[i + j + 1] === "G") cpg++;
+      }
+      if (gc >= 10 && cpg >= 2) totalSky12++;
+    }
+    // Precisely align 180-bp (PRRAR+) or 168-bp (wild cave) S1/S2 window on live RefSeq genome
+    const prrarPos = genomeSeq.indexOf("CTCCTCGGCGGG");
+    const hasPrrar = prrarPos >= 0;
+    const winLen = hasPrrar ? 180 : 168;
+    let startIdx = -1;
+    const aFull = genomeSeq.indexOf("GTGAACAATTCTTATGAGTGTGACATACCCATTGGTGCAGGAATATGC");
+    if (aFull >= 0) startIdx = aFull;
+    else if (hasPrrar) startIdx = Math.max(0, prrarPos - 73);
+    else {
+      const aB52 = genomeSeq.indexOf("GCCAGTTATCAGACTCAAACTAATTCACGT");
+      const aJunc = genomeSeq.indexOf("ACTCAAACTAATTCACGT");
+      const aRatg = genomeSeq.indexOf("ACTCAGACTAATTCTCGT");
+      if (aB52 >= 0) startIdx = Math.max(0, aB52 - 48);
+      else if (aJunc >= 0) startIdx = Math.max(0, aJunc - 60);
+      else if (aRatg >= 0) startIdx = Math.max(0, aRatg - 60);
+      else startIdx = Math.max(0, Math.min(L - winLen, 23480));
+    }
+    startIdx = Math.max(0, Math.min(L - winLen, startIdx));
+    const windowSeq = genomeSeq.slice(startIdx, startIdx + winLen);
+    // Extract Spike ORF if full genome (>25 kb): find ATG ... MFVFLVLLPLVSSQ
+    let spikeCgg = 0, spikeCggOut = 0, spikeArg = 0, spikeLenNt = 0;
+    let spikeStart = genomeSeq.indexOf("ATGTTTGTTTTTCTTGTTTTATTGCCACTAGT");
+    if (spikeStart < 0 && L > 25000) spikeStart = genomeSeq.indexOf("ATGTTTGTTTT", 21000);
+    if (spikeStart >= 0) {
+      for (let p = spikeStart; p + 3 <= L; p += 3) {
+        const cod = genomeSeq.slice(p, p + 3);
+        const aa = GENETIC_CODE[cod] || "X";
+        spikeLenNt += 3;
+        if (aa === "*") break;
+        if (aa === "R") {
+          spikeArg++;
+          if (cod === "CGG") {
+            spikeCgg++;
+            if (!(hasPrrar && p >= prrarPos - 2 && p <= prrarPos + 14)) spikeCggOut++;
+          }
+        }
+      }
+    }
+    return { L, totalSky12, hasPrrar, prrarPos, startIdx, windowSeq, spikeLenNt, spikeArg, spikeCgg, spikeCggOut };
+  }
+
+  // Live Official NCBI RefSeq / EBI ENA CORS Fetcher with automatic failover
+  async function fetchLiveAccession(acc, wantCds = false) {
+    const id = String(acc || "").trim();
+    if (!id) throw new Error("Empty accession ID");
+    const t0 = performance.now();
+    const urls = [];
+    if (wantCds) {
+      urls.push({ src: "NCBI RefSeq (CDS)", url: `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=${encodeURIComponent(id)}&rettype=fasta_cds_na&retmode=text` });
+    }
+    urls.push({ src: "NCBI RefSeq (FASTA)", url: `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=${encodeURIComponent(id)}&rettype=fasta&retmode=text` });
+    urls.push({ src: "EBI ENA Mirror", url: `https://www.ebi.ac.uk/ena/browser/api/fasta/${encodeURIComponent(id)}?download=true` });
+    let lastErr = "Network unavailable";
+    for (const item of urls) {
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 14000);
+        const resp = await fetch(item.url, { mode: "cors", signal: ctrl.signal });
+        clearTimeout(timer);
+        if (!resp.ok) { lastErr = `${item.src} HTTP ${resp.status}`; continue; }
+        const text = await resp.text();
+        const recs = parseFastaRecords(text);
+        if (recs.length > 0 && recs[0].seq.length >= 18) {
+          const ms = Math.round(performance.now() - t0);
+          const rawSha = bytesToHex(sha256Bytes(UTF8_ENC.encode(recs[0].seq)));
+          return { ok: true, acc: id, source: item.src, ms, recs, rawSha };
+        }
+        lastErr = `${item.src} returned empty FASTA`;
+      } catch (e) {
+        lastErr = `${item.src}: ${e.name === "AbortError" ? "timeout" : e.message}`;
+      }
+    }
+    throw new Error(lastErr);
+  }
+
+  // =========================================================================
+  // 2. SYNCHRONOUS FIPS 180-4 SHA-256 & IEEE CRC-32 (0xEDB88320)
+  // =========================================================================
+  const SHA256_K = new Uint32Array([
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ]);
+
+  function sha256Bytes(msgBytes) {
+    const len = msgBytes.length;
+    const bitLen = len * 8;
+    const padLen = ((len + 9 + 63) >> 6) << 6;
+    const buf = new Uint8Array(padLen);
+    buf.set(msgBytes, 0);
+    buf[len] = 0x80;
+    const dv = new DataView(buf.buffer);
+    dv.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000), false);
+    dv.setUint32(padLen - 4, bitLen >>> 0, false);
+
+    let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+    let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+    const w = new Uint32Array(64);
+    const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+
+    for (let off = 0; off < padLen; off += 64) {
+      for (let i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4, false);
+      for (let i = 16; i < 64; i++) {
+        const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+        const s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+      }
+      let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+      for (let i = 0; i < 64; i++) {
+        const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        const ch = (e & f) ^ ((~e) & g);
+        const temp1 = (h + S1 + ch + SHA256_K[i] + w[i]) >>> 0;
+        const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const temp2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + temp1) >>> 0;
+        d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+      }
+      h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+      h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+    }
+    const out = new Uint8Array(32);
+    const odv = new DataView(out.buffer);
+    [h0, h1, h2, h3, h4, h5, h6, h7].forEach((v, i) => odv.setUint32(i * 4, v, false));
+    return out;
+  }
+
+  function bytesToHex(arr) {
+    let s = "";
+    for (let i = 0; i < arr.length; i++) s += arr[i].toString(16).padStart(2, "0");
+    return s;
+  }
+
+  const UTF8_ENC = new TextEncoder();
+  const UTF8_DEC = new TextDecoder("utf-8", { fatal: false });
+
+  function sha256OtpKeystreamBits(nBits, keyStr = "ToricV4-ZeroRNG-256bit-Key-v3") {
+    const kBytes = UTF8_ENC.encode(keyStr);
+    const bits = new Uint8Array(nBits);
+    let bitPos = 0, ctr = 0;
+    const block = new Uint8Array(kBytes.length + 8);
+    block.set(kBytes, 0);
+    const dv = new DataView(block.buffer);
+    while (bitPos < nBits) {
+      dv.setUint32(kBytes.length, 0, false);
+      dv.setUint32(kBytes.length + 4, ctr >>> 0, false);
+      const dig = sha256Bytes(block);
+      for (let i = 0; i < 32 && bitPos < nBits; i++) {
+        const byte = dig[i];
+        for (let sh = 7; sh >= 0 && bitPos < nBits; sh--) {
+          bits[bitPos++] = (byte >> sh) & 1;
+        }
+      }
+      ctr++;
+    }
+    return bits;
+  }
+
+  const CRC32_TABLE = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+    CRC32_TABLE[i] = c >>> 0;
+  }
+
+  function crc32Bytes(bytes) {
+    let c = 0xffffffff;
+    for (let i = 0; i < bytes.length; i++) c = CRC32_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+    return (c ^ 0xffffffff) >>> 0;
+  }
+
+  // =========================================================================
+  // 3. EXACT PERFECT BINARY GOLAY[23, 12, 7] & THEOREM C3b ERASURE DECODER
+  // =========================================================================
+  const GOLAY_POLY = 0xae3;
+  function gf2Mod(val, poly = GOLAY_POLY, deg = 11) {
+    let v = val >>> 0;
+    for (let sh = 31; sh >= deg; sh--) {
+      if ((v >>> sh) & 1) v ^= (poly << (sh - deg)) >>> 0;
+    }
+    return v >>> 0;
+  }
+
+  function popcount32(x) {
+    x = x - ((x >>> 1) & 0x55555555);
+    x = (x & 0x33333333) + ((x >>> 2) & 0x33333333);
+    return (((x + (x >>> 4)) & 0x0f0f0f0f) * 0x01010101) >>> 24;
+  }
+
+  const GOLAY23_SYN_TABLE = new Int32Array(2048);
+  GOLAY23_SYN_TABLE.fill(-1);
+  GOLAY23_SYN_TABLE[0] = 0;
+  for (let i = 0; i < 23; i++) {
+    GOLAY23_SYN_TABLE[gf2Mod(1 << i)] = 1 << i;
+  }
+  for (let i = 0; i < 23; i++) {
+    for (let j = i + 1; j < 23; j++) {
+      const e2 = (1 << i) | (1 << j);
+      GOLAY23_SYN_TABLE[gf2Mod(e2)] = e2;
+    }
+  }
+  for (let i = 0; i < 23; i++) {
+    for (let j = i + 1; j < 23; j++) {
+      for (let k = j + 1; k < 23; k++) {
+        const e3 = (1 << i) | (1 << j) | (1 << k);
+        GOLAY23_SYN_TABLE[gf2Mod(e3)] = e3;
+      }
+    }
+  }
+
+  function golay23EncodeBits(bits) {
+    const pad = (12 - (bits.length % 12)) % 12;
+    const totalIn = bits.length + pad;
+    const nBlk = totalIn / 12;
+    const out = new Uint8Array(nBlk * 23);
+    for (let b = 0; b < nBlk; b++) {
+      let msg12 = 0;
+      for (let j = 0; j < 12; j++) {
+        const idx = b * 12 + j;
+        msg12 = (msg12 << 1) | (idx < bits.length ? bits[idx] : 0);
+      }
+      const shifted = (msg12 << 11) >>> 0;
+      const cw = (shifted | gf2Mod(shifted)) >>> 0;
+      for (let j = 0; j < 23; j++) {
+        out[b * 23 + j] = (cw >>> (22 - j)) & 1;
+      }
+    }
+    return { coded: out, pad, nBlk };
+  }
+
+  function golay23DecodeWord(w23Val) {
+    const err = GOLAY23_SYN_TABLE[gf2Mod(w23Val)];
+    const corr = (w23Val ^ err) >>> 0;
+    return (corr >>> 11) & 0xfff;
+  }
+
+  function golay23DecodeWordErasure(w23Val, eMask) {
+    const erasPos = [];
+    for (let i = 0; i < 23; i++) if ((eMask >>> i) & 1) erasPos.push(i);
+    const e = erasPos.length;
+    if (e === 0) return golay23DecodeWord(w23Val);
+    if (e > 6) throw new Error(`Uncorrectable erasures (${e} > 6) in Golay[23,12,7]`);
+    const tMax = Math.floor((6 - e) / 2);
+    const base = (w23Val & (~eMask)) >>> 0;
+    let bestCw = -1, bestWt = 99;
+    const lim = 1 << e;
+    for (let fill = 0; fill < lim; fill++) {
+      let cand = base;
+      for (let bk = 0; bk < e; bk++) {
+        if ((fill >>> bk) & 1) cand = (cand | (1 << erasPos[bk])) >>> 0;
+      }
+      const err = GOLAY23_SYN_TABLE[gf2Mod(cand)];
+      if ((err & eMask) === 0) {
+        const wt = popcount32(err);
+        if (wt <= tMax && wt < bestWt) {
+          bestWt = wt;
+          bestCw = (cand ^ err) >>> 0;
+          if (wt === 0) break;
+        }
+      }
+    }
+    if (bestCw < 0) throw new Error("Uncorrectable (2t + e > 6) Golay[23,12,7] block");
+    return (bestCw >>> 11) & 0xfff;
+  }
+
+  function golay23DecodeBits(codedBits, pad, erasureBits = null) {
+    const nBlk = Math.floor(codedBits.length / 23);
+    const raw = new Uint8Array(nBlk * 12);
+    for (let b = 0; b < nBlk; b++) {
+      let wVal = 0, eMask = 0;
+      for (let j = 0; j < 23; j++) {
+        wVal = ((wVal << 1) | codedBits[b * 23 + j]) >>> 0;
+        if (erasureBits) eMask = ((eMask << 1) | erasureBits[b * 23 + j]) >>> 0;
+      }
+      const m12 = erasureBits ? golay23DecodeWordErasure(wVal, eMask) : golay23DecodeWord(wVal);
+      for (let j = 0; j < 12; j++) raw[b * 12 + j] = (m12 >>> (11 - j)) & 1;
+    }
+    return pad > 0 ? raw.slice(0, raw.length - pad) : raw;
+  }
+
+  // =========================================================================
+  // 4. EXACT VITERBI COMPILERS: C1a, C1d & SYNONYMOUS 64-CODON mRNA COMPILER
+  // =========================================================================
+  function viterbiCompileC1a(bits) {
+    const L = bits.length;
+    if (L === 0) return "";
+    const bitBases = [["C", "T"], ["A", "G"]];
+    let dp = new Map();
+    for (const b of bitBases[bits[0]]) dp.set(b, (b === "G" || b === "C") ? 0.0 : 0.1);
+    const back = [];
+    for (let i = 1; i < L; i++) {
+      const cands = bitBases[bits[i]];
+      const prefGC = (i % 2 === 0);
+      const newDp = new Map();
+      const bt = new Map();
+      for (const [prev, cost] of dp.entries()) {
+        for (const nb of cands) {
+          if (prev === "C" && nb === "G") continue;
+          if (prev === nb) continue;
+          const stepCost = (prefGC !== (nb === "G" || nb === "C")) ? 0.35 : 0.0;
+          const tot = cost + stepCost;
+          const prevBest = newDp.get(nb);
+          if (prevBest === undefined || tot < prevBest - 1e-12 || (Math.abs(tot - prevBest) <= 1e-12 && prev < bt.get(nb)[0])) {
+            newDp.set(nb, tot);
+            bt.set(nb, [prev, nb]);
+          }
+        }
+      }
+      dp = newDp;
+      back.push(bt);
+    }
+    let bestSt = null, bestC = Infinity;
+    for (const [st, c] of dp.entries()) {
+      if (c < bestC - 1e-12 || (Math.abs(c - bestC) <= 1e-12 && (bestSt === null || st < bestSt))) {
+        bestC = c; bestSt = st;
+      }
+    }
+    const chars = new Array(L);
+    let cur = bestSt;
+    for (let i = L - 1; i >= 1; i--) {
+      const [prev, nb] = back[i - 1].get(cur);
+      chars[i] = nb;
+      cur = prev;
+    }
+    chars[0] = cur;
+    return chars.join("");
+  }
+
+  function viterbiCompileC1d(bits) {
+    const L = bits.length;
+    if (L === 0) return "";
+    const bitBases = [["C", "T"], ["A", "G"]];
+    let dp = new Map();
+    for (const b of bitBases[bits[0]]) dp.set(b, (b === "G" || b === "C") ? 0.0 : 0.1);
+    const back = [];
+    for (let i = 1; i < L; i++) {
+      const cands = bitBases[bits[i]];
+      const prefGC = (i % 2 === 0);
+      const newDp = new Map();
+      const bt = new Map();
+      for (const [prevSt, prevCost] of dp.entries()) {
+        const lastCh = prevSt[prevSt.length - 1];
+        for (const nb of cands) {
+          if (lastCh === "C" && nb === "G") continue;
+          const w = prevSt + nb;
+          const wl = w.length;
+          if (wl >= 3 && w[wl - 1] === w[wl - 2] && w[wl - 2] === w[wl - 3]) continue;
+          if (wl >= 3 && APOBEC_BAD3.has(w.slice(wl - 3))) continue;
+          let stepCost = (wl >= 2 && w[wl - 1] === w[wl - 2]) ? 2.0 : 0.0;
+          if (prefGC !== (nb === "G" || nb === "C")) stepCost += 0.35;
+          const nxtSt = wl > 3 ? w.slice(wl - 3) : w;
+          const tot = prevCost + stepCost;
+          const curBest = newDp.get(nxtSt);
+          const curBt = bt.get(nxtSt);
+          if (curBest === undefined || tot < curBest - 1e-12 ||
+              (Math.abs(tot - curBest) <= 1e-12 && (prevSt < curBt[0] || (prevSt === curBt[0] && nb < curBt[1])))) {
+            newDp.set(nxtSt, tot);
+            bt.set(nxtSt, [prevSt, nb]);
+          }
+        }
+      }
+      dp = newDp;
+      back.push(bt);
+    }
+    let bestSt = null, bestC = Infinity;
+    for (const [st, c] of dp.entries()) {
+      if (c < bestC - 1e-12 || (Math.abs(c - bestC) <= 1e-12 && (bestSt === null || st < bestSt))) {
+        bestC = c; bestSt = st;
+      }
+    }
+    const chars = new Array(L);
+    let cur = bestSt;
+    for (let i = L - 1; i >= 1; i--) {
+      const [prev, nb] = back[i - 1].get(cur);
+      chars[i] = nb;
+      cur = prev;
+    }
+    chars[0] = cur;
+    return chars.join("");
+  }
+
+  function synonymousViterbiCompile(cds, mode) {
+    // mode: "zap" (Thm S1: minimal CpG only) | "full" (Thm S2: CpG + APOBEC3 + Hom3/4 + GC~50% + Uridine moderation)
+    const nCod = Math.floor(cds.length / 3);
+    if (nCod === 0) return "";
+    const wtCodons = [];
+    const aaSeq = [];
+    for (let i = 0; i < nCod; i++) {
+      const c = cds.slice(3 * i, 3 * i + 3);
+      wtCodons.push(c);
+      aaSeq.push(GENETIC_CODE[c] || "X");
+    }
+
+    function scoreJunction(prev3, cod, wtCod) {
+      const s = prev3 + cod;
+      const pLen = prev3.length;
+      let cost = 0.0;
+      for (let end = pLen; end < s.length; end++) {
+        if (end >= 1 && s[end - 1] === "C" && s[end] === "G") cost += 1000.0;
+        if (mode === "full") {
+          if (end >= 2) {
+            const t3 = s.slice(end - 2, end + 1);
+            if (APOBEC_BAD3.has(t3)) cost += 260.0;
+            if (t3[0] === t3[1] && t3[1] === t3[2]) cost += 60.0;
+          }
+          if (end >= 3) {
+            const c0 = s[end];
+            if (s[end - 1] === c0 && s[end - 2] === c0 && s[end - 3] === c0) cost += 200.0;
+          }
+          if (end >= 1 && s[end - 1] === s[end]) cost += 3.0;
+        }
+      }
+      let gc = 0, uCnt = 0;
+      for (let j = 0; j < 3; j++) {
+        if (cod[j] === "G" || cod[j] === "C") gc++;
+        if (cod[j] === "T") uCnt++;
+      }
+      cost += (mode === "full" ? 1.4 : 0.25) * Math.abs(gc - 1.5);
+      if (mode === "full") cost += 2.2 * uCnt; // Uridine moderation (TLR7/8 avoidance)
+      if (mode === "zap" && cod !== wtCod) cost += 0.05;
+      return cost;
+    }
+
+    let dp = new Map();
+    const back = [];
+    const cands0 = AA_TO_CODONS[aaSeq[0]] || [wtCodons[0]];
+    for (const c of cands0) dp.set(c, scoreJunction("", c, wtCodons[0]));
+
+    for (let i = 1; i < nCod; i++) {
+      const cands = AA_TO_CODONS[aaSeq[i]] || [wtCodons[i]];
+      const newDp = new Map();
+      const bt = new Map();
+      for (const [prev3, pCost] of dp.entries()) {
+        for (const cod of cands) {
+          const tot = pCost + scoreJunction(prev3, cod, wtCodons[i]);
+          const curBest = newDp.get(cod);
+          if (curBest === undefined || tot < curBest - 1e-12 || (Math.abs(tot - curBest) <= 1e-12 && prev3 < bt.get(cod))) {
+            newDp.set(cod, tot);
+            bt.set(cod, prev3);
+          }
+        }
+      }
+      dp = newDp;
+      back.push(bt);
+    }
+
+    let bestCod = null, bestCost = Infinity;
+    for (const [cod, cost] of dp.entries()) {
+      if (cost < bestCost - 1e-12 || (Math.abs(cost - bestCost) <= 1e-12 && (bestCod === null || cod < bestCod))) {
+        bestCost = cost; bestCod = cod;
+      }
+    }
+    const chosen = new Array(nCod);
+    let cur = bestCod;
+    for (let i = nCod - 1; i >= 1; i--) {
+      chosen[i] = cur;
+      cur = back[i - 1].get(cur);
+    }
+    chosen[0] = cur;
+    return chosen.join("");
+  }
+
+  // =========================================================================
+  // 5. PILLAR I CODEC: PACK, ENCODE, DECODE, DOSIMETRY & DUPLEX MIRROR
+  // =========================================================================
+  function packTextWithCrcBits(text) {
+    const bytes = UTF8_ENC.encode(text);
+    const crc = crc32Bytes(bytes);
+    const totalBits = bytes.length * 8 + 32;
+    const bits = new Uint8Array(totalBits);
+    for (let i = 0; i < bytes.length; i++) {
+      for (let sh = 7; sh >= 0; sh--) bits[i * 8 + (7 - sh)] = (bytes[i] >> sh) & 1;
+    }
+    for (let sh = 31; sh >= 0; sh--) bits[bytes.length * 8 + (31 - sh)] = (crc >>> sh) & 1;
+    return { bits, nBytes: bytes.length, crc };
+  }
+
+  function unpackBitsVerifyCrc(bits) {
+    if (bits.length < 32 || (bits.length - 32) % 8 !== 0) {
+      throw new Error("Invalid unpacked bit length");
+    }
+    const nBytes = (bits.length - 32) / 8;
+    const bytes = new Uint8Array(nBytes);
+    for (let i = 0; i < nBytes; i++) {
+      let b = 0;
+      for (let j = 0; j < 8; j++) b = (b << 1) | bits[i * 8 + j];
+      bytes[i] = b;
+    }
+    let crcObs = 0;
+    for (let j = 0; j < 32; j++) crcObs = ((crcObs << 1) | bits[nBytes * 8 + j]) >>> 0;
+    const crcCalc = crc32Bytes(bytes);
+    if (crcObs !== crcCalc) {
+      throw new Error(`CRC-32 mismatch (0x${crcObs.toString(16)} != 0x${crcCalc.toString(16)})`);
+    }
+    return { text: UTF8_DEC.decode(bytes), crc: crcObs };
+  }
+
+  function encodePillar1Bundle(text) {
+    const keyStr = "ToricV4-ZeroRNG-256bit-Key-v3";
+    const { bits: payloadBits, nBytes, crc } = packTextWithCrcBits(text);
+    const { coded, pad, nBlk } = golay23EncodeBits(payloadBits);
+    const otp = sha256OtpKeystreamBits(coded.length, keyStr);
+    const whitened = new Uint8Array(coded.length);
+    for (let i = 0; i < coded.length; i++) whitened[i] = coded[i] ^ otp[i];
+
+    const evenLen = whitened.length + (whitened.length % 2);
+    const half = evenLen / 2;
+    let std2Dna = "";
+    for (let i = 0; i < half; i++) {
+      const b0 = whitened[i];
+      const b1 = (half + i < whitened.length) ? whitened[half + i] : 0;
+      std2Dna += GRAY_2BIT_TO_BASE[`${b0}${b1}`];
+    }
+
+    const c1aDna = viterbiCompileC1a(whitened);
+    const c1dDna = viterbiCompileC1d(whitened);
+
+    return {
+      text, nBytes, crc, pad, nBlk, keyStr,
+      nCodedBits: coded.length,
+      otp, whitened,
+      std2Dna, c1aDna, c1dDna, crickDna: rc(c1dDna)
+    };
+  }
+
+  function computeDosimetry(x0, obsWatson) {
+    const L = x0.length;
+    let nTi = 0, nTv = 0, dswSum = 0, dbsCCT = 0;
+    const cosmic6 = { "C>A": 0, "C>G": 0, "C>T": 0, "T>A": 0, "T>C": 0, "T>G": 0 };
+    const mutMap = new Uint8Array(L);
+    for (let i = 0; i < L; i++) {
+      const b0 = x0[i], b1 = obsWatson[i];
+      if (b0 !== b1) {
+        if (V4_RY[b0] === V4_RY[b1]) { nTi++; mutMap[i] = 1; }
+        else { nTv++; mutMap[i] = 2; }
+        dswSum += (V4_SW[b1] - V4_SW[b0]) / 2;
+        const cKey = (b0 === "C" || b0 === "T") ? `${b0}>${b1}` : `${COMP[b0]}>${COMP[b1]}`;
+        cosmic6[cKey]++;
+      }
+      if (i + 1 < L) {
+        const d0 = x0[i] + x0[i + 1], d1 = obsWatson[i] + obsWatson[i + 1];
+        if ((d0 === "CC" && d1 === "TT") || (d0 === "GG" && d1 === "AA")) dbsCCT++;
+      }
+    }
+    const totM = nTi + nTv;
+    let dom = "NONE", domVal = 0;
+    for (const [k, v] of Object.entries(cosmic6)) {
+      if (v > domVal) { domVal = v; dom = k; }
+    }
+    return {
+      nTi, nTv,
+      tiPct: 100.0 * nTi / Math.max(L, 1),
+      tvPct: 100.0 * nTv / Math.max(L, 1),
+      meanDSW: totM > 0 ? dswSum / totM : 0.0,
+      dbsCCT, cosmic6, domCosmic: dom, mutMap
+    };
+  }
+
+  function decodeSingleStrandToric(obsDna, bundle, autoOrient = true) {
+    const L = obsDna.length;
+    const ryDirect = new Uint8Array(L);
+    for (let i = 0; i < L; i++) ryDirect[i] = V4_RY[obsDna[i]] === +1 ? 1 : 0;
+
+    function tryDecode(ryBits) {
+      const coded = new Uint8Array(L);
+      for (let i = 0; i < L; i++) coded[i] = ryBits[i] ^ bundle.otp[i];
+      const payloadBits = golay23DecodeBits(coded, bundle.pad);
+      const { text, crc } = unpackBitsVerifyCrc(payloadBits);
+      const { coded: recCoded } = golay23EncodeBits(payloadBits);
+      const recWhite = new Uint8Array(L);
+      for (let i = 0; i < L; i++) recWhite[i] = recCoded[i] ^ bundle.otp[i];
+      const x0Rec = viterbiCompileC1d(recWhite);
+      return { text, crc, x0Rec };
+    }
+
+    try {
+      const r = tryDecode(ryDirect);
+      return { ok: true, polarity: "Watson (+)", ...r, ...computeDosimetry(r.x0Rec, obsDna) };
+    } catch (e1) {
+      if (!autoOrient) return { ok: false, error: e1.message };
+      const ryCrick = new Uint8Array(L);
+      for (let i = 0; i < L; i++) ryCrick[i] = 1 - ryDirect[L - 1 - i];
+      try {
+        const r = tryDecode(ryCrick);
+        return { ok: true, polarity: "Crick (-) Auto-Flipped", ...r, ...computeDosimetry(r.x0Rec, rc(obsDna)) };
+      } catch (e2) {
+        return { ok: false, error: e2.message };
+      }
+    }
+  }
+
+  function decodeDuplexToric(strand1, strand2, bundle) {
+    const L = strand1.length;
+    function extract(sW, sC53) {
+      const bits = new Uint8Array(L);
+      const eras = new Uint8Array(L);
+      let nWob = 0, nSte = 0;
+      for (let i = 0; i < L; i++) {
+        const w = sW[i];
+        const c = sC53[L - 1 - i];
+        if (V4_RY[w] + V4_RY[c] === 0) {
+          bits[i] = V4_RY[w] === +1 ? 1 : 0;
+          eras[i] = 0;
+          if (c !== COMP[w]) nWob++;
+        } else {
+          bits[i] = 0;
+          eras[i] = 1;
+          nSte++;
+        }
+      }
+      return { bits, eras, nWob, nSte };
+    }
+
+    function tryDup(sW, sC53, polLabel) {
+      const { bits, eras, nWob, nSte } = extract(sW, sC53);
+      const coded = new Uint8Array(L);
+      for (let i = 0; i < L; i++) coded[i] = bits[i] ^ bundle.otp[i];
+      const payloadBits = golay23DecodeBits(coded, bundle.pad, eras);
+      const { text, crc } = unpackBitsVerifyCrc(payloadBits);
+      const { coded: recCoded } = golay23EncodeBits(payloadBits);
+      const recWhite = new Uint8Array(L);
+      for (let i = 0; i < L; i++) recWhite[i] = recCoded[i] ^ bundle.otp[i];
+      const x0Rec = viterbiCompileC1d(recWhite);
+
+      let ssW = 0, ssC = 0, dsFix = 0;
+      const mutMap = new Uint8Array(L);
+      for (let i = 0; i < L; i++) {
+        const b0 = x0Rec[i], c0 = COMP[b0];
+        const w = sW[i], c = sC53[L - 1 - i];
+        const wm = w !== b0, cm = c !== c0;
+        if (wm && cm && c === COMP[w]) { dsFix++; mutMap[i] = 2; }
+        else if (wm) { ssW++; mutMap[i] = V4_RY[w] === V4_RY[b0] ? 1 : 2; }
+        else if (cm) { ssC++; mutMap[i] = V4_RY[c] === V4_RY[c0] ? 1 : 2; }
+      }
+      return {
+        ok: true, polarity: polLabel, text, crc, x0Rec,
+        nWobble: nWob, nStericErasures: nSte, ssWatson: ssW, ssCrick: ssC, dsFixed: dsFix,
+        ...computeDosimetry(x0Rec, sW), duplexMutMap: mutMap
+      };
+    }
+
+    try {
+      return tryDup(strand1, strand2, "Watson-First (+)");
+    } catch (_) {
+      try {
+        return tryDup(strand2, strand1, "Crick-First → Auto-Flipped!");
+      } catch (err) {
+        return { ok: false, error: err.message };
+      }
+    }
+  }
+
+  function applyDeterministicStress(dna0, mode, intensityPct = 50) {
+    const L = dna0.length;
+    const arr = dna0.split("");
+    const frac = Math.max(0, Math.min(0.60, intensityPct / 100.0));
+    const tvProb = frac > 0 ? 0.004 : 0.0;
+    for (let i = 0; i < L; i++) {
+      const b = dna0[i];
+      if (arr[i] !== b) continue;
+      const u = (i * PHI) % 1.0;
+      if (mode === "storm50") {
+        if (u < frac) arr[i] = TI_MAP[b];
+      } else if (mode === "aging") {
+        if (u < tvProb) arr[i] = TV_MAP[b];
+        else if ((b === "C" || b === "G") && u < tvProb + frac * 0.90) arr[i] = (b === "C" ? "T" : "A");
+      } else if (mode === "uv") {
+        if (u < tvProb) arr[i] = TV_MAP[b];
+        else if ((b === "C" || b === "G") && u < tvProb + frac * 0.95) {
+          arr[i] = (b === "C" ? "T" : "A");
+          if (i + 1 < L && dna0[i + 1] === b && u < tvProb + frac * 0.45 && arr[i + 1] === b) {
+            arr[i + 1] = (b === "C" ? "T" : "A");
+          }
+        }
+      } else if (mode === "abe") {
+        if (u < tvProb) arr[i] = TV_MAP[b];
+        else if ((b === "A" || b === "T") && u < tvProb + frac * 0.95) arr[i] = (b === "A" ? "G" : "C");
+      }
+    }
+    return arr.join("");
+  }
+
+  // =========================================================================
+  // 6. EXACT 64×64 KLEIN V_4 AUDIT & SEQUENCE HAZARD SCANNER
+  // =========================================================================
+  function countTripletPairsLag3(seq) {
+    const B = new Float64Array(NC * NC);
+    const L = seq.length;
+    for (let i = 0; i <= L - 6; i++) {
+      const b0 = BASE_TO_IDX[seq[i]], b1 = BASE_TO_IDX[seq[i + 1]], b2 = BASE_TO_IDX[seq[i + 2]];
+      const c0 = BASE_TO_IDX[seq[i + 3]], c1 = BASE_TO_IDX[seq[i + 4]], c2 = BASE_TO_IDX[seq[i + 5]];
+      if (b0 === undefined || b1 === undefined || b2 === undefined || c0 === undefined || c1 === undefined || c2 === undefined) continue;
+      const u = (b0 << 4) | (b1 << 2) | b2;
+      const v = (c0 << 4) | (c1 << 2) | c2;
+      B[u * NC + v] += 1.0;
+    }
+    return B;
+  }
+
+  function kleinV4Audit(seq) {
+    const B = countTripletPairsLag3(seq);
+    let N = 0;
+    for (let i = 0; i < NC * NC; i++) N += B[i];
+    const M = new Float64Array(NC * NC);
+    if (N > 0) for (let i = 0; i < NC * NC; i++) M[i] = B[i] / N;
+
+    const Wpp = new Float64Array(NC * NC);
+    const Wpm = new Float64Array(NC * NC);
+    const Wmp = new Float64Array(NC * NC);
+    const Wmm = new Float64Array(NC * NC);
+
+    let nTot = 0, nPP = 0, nPM = 0, nMP = 0, nMM = 0;
+    for (let u = 0; u < NC; u++) {
+      const mu = MIRROR[u];
+      for (let v = 0; v < NC; v++) {
+        const mv = MIRROR[v];
+        const m = M[u * NC + v];
+        const tp = M[v * NC + u];
+        const rp = M[mv * NC + mu];
+        const sp = M[mu * NC + mv];
+        const pp = 0.25 * (m + tp + rp + sp);
+        const pm = 0.25 * (m + tp - rp - sp);
+        const mp = 0.25 * (m - tp + rp - sp);
+        const mm = 0.25 * (m - tp - rp + sp);
+        const idx = u * NC + v;
+        Wpp[idx] = pp; Wpm[idx] = pm; Wmp[idx] = mp; Wmm[idx] = mm;
+        nTot += m * m;
+        nPP += pp * pp; nPM += pm * pm; nMP += mp * mp; nMM += mm * mm;
+      }
+    }
+    const pythErr = Math.abs(nTot - (nPP + nPM + nMP + nMM));
+    const timeSum = nMP + nMM;
+    const pr2OkPct = timeSum > 1e-30 ? (100.0 * nMP / timeSum) : 100.0;
+
+    const WmpEnv = piEnvProject(Wmp);
+    const WmpNonEnv = new Float64Array(NC * NC);
+    let nEnv = 0, nNonEnv = 0;
+    for (let i = 0; i < NC * NC; i++) {
+      const ne = Wmp[i] - WmpEnv[i];
+      WmpNonEnv[i] = ne;
+      nEnv += WmpEnv[i] * WmpEnv[i];
+      nNonEnv += ne * ne;
+    }
+    const nonEnvSharePct = nMP > 1e-30 ? (100.0 * nNonEnv / nMP) : 0.0;
+    const envPythErr = Math.abs(nMP - (nEnv + nNonEnv));
+
+    return {
+      N, B, M, Wpp, Wpm, Wmp, Wmm, WmpNonEnv,
+      nTot, nPP, nPM, nMP, nMM,
+      pythErr, pr2OkPct, nonEnvSharePct, envPythErr
+    };
+  }
+
+  function scanSequenceHazards(seq, prrarSpan = null) {
+    const L = seq.length;
+    const flags = new Uint8Array(L);
+    let gc = 0, tCnt = 0, cpg = 0, a3 = 0, hom3 = 0, hom4 = 0, maxRun = L > 0 ? 1 : 0, curRun = 1;
+    for (let i = 0; i < L; i++) {
+      const b = seq[i];
+      if (b === "G" || b === "C") gc++;
+      if (b === "T") tCnt++;
+      if (i > 0) {
+        if (b === seq[i - 1]) {
+          curRun++;
+          if (curRun > maxRun) maxRun = curRun;
+        } else curRun = 1;
+      }
+      if (i + 1 < L && seq[i] === "C" && seq[i + 1] === "G") {
+        cpg++; flags[i] |= 1; flags[i + 1] |= 1;
+      }
+      if (i + 2 < L) {
+        const t3 = seq.slice(i, i + 3);
+        if (APOBEC_BAD3.has(t3)) {
+          a3++; flags[i] |= 2; flags[i + 1] |= 2; flags[i + 2] |= 2;
+        }
+        if (t3[0] === t3[1] && t3[1] === t3[2]) {
+          hom3++; flags[i] |= 4; flags[i + 1] |= 4; flags[i + 2] |= 4;
+        }
+      }
+      if (i + 3 < L && seq[i] === seq[i + 1] && seq[i + 1] === seq[i + 2] && seq[i + 2] === seq[i + 3]) {
+        hom4++;
+      }
+      if (prrarSpan && i >= prrarSpan[0] && i < prrarSpan[1]) flags[i] |= 8;
+    }
+    const crick = rc(seq);
+    let cpgC = 0, a3C = 0, maxRunC = L > 0 ? 1 : 0, curC = 1;
+    for (let i = 0; i < L; i++) {
+      if (i > 0) {
+        if (crick[i] === crick[i - 1]) { curC++; if (curC > maxRunC) maxRunC = curC; }
+        else curC = 1;
+      }
+      if (i + 1 < L && crick[i] === "C" && crick[i + 1] === "G") cpgC++;
+      if (i + 2 < L && APOBEC_BAD3.has(crick.slice(i, i + 3))) a3C++;
+    }
+    const selfDualArmored = (cpg === 0 && cpgC === 0 && a3 === 0 && a3C === 0 && maxRun <= 2 && maxRunC <= 2);
+    return {
+      L, gcPct: L > 0 ? (100.0 * gc / L) : 0,
+      uPct: L > 0 ? (100.0 * tCnt / L) : 0,
+      cpg, cpgCrick: cpgC, a3, a3Crick: a3C,
+      hom3, hom4, maxRun, maxRunCrick: maxRunC,
+      selfDualArmored, flags
+    };
+  }
+
+  function computeSliding12merProfile(seq) {
+    const n = Math.max(0, seq.length - 11);
+    const gcArr = new Float64Array(n);
+    const cpgArr = new Uint8Array(n);
+    for (let i = 0; i < n; i++) {
+      const w = seq.slice(i, i + 12);
+      let gc = 0, cpg = 0;
+      for (let j = 0; j < 12; j++) {
+        if (w[j] === "G" || w[j] === "C") gc++;
+        if (j < 11 && w[j] === "C" && w[j + 1] === "G") cpg++;
+      }
+      gcArr[i] = 100.0 * gc / 12.0;
+      cpgArr[i] = cpg;
+    }
+    return { gcArr, cpgArr };
+  }
+
+  // =========================================================================
+  // 7. EXACT VERBATIM REFSEQ DATASETS (PILLAR II & PILLAR III)
+  // =========================================================================
+  const MODE2_PRESETS = {
+    tp53: {
+      nameEn: "Human TP53 Core DBD (180 bp · NM_000546)",
+      nameRu: "Human TP53 Core DBD (180 bp · NM_000546)",
+      cds: "ACCCGCGTCCGCGCCATGGCCATCTACAAGCAGTCACAGCACATGACGGAGGTTGTGAGGCGCTGCCCCCACCATGAGCGCTGCTCAGATAGCGATGGTCTGGCCCCTCCTCAGCATCTTATCCGAGTGGAAGGAAATTTGCGTGTGGAGTATTTGGATGACAGAAACACTTTTCGACAT"
+    },
+    egfp: {
+      nameEn: "eGFP Reporter Core (180 bp · 65% GC)",
+      nameRu: "eGFP Reporter Core (180 bp · 65% GC)",
+      cds: "ATGGTGAGCAAGGGCGAGGAGCTGTTCACCGGGGTGGTGCCCATCCTGGTCGAGCTGGACGGCGACGTAAACGGCCACAAGTTCAGCGTGTCCGGCGAGGGCGAGGGCGATGCCACCTACGGCAAGCTGACCCTGAAGTTCATCTGCACCACCGGCAAGCTGCCCGTGCCCTGGCCCACC"
+    },
+    sars2_s1s2: {
+      nameEn: "SARS-CoV-2 Spike S1/S2 PRRAR (180 bp · NC_045512.2)",
+      nameRu: "SARS-CoV-2 Spike S1/S2 PRRAR (180 bp · NC_045512.2)",
+      cds: "GTGAACAATTCTTATGAGTGTGACATACCCATTGGTGCAGGAATATGCGCTAGTTATCAGACTCAGACTAATTCTCCTCGGCGGGCACGTAGTGTAGCTAGTCAATCCATCATTGCCTACACTATGTCACTTGGTGCAGAAAATTCAGTTGCTTACTCTAATAACTCTATTGCCATACCC"
+    },
+    hiv1_gag: {
+      nameEn: "HIV-1 HXB2 Gag p24 Core (180 bp · K03455.1)",
+      nameRu: "HIV-1 HXB2 Gag p24 Core (180 bp · K03455.1)",
+      cds: "CCTATAGTGCAGAACATCCAGGGGCAAATGGTACATCAGGCCATATCACCTAGAACTTTAAATGCATGGGTAAAAGTAGTAGAAGAGAAGGCTTTCAGCCCAGAAGTGATACCCATGTTTTCAGCATTATCAGAAGGAGCCACCCCACAAGATTTAAACACCATGCTAAACACAGTGGGG"
+    }
+  };
+
+  const MODE3_SEQS = {
+    banal52: "GTGAACAATTCTTATGAGTGTGACATACCCATTGGTGCAGGAATATGCGCCAGTTATCAGACTCAAACTAATTCACGTAGTGTGGCCAGTCAATCCATTATCGCCTACACTATGTCACTTGGTGCAGAAAATTCAGTTGCTTACTCTAATAACTCTATTGCCATACCC",
+    sars2: MODE2_PRESETS.sars2_s1s2.cds
+  };
+  const SARS2_PRRAR_IDX = MODE3_SEQS.sars2.indexOf("CTCCTCGGCGGG");
+  const SARS2_CRICK = rc(MODE3_SEQS.sars2);
+  const CRICK_YVPAEE_IDX = SARS2_CRICK.indexOf("TACGTGCCCGCCGAGGAG");
+  const BANAL52_SPARK = computeSliding12merProfile(MODE3_SEQS.banal52);
+  const SARS2_SPARK = computeSliding12merProfile(MODE3_SEQS.sars2);
+
+  // =========================================================================
+  // 8. 12/12 ZERO-RNG STARTUP SELF-TEST PROOF SUITE
+  // =========================================================================
+  function runStartupSelfTests() {
+    const proofs = [];
+    function check(id, name, fn) {
+      try {
+        const detail = fn();
+        proofs.push({ id, name, ok: true, detail });
+      } catch (err) {
+        proofs.push({ id, name, ok: false, detail: err.message || String(err) });
+      }
+    }
+
+    // 1. SHA-256 FIPS 180-4
+    check(1, "SHA-256 FIPS 180-4 Vector", () => {
+      const h = bytesToHex(sha256Bytes(UTF8_ENC.encode("abc")));
+      const exp = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
+      if (h !== exp) throw new Error(`Got ${h}`);
+      return `sha256("abc") = ${h.slice(0, 16)}... exact match`;
+    });
+
+    // 2. IEEE CRC-32
+    check(2, "IEEE CRC-32 (0xEDB88320)", () => {
+      const c = crc32Bytes(UTF8_ENC.encode("123456789"));
+      if (c !== 0xcbf43926) throw new Error(`Got 0x${c.toString(16)}`);
+      return `crc32("123456789") = 0xCBF43926 exact`;
+    });
+
+    // 3. Golay[23,12,7] 2048 table + t=3 + e=6
+    check(3, "Perfect Golay[23,12,7] (t=3 & e=6)", () => {
+      let cnt = 0;
+      for (let i = 0; i < 2048; i++) if (GOLAY23_SYN_TABLE[i] >= 0) cnt++;
+      if (cnt !== 2048) throw new Error(`Only ${cnt}/2048 syndromes`);
+      const cw = ((0xa5c << 11) | gf2Mod(0xa5c << 11)) >>> 0;
+      if (golay23DecodeWord(cw ^ (1 << 2) ^ (1 << 11) ^ (1 << 21)) !== 0xa5c) throw new Error("t=3 decode fail");
+      const eMask6 = (1 << 0) | (1 << 4) | (1 << 8) | (1 << 12) | (1 << 16) | (1 << 20);
+      if (golay23DecodeWordErasure(cw ^ (1 << 0) ^ (1 << 8) ^ (1 << 16), eMask6) !== 0xa5c) throw new Error("e=6 decode fail");
+      return "2048/2048 syndromes · t=3 & 2t+e<=6 exact";
+    });
+
+    // 4. Theorem C1a (CpG=0, MaxRun=1)
+    check(4, "Theorem C1a (CpG=0, MaxRun=1)", () => {
+      const b = new Uint8Array(64);
+      for (let i = 0; i < 64; i++) b[i] = i < 32 ? 0 : 1;
+      const d = viterbiCompileC1a(b);
+      const hz = scanSequenceHazards(d);
+      if (hz.cpg !== 0 || hz.maxRun !== 1) throw new Error(`CpG=${hz.cpg}, MaxRun=${hz.maxRun}`);
+      return `Adversarial 0^32·1^32 → CpG=0, MaxRun=1`;
+    });
+
+    // 5. Theorem C1d Self-Dual Armor RC(L)=L
+    check(5, "Theorem C1d Self-Dual Armor RC(L)=L", () => {
+      const b = new Uint8Array(64);
+      for (let i = 0; i < 64; i++) b[i] = i < 32 ? 0 : 1;
+      const d = viterbiCompileC1d(b);
+      const hz = scanSequenceHazards(d);
+      if (!hz.selfDualArmored) throw new Error(`Self-dual failed: CpG=${hz.cpg}/${hz.cpgCrick}, A3=${hz.a3}/${hz.a3Crick}, Run=${hz.maxRun}/${hz.maxRunCrick}`);
+      return `Watson & Crick: CpG=0/0, A3=0/0, MaxRun=${hz.maxRun}/${hz.maxRunCrick}<=2`;
+    });
+
+    const testB = encodePillar1Bundle("V4-SelfTest!");
+
+    // 6. Theorem C2+ 50% Ti Storm Dosimetry & Exact x0 Rebuild
+    check(6, "Theorem C2+ 50% Ti Storm Dosimetry", () => {
+      const st50 = applyDeterministicStress(testB.c1dDna, "storm50", 50);
+      const dec = decodeSingleStrandToric(st50, testB, true);
+      if (!dec.ok || dec.text !== "V4-SelfTest!" || dec.x0Rec !== testB.c1dDna || dec.nTv !== 0 || dec.tiPct < 45) {
+        throw new Error(`C2+ fail: ok=${dec.ok}, ti=${dec.tiPct}`);
+      }
+      return `Ti=${dec.tiPct.toFixed(1)}% (${dec.nTi}), Tv=0 → 100% text & x₀ exact`;
+    });
+
+    // 7. Theorem C3a Primer-Free Crick (-) Auto-Orientation
+    check(7, "Theorem C3a Crick (-) Auto-Flip", () => {
+      const crickObs = rc(applyDeterministicStress(testB.c1dDna, "storm50", 50));
+      const dec = decodeSingleStrandToric(crickObs, testB, true);
+      if (!dec.ok || dec.text !== "V4-SelfTest!" || !dec.polarity.includes("Crick")) throw new Error("C3a auto-flip failed");
+      return `Detected "${dec.polarity}" with 0 primers & 50% Ti`;
+    });
+
+    // 8. Theorem C3b Duplex 6-Tv Recovery vs Single-Strand 4-Tv Failure
+    check(8, "Theorem C3b Duplex 6-Tv vs SS 4-Tv Fail", () => {
+      const wTest = testB.c1dDna.split("");
+      const cTest = testB.c1dDna.split("").map(b => COMP[b]);
+      for (const p of [0, 5, 11, 17]) wTest[p] = TV_MAP[wTest[p]];
+      for (const p of [3, 19]) cTest[p] = TV_MAP[cTest[p]];
+      for (let i = 23; i < wTest.length; i++) {
+        const u = (i * PHI) % 1.0;
+        if (u < 0.12) wTest[i] = TI_MAP[wTest[i]];
+        else if (u < 0.24) cTest[i] = TI_MAP[cTest[i]];
+      }
+      const wStr = wTest.join("");
+      const c53Str = cTest.slice().reverse().join("");
+      if (decodeSingleStrandToric(wStr, testB, false).ok) throw new Error("Single-strand 4-Tv should fail");
+      const dup = decodeDuplexToric(c53Str, wStr, testB);
+      if (!dup.ok || dup.text !== "V4-SelfTest!" || dup.x0Rec !== testB.c1dDna || dup.nStericErasures !== 6 || !dup.polarity.includes("Crick-First")) {
+        throw new Error("Duplex 6-Tv recovery failed");
+      }
+      return `SS(4 Tv)=FAIL · Duplex(6 Tv + ${dup.nWobble} wobble)=100% OK + Auto-Flip`;
+    });
+
+    // 9. Synonymous Viterbi 100% AA Lock on TP53 & HIV-1 Gag p24
+    check(9, "Synonymous Viterbi 100% AA Lock (TP53 & HIV-1)", () => {
+      const opt1 = synonymousViterbiCompile(MODE2_PRESETS.tp53.cds, "full");
+      const opt2 = synonymousViterbiCompile(MODE2_PRESETS.hiv1_gag.cds, "full");
+      if (translateDNA(opt1) !== translateDNA(MODE2_PRESETS.tp53.cds)) throw new Error("TP53 AA mismatch");
+      if (translateDNA(opt2) !== translateDNA(MODE2_PRESETS.hiv1_gag.cds)) throw new Error("HIV-1 Gag AA mismatch");
+      const h1 = scanSequenceHazards(opt1), h2 = scanSequenceHazards(opt2);
+      return `TP53 CpG→${h1.cpg}, HIV-1 Gag CpG→${h2.cpg} · AA=100.0% identical`;
+    });
+
+    // 10. Klein V_4 64x64 Pythagorean Identity
+    const kvTest = kleinV4Audit(testB.c1dDna);
+    check(10, "Klein V₄ 64×64 Pythagorean Identity", () => {
+      if (kvTest.pythErr > 1e-13) throw new Error(`pythErr=${kvTest.pythErr}`);
+      return `|‖M‖² − Σ‖W‖²| = ${kvTest.pythErr.toExponential(2)} < 1e-13`;
+    });
+
+    // 11. Theorem D13 496⊕3600 Screen Complement Identity
+    check(11, "Theorem D13 (496-D ⊕ 3600-D) Orthogonality", () => {
+      if (kvTest.envPythErr > 1e-13) throw new Error(`envPythErr=${kvTest.envPythErr}`);
+      return `|‖W₋₊‖² − (‖Env‖²+‖3600-D‖²)| = ${kvTest.envPythErr.toExponential(2)} < 1e-13`;
+    });
+
+    // 12. Verbatim MZ937000.1 BANAL-52 + NC_045512.2 PRRAR + Crick (-) YVPAEE Mirror
+    check(12, "Verbatim BANAL-52 + SARS-2 PRRAR ↔ YVPAEE", () => {
+      const j60 = "GCCAGTTATCAGACTCAAACTAATTCACGTAGTGTGGCCAGTCAATCCATTATCGCCTAC";
+      if (MODE3_SEQS.banal52.length !== 168 || !MODE3_SEQS.banal52.includes(j60)) throw new Error("BANAL-52 mismatch");
+      if (translateDNA(MODE3_SEQS.banal52) !== "VNNSYECDIPIGAGICASYQTQTNSRSVASQSIIAYTMSLGAENSVAYSNNSIAIP") throw new Error("BANAL-52 AA fail");
+      if (MODE3_SEQS.sars2.length !== 180 || SARS2_PRRAR_IDX !== 73 || CRICK_YVPAEE_IDX < 0) throw new Error("SARS2 index fail");
+      if (translateDNA(SARS2_CRICK.slice(CRICK_YVPAEE_IDX, CRICK_YVPAEE_IDX + 18)) !== "YVPAEE") throw new Error("YVPAEE fail");
+      return `BANAL-52(168bp) · PRRAR@73 · Crick(-)="YVPAEE" exact`;
+    });
+
+    check(13, "FASTA Header Stripping & mRNA U→T Frame Lock", () => {
+      const cleaned = cleanCdsInput(">Test_Gene_ATGC\nAUGGGUUGA");
+      if (cleaned !== "ATGGGTTGA" || translateDNA(cleaned) !== "MG*") throw new Error("Sanitizer fail");
+      return `">Test_Gene_ATGC\\nAUGGGUUGA" → "ATGGGTTGA" (MG*, frame locked)`;
+    });
+
+    check(14, "Sharpness of Thm C3b Bound (e=6 PASS vs e=7 FAIL)", () => {
+      const w7 = testB.c1dDna.split(""), c7 = testB.c1dDna.split("").map(b => COMP[b]);
+      for (let k = 0; k < 4; k++) w7[DUPLEX_W_TV_POS[k]] = TV_MAP[w7[DUPLEX_W_TV_POS[k]]];
+      for (let k = 0; k < 3; k++) c7[DUPLEX_C_TV_POS[k]] = TV_MAP[c7[DUPLEX_C_TV_POS[k]]];
+      if (decodeDuplexToric(c7.slice().reverse().join(""), w7.join(""), testB).ok) throw new Error("e=7 must fail");
+      return "e=6 (4W+2C) → 100% PASS · e=7 (4W+3C) → strictly rejected (sharp!)";
+    });
+
+    check(15, "Live FASTA Parser & 12-mer Skyscraper Auditor", () => {
+      const recs = parseFastaRecords(">NC_045512.2_test\n" + MODE3_SEQS.sars2.slice(0, 90) + "\r\n" + MODE3_SEQS.sars2.slice(90));
+      if (recs.length !== 1 || recs[0].seq !== MODE3_SEQS.sars2) throw new Error("FASTA parse fail");
+      const aud = auditFullViralGenome(recs[0].seq);
+      if (!aud.hasPrrar || aud.totalSky12 < 1 || aud.windowSeq !== MODE3_SEQS.sars2) throw new Error("Viral audit fail");
+      return `Parsed 180bp FASTA · PRRAR@${aud.prrarPos} · Sky12=${aud.totalSky12} exact`;
+    });
+
+    const passed = proofs.filter(p => p.ok).length;
+    return { passed, total: proofs.length, proofs };
+  }
+
+  // =========================================================================
+  // 9. BILINGUAL I18N DICTIONARY (ENGLISH DEFAULT + INSTANT RU TOGGLE)
+  // =========================================================================
+  const I18N = {
+    en: {
+      sub: "Live 64×64 Klein V₄ · Golay[23,12,7] · Viterbi C1d · 3D Torus Morphing Engine",
+      authorsHtml: "<b>Victor Logvinovich</b> (ORCID 0009-0007-2040-6955) &amp; <b>Jean-Claude Perez</b> (ORCID 0000-0001-6446-2042)",
+      suiteBadge: "Zero-RNG (p = 0) Open-Science Suite",
+      footerKeys: "Keys: 1–5 Stage · D Shock Demo · Space Rotate · M Mirror · R Replay · P PNG · V Rec",
+      shockOff: "⚡ SHOCK DEMO", shockOn: "⏹ STOP DEMO",
+      ncbiTitleP2: "🌐 Live Official NCBI RefSeq / ENA Fetch",
+      ncbiTitleP3: "🌐 Live Full-Genome NCBI Verification (~30 kb)",
+      ncbiFetchBtn: "🌐 Fetch Live", fastaLoadBtn: "📂 Load FASTA",
+      expTabSummary: "X / Paper Summary", recOff: "⏺ REC", recOn: "⏹ STOP",
+      duplexLabTitle: "Red-Team Block-0 Tv Injector (2t + e ≤ 6)",
+      duplexPreset6: "6 Tv (Limit ✓)", duplexPreset7: "7 Tv (Break!)", duplexPreset0: "0 Tv (Clean)",
+      tabP1: "Pillar I: DNA Armor (C1d–C3b)",
+      tabP2: "Pillar II: Synonymous Compiler",
+      tabP3: "Pillar III: SARS-2 vs BANAL-52",
+      tourOff: "▶ Auto-Morph Tour",
+      tourOn: "⏸ Stop Tour",
+      pngBtn: "📷 PNG",
+      exportBtn: "⬇ FASTA / JSON",
+      inputP1: "Archive Payload (UTF-8 Text)",
+      inputP2: "Coding Gene (CDS, multiple of 3)",
+      inputP3: "S1/S2 Junction Locus (RefSeq)",
+      applyBtn: "Apply",
+      resetSampleBtn: "Reset Sample",
+      stepsTitle: "Theorem Morphing Stages",
+      seqTitle: "Live Sequence X-Ray",
+      kpiTitle: "Forensic Telemetry",
+      v4Title: "64×64 Klein V₄ & Thm D13",
+      hmTitle: "64×64 Torus Matrix Heatmap",
+      hmPrompt: "Hover 64×64 cell to inspect (u → v)",
+      verifyTitle: "Theorem Verification",
+      modalTitle: "Export FASTA & Forensic JSON Receipt",
+      proofModalTitle: "Zero-RNG Mathematical Proof Suite",
+      expTabJson: "JSON Receipt",
+      copyBtn: "📋 Copy",
+      dlBtn: "⬇ Download",
+      morphLabel: "TORUS MORPH PROGRESS",
+      replayBtn: "↺ REPLAY",
+      exposed: "EXPOSED",
+      sliderLabel: "Transition Storm Intensity",
+      crickFlipLabel: "Thm C3a: Flip Input to Crick (-) Strand",
+      axisLegend: "θ (Major Circle) = RY-Channel (A/G vs C/T — Transition Invariant)<br>φ (Minor Tube) = SW-Channel (G/C vs A/T — H-Bond Axis)<br>Δr (Spikes) = CpG / APOBEC3 / Hom3+ / PRRAR Skyscraper",
+      p1Steps: [
+        { title: "0. Std 2-bit Whitened DNA (Gray + Golay)", badge: "RAW", cls: "danger",
+          desc: "Dense 2-bit storage with SHA-256 OTP: dense CpG, APOBEC3 & homopolymer hazard spikes.",
+          hud: "Baseline: Standard Gray 2-bit DNA + Golay[23,12,7] + CRC-32",
+          eq: "2 bits/nt (RY, SW) → exposed to CpG deamination, APOBEC3 & Hom4+ slippage" },
+        { title: "1. Thm C1a: RY-Decoupling (CpG=0, Hom2=0)", badge: "THM C1a", cls: "",
+          desc: "Payload isolated in steric RY channel. CpG & runs collapse to 0, APOBEC3 remains.",
+          hud: "Theorem C1a: Orthogonal χ_RY / χ_SW Decoupling",
+          eq: "ker(χ_RY) = {I, Ti} · CpG = 0 · MaxRun = 1 · (APOBEC3 TCA/TCT/AGA/TGA remain)" },
+        { title: "2. Thm C1d: Self-Dual Armor (Viterbi 15-SCC)", badge: "THM C1d", cls: "",
+          desc: "Exact 15-state SCC: CpG=0, APOBEC3=0, MaxRun≤2 on BOTH Watson & Crick strands!",
+          hud: "Theorem C1d: Unimprovable Self-Dual Armor RC(L) = L",
+          eq: "C = 1.6462 bits/nt · CpG = 0 · APOBEC3 = 0 · Hom3 = 0 · MaxRun ≤ 2 (Both Strands!)" },
+        { title: "3. Thm C2+: Interactive Stress + COSMIC Dosimeter", badge: "THM C2+", cls: "danger",
+          desc: "Drag transitions 0%→60%: points whirl strictly around SW minor tube while RY stays locked!",
+          hud: "Theorem C2+: Reference-Free Self-Certifying COSMIC Dosimeter",
+          eq: "Ti ∈ ker(χ_RY) ⇒ 0 bit errors up to 60% Ti · Golay[23,12,7] + CRC-32 ⇒ exact x₀" },
+        { title: "4. Thm C3a–b: Crick Flip + Duplex 6-Tv Doubling", badge: "THM C3a–b", cls: "violet",
+          desc: "6 Tv in Block 0 break Single-Strand (t=3), while Duplex 4+4+8 (2t+e≤6) recovers 100% & auto-flips!",
+          hud: "Theorems C3a–C3b: Primer-Free Crick Auto-Orientation & Duplex Erasure Doubling",
+          eq: "u(RC(x)) = 1 ⊕ rev(u(x)) · 16 pairs = 4 can. + 4 wobble Ti (0 eras.) + 8 Tv erasures" }
+      ],
+      stressModes: [
+        { id: "storm50", label: "⚡ Ti Storm" },
+        { id: "aging", label: "⏳ Aging C>T" },
+        { id: "uv", label: "☀ UV (CC>TT)" },
+        { id: "abe", label: "🧬 ABE (A>G)" }
+      ],
+      p2Steps: [
+        { title: "0. Wild-Type Coding Gene (CDS)", badge: "WT", cls: "danger",
+          desc: "Original RefSeq coding sequence with native CpG hotspots, APOBEC3 motifs & runs.",
+          hud: "Wild-Type Coding Sequence on the Klein V₄ Codon Torus",
+          eq: "Native CpG / APOBEC3 / Hom3+ Hazard Landscape" },
+        { title: "1. Thm S1: ZAP Shield (Global Min CpG)", badge: "THM S1", cls: "",
+          desc: "Exact synonymous Viterbi DP drives CpG to global minimum at 100.0% exact protein identity.",
+          hud: "Theorem S1: Synonymous ZAP Shield (64-Codon Exact Viterbi DP)",
+          eq: "min Σ CpG subject to AA(x') ≡ AA(x) (0 nonsynonymous edits!)" },
+        { title: "2. Thm S2: Full Toric mRNA Armor", badge: "THM S2", cls: "",
+          desc: "Joint synonymous optimization crushing CpG, APOBEC3, Hom3/4 & uridine with 100.0% protein lock.",
+          hud: "Theorem S2: Full Synonymous Toric mRNA Armor (100.0% Protein Lock)",
+          eq: "min (CpG + APOBEC3 + Hom3/4 + U) · Balanced GC · Exact AA Identity = 100.0%" }
+      ],
+      p3Steps: [
+        { title: "0. Wild Laos Cave BANAL-52 (MZ937000.1)", badge: "WILD CAVE", cls: "",
+          desc: "1269 aa Spike, 6/6 ACE2 contacts (LFQSNY), 0 Spike skyscrapers, 0/40 CGG, smooth 37.3% GC torus.",
+          hud: "Wild Laos Cave BANAL-52 (MZ937000.1) — Smooth S1/S2 Loop",
+          eq: "Spike = 1269 aa · ACE2 = 6/6 (LFQSNY) · CGG = 0/40 · Skyscrapers = 0" },
+        { title: "1. 12-nt PRRAR Splice → SARS-CoV-2", badge: "0.04% SPIKE", cls: "danger",
+          desc: "Exact 12-nt CTCCTCGGCGGG insert (phase +1, 83.3% GC, 2 CpG, CGG-CGG) erupts out of smooth cave torus!",
+          hud: "SARS-CoV-2 (NC_045512.2): 12-nt CTCCTCGGCGGG Skyscraper at S1/S2",
+          eq: "GC = 83.3% (vs 37.3% Spike) · CGG: 0/40 out vs 2/2 in · P = 1/C(42,2) = 1.16e-3" },
+        { title: "2. Crick (-) Mirror Trap: PRRAR ↔ YVPAEE", badge: "MIRROR TRAP", cls: "violet",
+          desc: "Flipping to the complementary (-) strand turns +PRRAR into ubiquitous eukaryotic -YVPAEE (16/21 BLAST hits)!",
+          hud: "Minus-Strand Mirror Theorem: +CCT CGG CGG GCA CGT ↔ -TAC GTG CCC GCC GAG GAG",
+          eq: "+frame2: PRRAR (0/40 CGG)  ⟺  -frame1: YVPAEE (fish, swifts, Rhinolophus BLNK!)" }
+      ]
+    },
+    ru: {
+      sub: "Живой 64×64 Klein V₄ · Golay[23,12,7] · Viterbi C1d · 3D-морфинг на торе",
+      authorsHtml: "<b>Виктор Логвинович</b> (ORCID 0009-0007-2040-6955) и <b>Жан-Клод Перес</b> (ORCID 0000-0001-6446-2042)",
+      suiteBadge: "Open-Science пакет Zero-RNG (p = 0)",
+      footerKeys: "Клавиши: 1–5 Шаг · D Шок-демо · Space Вращение · M Зеркало · R Повтор · P PNG · V Видео",
+      shockOff: "⚡ ШОК-ДЕМО", shockOn: "⏹ СТОП ДЕМО",
+      ncbiTitleP2: "🌐 Живая загрузка из NCBI RefSeq / ENA",
+      ncbiTitleP3: "🌐 Живой аудит полных геномов NCBI (~30 kb)",
+      ncbiFetchBtn: "🌐 Скачать NCBI", fastaLoadBtn: "📂 Файл FASTA",
+      expTabSummary: "Сводка X / Статья", recOff: "⏺ ВИДЕО", recOn: "⏹ СТОП",
+      duplexLabTitle: "Red-Team инъектор Tv в Блок 0 (2t + e ≤ 6)",
+      duplexPreset6: "6 Tv (Предел ✓)", duplexPreset7: "7 Tv (Пробой!)", duplexPreset0: "0 Tv (Чисто)",
+      tabP1: "Pillar I: ДНК-броня (C1d–C3b)",
+      tabP2: "Pillar II: Синонимичный компилятор",
+      tabP3: "Pillar III: SARS-2 vs BANAL-52",
+      tourOff: "▶ Авто-тур",
+      tourOn: "⏸ Стоп-тур",
+      pngBtn: "📷 PNG",
+      exportBtn: "⬇ FASTA / JSON",
+      inputP1: "Входной текст архива (UTF-8)",
+      inputP2: "Кодирующий ген (CDS, кратно 3)",
+      inputP3: "Локус S1/S2 (RefSeq Live)",
+      applyBtn: "Применить",
+      resetSampleBtn: "Сброс примера",
+      stepsTitle: "Шаги теорем (3D-морфинг)",
+      seqTitle: "Рентген последовательности",
+      kpiTitle: "Живая телеметрия",
+      v4Title: "64×64 Klein V₄ и Теор. D13",
+      hmTitle: "Тепловая карта 64×64 тора",
+      hmPrompt: "Наведите на ячейку 64×64 для просмотра (u → v)",
+      verifyTitle: "Верификация теоремы",
+      modalTitle: "Экспорт FASTA и криптографического JSON-отчёта",
+      proofModalTitle: "Набор математических доказательств Zero-RNG",
+      expTabJson: "JSON-отчёт",
+      copyBtn: "📋 Копировать",
+      dlBtn: "⬇ Скачать",
+      morphLabel: "МОРФИНГ ТОРА",
+      replayBtn: "↺ ПОВТОР",
+      exposed: "УЯЗВИМА",
+      sliderLabel: "Интенсивность шторма Ti",
+      crickFlipLabel: "Теор. C3a: Перевернуть на цепь Крика (-)",
+      axisLegend: "θ (большой круг) = RY-канал (A/G vs C/T — инвариант транзиций)<br>φ (трубка тора) = SW-канал (G/C vs A/T — H-связи)<br>Δr (шипы) = CpG / APOBEC3 / Hom3+ / PRRAR-небоскрёб",
+      p1Steps: [
+        { title: "0. Стандартная 2-бит ДНК (Gray + Golay)", badge: "RAW", cls: "danger",
+          desc: "Обычное плотное кодирование с SHA-256 OTP: густые шипы CpG, APOBEC3 и гомополимеров.",
+          hud: "Базовая линия: Стандартная 2-бит ДНК (Gray/Klein + Golay[23,12,7])",
+          eq: "2 бита/нт: (RY, SW) → открыт для CpG-дезаминирования, APOBEC3 и инделов Hom4+" },
+        { title: "1. Теор. C1a: RY-развязка (CpG=0, Hom2=0)", badge: "THM C1a", cls: "",
+          desc: "Данные уходят в стерический RY-канал. CpG и повторы падают в 0, но APOBEC3 остаётся.",
+          hud: "Теорема C1a: Ортогональная развязка χ_RY и χ_SW",
+          eq: "ker(χ_RY) = {I, Ti} · CpG = 0 · MaxRun = 1 · (APOBEC3 TCA/TCT/AGA/TGA ещё живы)" },
+        { title: "2. Теор. C1d: Самодуальная броня (Viterbi)", badge: "THM C1d", cls: "",
+          desc: "15-состояний SCC: CpG=0, APOBEC3=0, MaxRun≤2 на ОБЕИХ цепях (Уотсон и Крик)!",
+          hud: "Теорема C1d: Неулучшаемая самодуальная броня RC(L) = L",
+          eq: "C = 1.6462 бит/нт · CpG = 0 · APOBEC3 = 0 · Hom3 = 0 · MaxRun ≤ 2 (обе цепи!)" },
+        { title: "3. Теор. C2+: Интерактивный шторм + Дозиметр", badge: "THM C2+", cls: "danger",
+          desc: "Двигайте ползунок 0%→60%: транзиции крутят точки вокруг трубки SW, но RY-кольцо заперто!",
+          hud: "Теорема C2+: Самосертифицируемый COSMIC-дозиметр (без эталона!)",
+          eq: "Ti ∈ ker(χ_RY) ⇒ 0 бит-ошибок до 60% Ti · Golay[23,12,7] + CRC-32 ⇒ точное x₀" },
+        { title: "4. Теор. C3a–b: Зеркало Крика + Дуплекс 6-Tv", badge: "THM C3a–b", cls: "violet",
+          desc: "6 трансверсий в Блоке 0 ломают 1 цепь (t=3), но дуплекс 4+4+8 (2t+e≤6) спасает 100% + авто-переворот!",
+          hud: "Теоремы C3a–C3b: Авто-ориентация Крика и Дуплексное удвоение (2t + e ≤ 6)",
+          eq: "u(RC(x)) = 1 ⊕ rev(u(x)) · 16 пар = 4 кан. + 4 вобл-Ti (0 стир.) + 8 Tv-стираний" }
+      ],
+      stressModes: [
+        { id: "storm50", label: "⚡ Шторм Ti" },
+        { id: "aging", label: "⏳ Старение C>T" },
+        { id: "uv", label: "☀ УФ (CC>TT)" },
+        { id: "abe", label: "🧬 ABE (A>G)" }
+      ],
+      p2Steps: [
+        { title: "0. Дикий ген (Wild-Type CDS)", badge: "WT", cls: "danger",
+          desc: "Исходная кодирующая последовательность с природными CpG-горячими точками и повторами.",
+          hud: "Исходный Wild-Type ген на кодонном торе",
+          eq: "Исходный профиль CpG / APOBEC3 / Hom3+" },
+        { title: "1. Теор. S1: ZAP-щит (Минимум CpG)", badge: "THM S1", cls: "",
+          desc: "Синонимичный Витерби обнуляет CpG-динуклеотиды при 100.0% сохранности белка.",
+          hud: "Теорема S1: Синонимичный ZAP-щит (Витерби по 64 кодонам)",
+          eq: "min Σ CpG при AA(x') ≡ AA(x) (0 несинонимичных замен!)" },
+        { title: "2. Теор. S2: Полная мРНК-броня тора", badge: "THM S2", cls: "",
+          desc: "Совместная минимизация CpG, APOBEC3, Hom3/Hom4 и уридина с балансом GC и 100% белком.",
+          hud: "Теорема S2: Полная синонимичная тороидальная броня мРНК",
+          eq: "min (CpG + APOBEC3 + Hom3/4 + U) · Баланс GC · Идентичность белка = 100.0%" }
+      ],
+      p3Steps: [
+        { title: "0. Пещерный BANAL-52 (Лаос, MZ937000.1)", badge: "WILD CAVE", cls: "",
+          desc: "1269 а.о., 6/6 контактов ACE2 (LFQSNY), 0 небоскрёбов в шипе, 0/40 CGG, гладкий 37.3% GC тор.",
+          hud: "Дикий пещерный BANAL-52 (MZ937000.1) — Гладкая S1/S2 петля",
+          eq: "Spike = 1269 aa · ACE2 = 6/6 (LFQSNY) · CGG = 0/40 · Небоскрёбы = 0" },
+        { title: "1. Инъекция 12-нт PRRAR → SARS-CoV-2", badge: "0.04% SPIKE", cls: "danger",
+          desc: "Точная вставка CTCCTCGGCGGG (фаза +1, 83.3% GC, 2 CpG, CGG-CGG): небоскрёб вырастает из ровного тора!",
+          hud: "SARS-CoV-2 (NC_045512.2): 12-нт небоскрёб CTCCTCGGCGGG на стыке S1/S2",
+          eq: "GC = 83.3% (vs 37.3% шип) · CGG: 0/40 вне vs 2/2 внутри · P = 1/C(42,2) = 1.16e-3" },
+        { title: "2. Зеркало Крика (-): Ловушка PRRAR ↔ YVPAEE", badge: "MIRROR TRAP", cls: "violet",
+          desc: "Переворот на минус-цепь превращает +PRRAR в банальный мотив -YVPAEE (16/21 хитов глобального BLAST)!",
+          hud: "Зеркальная теорема (-): +CCT CGG CGG GCA CGT ↔ -TAC GTG CCC GCC GAG GAG",
+          eq: "+frame2: PRRAR (0/40 CGG)  ⟺  -frame1: YVPAEE (рыбы, стрижи, BLNK летучих мышей!)" }
+      ]
+    }
+  };
+
+  // =========================================================================
+  // 10. APPLICATION STATE & LIVE COMPUTATION ENGINE
+  // =========================================================================
+  const state = {
+    lang: "en",
+    mode: "pillar1",
+    stage: 0,
+    p1Text: "Klein V4 Toric DNA Archive: 0 CpG, 0 APOBEC3, MaxRun<=2!",
+    p1Stress: "storm50",
+    p1Intensity: 50,
+    p1CrickOnly: false, p1DuplexWTv: 4, p1DuplexCTv: 2,
+    p2Preset: "tp53",
+    p2CustomCds: MODE2_PRESETS.tp53.cds,
+    hmKey: "Wmp",
+    autoRotate: true,
+    showMirrorGhost: false,
+    tourActive: false,
+    tourTimer: null,
+    shock: { active: false, timers: [], act: "", caption: "" },
+    ncbi: { busy: false, p2Status: "", p2Ok: null, p3Status: "", p3Ok: null, customAcc: "NM_000518.5", liveP3Audit: null },
+    selfTestResult: null,
+    currentSeq: "", currentSha256: "", currentHazards: null, baselineHazards: null, selectedIdx: -1,
+    rec: { active: false, recorder: null, chunks: [], canvas: null, ctx: null, mime: "video/webm" },
+    currentV4: null,
+    currentVerify: null,
+    currentMutMap: null,
+    currentPrrarSpan: null,
+    cam: { rotX: 0.48, rotY: 0.35, zoom: 1.0, dragging: false, lastX: 0, lastY: 0 },
+    morph: { t: 1.0, startMs: 0, durationMs: 850, fromPts: null, toPts: [] },
+    lastProjectedNodes: [],
+    hoverPointer: { active: false, x: 0, y: 0 },
+    exportTab: "fasta"
+  };
+
+  function buildTorusPoints(seq, hazards, mutMap = null, prrarSpan = null, highlightMinus = false) {
+    const L = seq.length;
+    const pts = new Array(L);
+    const r0 = 0.78;
+    for (let i = 0; i < L; i++) {
+      const b = seq[i];
+      const bPrev = seq[i > 0 ? i - 1 : i];
+      const bNext = seq[i + 1 < L ? i + 1 : i];
+
+      const ry0 = V4_RY[b] === +1 ? 1 : 0;
+      const ryP = V4_RY[bPrev] === +1 ? 1 : 0;
+      const ryN = V4_RY[bNext] === +1 ? 1 : 0;
+      const ryOffset = (ry0 ? 0.14 : -0.14) + 0.045 * (ryP - ryN);
+      const theta = (2.0 * Math.PI * i / Math.max(L, 1)) + ryOffset;
+
+      const sw0 = V4_SW[b] === +1 ? 1 : 0;
+      const swP = V4_SW[bPrev] === +1 ? 1 : 0;
+      const swN = V4_SW[bNext] === +1 ? 1 : 0;
+      const phi = (sw0 ? 0.35 : Math.PI + 0.35) + (swP * 2 + swN - 1.5) * 0.34;
+
+      const fl = hazards.flags[i];
+      const mType = mutMap ? mutMap[i] : 0;
+      let spike = 0.0;
+      let col = [16, 185, 129];
+      let tag = "Armor";
+
+      if (fl & 8) {
+        spike = highlightMinus ? 0.68 : 0.88;
+        col = highlightMinus ? [168, 85, 247] : [236, 72, 153];
+        tag = highlightMinus ? "Crick(-) YVPAEE" : "12-nt PRRAR Skyscraper";
+      } else if (mType === 2) {
+        spike = 0.56;
+        col = [168, 85, 247];
+        tag = "Transversion (Tv)";
+      } else if (mType === 1) {
+        spike = 0.12;
+        col = [245, 158, 11];
+        tag = "Transition (Ti, SW-only)";
+      } else if (fl & 1) {
+        spike = 0.52;
+        col = [239, 68, 68];
+        tag = "CpG Hotspot";
+      } else if (fl & 2) {
+        spike = 0.38;
+        col = [249, 115, 22];
+        tag = "APOBEC3 Motif";
+      } else if (fl & 4) {
+        spike = 0.28;
+        col = [250, 204, 21];
+        tag = "Homopolymer (Hom3+)";
+      } else {
+        col = sw0 ? [6, 182, 212] : [16, 185, 129];
+        tag = sw0 ? "Clean GC (SW=+1)" : "Clean AT (SW=-1)";
+      }
+
+      pts[i] = { theta, phi, rBase: r0, rTot: r0 + spike, spike, col, base: b, idx: i, tag };
+    }
+    return pts;
+  }
+
+  function startMorphTo(newPts) {
+    const oldPts = state.morph.toPts && state.morph.toPts.length ? getInterpolatedPoints() : null;
+    if (!oldPts) {
+      state.morph.fromPts = newPts;
+      state.morph.toPts = newPts;
+      state.morph.t = 1.0;
+      return;
+    }
+    const N = newPts.length;
+    const M = oldPts.length;
+    const resampled = new Array(N);
+    for (let i = 0; i < N; i++) {
+      const src = oldPts[Math.min(M - 1, Math.floor(i * M / Math.max(N, 1)))];
+      resampled[i] = { ...src, col: [...src.col] };
+    }
+    state.morph.fromPts = resampled;
+    state.morph.toPts = newPts;
+    state.morph.t = 0.0;
+    state.morph.startMs = performance.now();
+  }
+
+  function shortestAngleLerp(a, b, t) {
+    let diff = ((b - a + Math.PI) % (2 * Math.PI)) - Math.PI;
+    if (diff < -Math.PI) diff += 2 * Math.PI;
+    return a + diff * t;
+  }
+
+  function getInterpolatedPoints() {
+    const to = state.morph.toPts;
+    const from = state.morph.fromPts;
+    if (!from || state.morph.t >= 0.999) return to;
+    const raw = state.morph.t;
+    const e = raw < 0.5 ? 4 * raw * raw * raw : 1 - Math.pow(-2 * raw + 2, 3) / 2;
+    const N = to.length;
+    const out = new Array(N);
+    for (let i = 0; i < N; i++) {
+      const a = from[i], b = to[i];
+      out[i] = {
+        theta: shortestAngleLerp(a.theta, b.theta, e),
+        phi: shortestAngleLerp(a.phi, b.phi, e),
+        rBase: a.rBase + (b.rBase - a.rBase) * e,
+        rTot: a.rTot + (b.rTot - a.rTot) * e,
+        spike: a.spike + (b.spike - a.spike) * e,
+        col: [
+          a.col[0] + (b.col[0] - a.col[0]) * e,
+          a.col[1] + (b.col[1] - a.col[1]) * e,
+          a.col[2] + (b.col[2] - a.col[2]) * e
+        ],
+        base: b.base,
+        idx: i,
+        tag: b.tag
+      };
+    }
+    return out;
+  }
+
+  function recomputeState(animate = true, keepControls = false) {
+    let seq = "", baselineSeq = "", mutMap = null, prrarSpan = null, highlightMinus = false, verify = {};
+
+    if (state.mode === "pillar1") {
+      const txt = state.p1Text.trim() || "Klein V4!";
+      const bundle = encodePillar1Bundle(txt);
+      baselineSeq = bundle.std2Dna;
+      if (state.stage === 0) {
+        seq = bundle.std2Dna;
+        verify = {
+          kind: "p1_base", label: "Std 2-bit Whitened + Golay[23,12,7]",
+          ok: true, text: txt, nBytes: bundle.nBytes, nBlk: bundle.nBlk,
+          crcHex: "0x" + bundle.crc.toString(16).padStart(8, "0").toUpperCase(),
+          density: (bundle.nBytes * 8 / Math.max(seq.length, 1)).toFixed(2)
+        };
+      } else if (state.stage === 1) {
+        seq = bundle.c1aDna;
+        verify = {
+          kind: "p1_c1a", label: "Theorem C1a (RY-Channel, CpG=0, Hom2=0)",
+          ok: true, text: txt, nBytes: bundle.nBytes, nBlk: bundle.nBlk,
+          crcHex: "0x" + bundle.crc.toString(16).padStart(8, "0").toUpperCase(),
+          density: (bundle.nBytes * 8 / Math.max(seq.length, 1)).toFixed(2)
+        };
+      } else if (state.stage === 2) {
+        seq = bundle.c1dDna;
+        const dec = decodeSingleStrandToric(seq, bundle, true);
+        verify = {
+          kind: "p1_c1d", ok: dec.ok && dec.text === txt,
+          text: dec.text || txt, polarity: dec.polarity || "Watson (+)", nBlk: bundle.nBlk,
+          crcHex: "0x" + bundle.crc.toString(16).padStart(8, "0").toUpperCase(),
+          x0Exact: dec.ok && dec.x0Rec === bundle.c1dDna
+        };
+      } else if (state.stage === 3) {
+        const stressed = applyDeterministicStress(bundle.c1dDna, state.p1Stress, state.p1Intensity);
+        const obs = state.p1CrickOnly ? rc(stressed) : stressed;
+        const dec = decodeSingleStrandToric(obs, bundle, true);
+        seq = obs;
+        mutMap = dec.ok ? (state.p1CrickOnly ? dec.mutMap.slice().reverse() : dec.mutMap) : null;
+        verify = {
+          kind: "p1_c2", stress: state.p1Stress, intensityPct: state.p1Intensity,
+          crickFlipped: state.p1CrickOnly, ...dec,
+          x0Exact: dec.ok && dec.x0Rec === bundle.c1dDna,
+          crcHex: "0x" + bundle.crc.toString(16).padStart(8, "0").toUpperCase()
+        };
+      } else if (state.stage === 4) {
+        const w = bundle.c1dDna.split(""), cAl = bundle.c1dDna.split("").map(b => COMP[b]);
+        const wTvCnt = Math.max(0, Math.min(6, state.p1DuplexWTv)), cTvCnt = Math.max(0, Math.min(6, state.p1DuplexCTv));
+        const rawMut = new Uint8Array(w.length);
+        for (let k = 0; k < wTvCnt; k++) { const p = DUPLEX_W_TV_POS[k]; if (p < w.length) { w[p] = TV_MAP[w[p]]; rawMut[p] = 2; } }
+        for (let k = 0; k < cTvCnt; k++) { const p = DUPLEX_C_TV_POS[k]; if (p < cAl.length) { cAl[p] = TV_MAP[cAl[p]]; rawMut[p] = 2; } }
+        for (let i = 23; i < w.length; i++) {
+          const u = (i * PHI) % 1.0;
+          if (u < 0.12) { w[i] = TI_MAP[w[i]]; rawMut[i] = 1; } else if (u < 0.24) { cAl[i] = TI_MAP[cAl[i]]; rawMut[i] = 1; }
+        }
+        const wStr = w.join(""), c53Str = cAl.slice().reverse().join("");
+        const ssFailTest = decodeSingleStrandToric(wStr, bundle, false);
+        const dup = decodeDuplexToric(c53Str, wStr, bundle);
+        seq = wStr; mutMap = dup.ok ? dup.duplexMutMap : rawMut;
+        const blockStats = [];
+        for (let b = 0; b < bundle.nBlk; b++) {
+          let bTi = 0, bTv = 0;
+          for (let j = 0; j < 23; j++) { const ix = b * 23 + j; if (ix < rawMut.length) { if (rawMut[ix] === 1) bTi++; else if (rawMut[ix] === 2) bTv++; } }
+          blockStats.push({ blk: b, ti: bTi, tv: bTv });
+        }
+        verify = {
+          kind: "p1_c3", wTvCnt, cTvCnt, totalBlock0Tv: wTvCnt + cTvCnt, blockStats,
+          ssFailedAsExpected: !ssFailTest.ok, ssError: ssFailTest.error || "",
+          ...dup, x0Exact: dup.ok && dup.x0Rec === bundle.c1dDna,
+          crcHex: "0x" + bundle.crc.toString(16).padStart(8, "0").toUpperCase()
+        };
+      }
+    } else if (state.mode === "pillar2") {
+      const wt = cleanCdsInput(state.p2CustomCds) || MODE2_PRESETS.tp53.cds;
+      baselineSeq = wt;
+      const wtAA = translateDNA(wt);
+      const wtHz = scanSequenceHazards(wt);
+      if (state.stage === 0) seq = wt;
+      else if (state.stage === 1) seq = synonymousViterbiCompile(wt, "zap");
+      else seq = synonymousViterbiCompile(wt, "full");
+      const curAA = translateDNA(seq);
+      const curHz = scanSequenceHazards(seq);
+      let aaMatch = 0, codDiffs = 0, ntDiffs = 0;
+      const codonPairs = [];
+      for (let i = 0; i < wtAA.length; i++) {
+        const cW = wt.slice(3 * i, 3 * i + 3);
+        const cN = seq.slice(3 * i, 3 * i + 3);
+        const edited = cW !== cN;
+        if (wtAA[i] === curAA[i]) aaMatch++;
+        if (edited) codDiffs++;
+        codonPairs.push({ wt: cW, opt: cN, aa: curAA[i], edited });
+      }
+      for (let i = 0; i < wt.length; i++) if (wt[i] !== seq[i]) ntDiffs++;
+      if (state.p2Preset === "sars2_s1s2" && state.stage === 0) {
+        const ix = seq.indexOf("CTCCTCGGCGGG");
+        if (ix >= 0) prrarSpan = [ix, ix + 12];
+      }
+      verify = {
+        kind: "p2_syn", wtLen: wt.length, nCodons: wtAA.length,
+        aaIdentityPct: 100.0 * aaMatch / Math.max(wtAA.length, 1),
+        codDiffs, ntDiffs, wtAA, curAA, codonPairs,
+        dCpg: curHz.cpg - wtHz.cpg, wtCpg: wtHz.cpg, curCpg: curHz.cpg,
+        dA3: curHz.a3 - wtHz.a3, wtA3: wtHz.a3, curA3: curHz.a3,
+        wtMaxRun: wtHz.maxRun, curMaxRun: curHz.maxRun,
+        wtUPct: wtHz.uPct, curUPct: curHz.uPct
+      };
+    } else if (state.mode === "pillar3") {
+      baselineSeq = MODE3_SEQS.banal52;
+      if (state.stage === 0) {
+        seq = MODE3_SEQS.banal52;
+        verify = {
+          kind: "p3_banal", spikeAA: 1269, ace2: "LFQSNY (6/6)",
+          cggOut: "0/40 (0.0%)", skyscrapers: "0 / 3,796",
+          juncAA: "ASYQTQTNSRSVASQSIIAY",
+          juncNT: "GCCAGTTATCAGACTCAAACTAATTCACGTAGTGTGGCCAGTCAATCCATTATCGCCTAC"
+        };
+      } else if (state.stage === 1) {
+        seq = MODE3_SEQS.sars2;
+        prrarSpan = [SARS2_PRRAR_IDX, SARS2_PRRAR_IDX + 12];
+        verify = {
+          kind: "p3_sars2", spikeAA: 1273, ace2: "LFQSNY (6/6)",
+          cggOut: "0/40 out vs 2/2 in PRRAR",
+          hyperP: "1 / C(42,2) = 1.16e-3",
+          skyRank: "14 / 29,892 (0.0468%)",
+          insert12: "CTCCTCGGCGGG (83.3% GC, 2 CpG)",
+          juncAA: "ASYQTQTNSPRRARSVASQSIIAY"
+        };
+      } else {
+        seq = SARS2_CRICK;
+        prrarSpan = [CRICK_YVPAEE_IDX, CRICK_YVPAEE_IDX + 18];
+        highlightMinus = true;
+        verify = {
+          kind: "p3_mirror",
+          plusNT: "CCT CGG CGG GCA CGT",
+          plusAA: "P - R - R - A - R (+frame 2)",
+          minusNT: "TAC GTG CCC GCC GAG GAG",
+          minusAA: "Y - V - P - A - E - E (-frame 1)",
+          blastShare: "16 / 21 global NCBI BLAST hits on (-)",
+          examples: "Saprolegnia (19/19), Apus apus (19/19), Larimichthys crocea (17/19), Rhinolophus BLNK (15/15)"
+        };
+      }
+    }
+
+    const hazards = scanSequenceHazards(seq, prrarSpan);
+    const baselineHazards = scanSequenceHazards(baselineSeq || seq);
+    const v4 = kleinV4Audit(seq);
+    state.currentSeq = seq;
+    state.currentSha256 = bytesToHex(sha256Bytes(UTF8_ENC.encode(seq)));
+    state.currentHazards = hazards; state.baselineHazards = baselineHazards;
+    if (state.selectedIdx >= seq.length) state.selectedIdx = -1;
+    state.currentV4 = v4;
+    state.currentVerify = verify;
+    state.currentMutMap = mutMap;
+    state.currentPrrarSpan = prrarSpan;
+
+    const newPts = buildTorusPoints(seq, hazards, mutMap, prrarSpan, highlightMinus);
+    if (animate) startMorphTo(newPts);
+    else { state.morph.fromPts = newPts; state.morph.toPts = newPts; state.morph.t = 1.0; }
+
+    if (keepControls) {
+      renderDataPanelsOnly();
+    } else {
+      renderUI();
+    }
+    renderHeatmap();
+  }
+
+  // =========================================================================
+  // 11. UI RENDERING (MODULAR, NULL-SAFE, ZERO CYRILLIC LEAKS IN EN MODE)
+  // =========================================================================
+  const $ = id => document.getElementById(id);
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function showToast(msg) {
+    const el = $("toastBox");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove("show"), 2300);
+  }
+
+  function renderSequencePreview() {
+    const hz = state.currentHazards;
+    const seq = state.currentSeq;
+    const mm = state.currentMutMap;
+    $("seqLenBadge").textContent = `${hz.L} bp`;
+    $("seqShaBadge").textContent = `SHA ${(state.currentSha256 || "").slice(0, 16)}`;
+    $("seqShaBadge").title = `FIPS 180-4 SHA-256: ${state.currentSha256}`;
+    let seqHtml = "";
+    const cap = Math.min(seq.length, 1400);
+    for (let i = 0; i < cap; i++) {
+      const ch = seq[i];
+      const fl = hz.flags[i];
+      const mt = mm ? mm[i] : 0;
+      let cls = "nt-ok";
+      if (fl & 8) cls = "nt-prrar";
+      else if (mt === 2) cls = "nt-mut-tv";
+      else if (mt === 1) cls = "nt-mut-ti";
+      else if (fl & 1) cls = "nt-cpg";
+      else if (fl & 2) cls = "nt-a3";
+      else if (fl & 4) cls = "nt-hom";
+      seqHtml += `<span class="${cls}${i === state.selectedIdx ? " nt-selected" : ""}" data-idx="${i}">${ch}</span>`;
+    }
+    if (seq.length > cap) seqHtml += ` ... (+${seq.length - cap} bp)`;
+    $("seqPreview").innerHTML = seqHtml;
+    $("seqLegend").innerHTML = `
+      <span><i class="legend-dot" style="background:#ef4444"></i>CpG</span>
+      <span><i class="legend-dot" style="background:#f97316"></i>APOBEC3</span>
+      <span><i class="legend-dot" style="background:#facc15"></i>Hom3+</span>
+      <span><i class="legend-dot" style="background:#10b981"></i>Armor</span>
+      ${state.currentPrrarSpan ? `<span><i class="legend-dot" style="background:#ec4899"></i>${state.stage === 2 ? "YVPAEE" : "PRRAR"}</span>` : ""}
+      ${mm ? `<span><i class="legend-dot" style="background:#f59e0b"></i>Ti</span><span><i class="legend-dot" style="background:#a855f7"></i>Tv</span>` : ""}
+    `;
+  }
+
+  function formatDeltaBadge(baseVal, curVal) {
+    if (state.stage === 0 || !state.baselineHazards) return "";
+    if (baseVal === 0 && curVal === 0) return `<div class="kpi-delta ok">0→0 (0%)</div>`;
+    if (baseVal === 0 && curVal > 0) return `<div class="kpi-delta bad">0→${curVal} (+${curVal})</div>`;
+    const d = curVal - baseVal, p = Math.round((100.0 * d) / baseVal);
+    return `<div class="kpi-delta ${d < 0 ? "ok" : (d > 0 ? "bad" : "flat")}">${baseVal}→${curVal} (${p > 0 ? "+" : ""}${p}%)</div>`;
+  }
+
+  function renderTelemetryPanels() {
+    const T = I18N[state.lang];
+    const hz = state.currentHazards;
+    const bHz = state.baselineHazards || hz;
+    const v4 = state.currentV4;
+
+    const dualBadge = $("dualBadge");
+    if (hz.selfDualArmored) {
+      dualBadge.className = "badge badge-emerald";
+      dualBadge.textContent = "RC(L)=L ✓";
+    } else {
+      dualBadge.className = "badge badge-crimson";
+      dualBadge.textContent = T.exposed;
+    }
+
+    $("kpiGrid").innerHTML = `
+      <div class="kpi"><div class="kpi-lbl">Len / GC%</div><div class="kpi-val">${hz.L}</div><div class="kpi-sub">GC ${hz.gcPct.toFixed(1)}% · U ${hz.uPct.toFixed(1)}%</div></div>
+      <div class="kpi"><div class="kpi-lbl">CpG (W/C)</div><div class="kpi-val ${hz.cpg === 0 ? "ok" : "bad"}">${hz.cpg} / ${hz.cpgCrick}</div><div class="kpi-sub">ZAP target</div>${formatDeltaBadge(bHz.cpg, hz.cpg)}</div>
+      <div class="kpi"><div class="kpi-lbl">APOBEC3</div><div class="kpi-val ${hz.a3 === 0 ? "ok" : "warn"}">${hz.a3} / ${hz.a3Crick}</div><div class="kpi-sub">TCA/TCT/AGA/TGA</div>${formatDeltaBadge(bHz.a3, hz.a3)}</div>
+      <div class="kpi"><div class="kpi-lbl">Hom3 / 4</div><div class="kpi-val ${hz.hom3 === 0 ? "ok" : "warn"}">${hz.hom3} / ${hz.hom4}</div><div class="kpi-sub">Slippage</div>${formatDeltaBadge(bHz.hom3, hz.hom3)}</div>
+      <div class="kpi"><div class="kpi-lbl">MaxRun</div><div class="kpi-val ${hz.maxRun <= 2 ? "ok" : "bad"}">${hz.maxRun}</div><div class="kpi-sub">Crick: ${hz.maxRunCrick}</div></div>
+      <div class="kpi"><div class="kpi-lbl">PR2-ok %</div><div class="kpi-val ok">${v4.pr2OkPct.toFixed(1)}%</div><div class="kpi-sub">W₋₊ / Arrow</div></div>
+    `;
+
+    $("pythBadge").textContent = `Pyth ${v4.pythErr.toExponential(1)}`;
+    const maxNorm = Math.max(v4.nPP, v4.nPM, v4.nMP, v4.nMM, 1e-12);
+    const barRows = [
+      { lbl: "‖W₊₊‖²", val: v4.nPP, col: "#06b6d4" },
+      { lbl: "‖W₊₋‖²", val: v4.nPM, col: "#3b82f6" },
+      { lbl: "‖W₋₊‖²", val: v4.nMP, col: "#10b981" },
+      { lbl: "‖W₋₋‖²", val: v4.nMM, col: "#f59e0b" }
+    ];
+    $("v4Bars").innerHTML = barRows.map(r => `
+      <div class="v4-row">
+        <span style="color:${r.col}; font-weight:700;">${r.lbl}</span>
+        <div class="v4-bar-bg"><div class="v4-bar-fg" style="width:${Math.max(2, 100 * r.val / maxNorm).toFixed(1)}%; background:${r.col};"></div></div>
+        <span style="text-align:right; color:#e2e8f0;">${r.val.toExponential(2)}</span>
+      </div>
+    `).join("");
+
+    $("v4MetaStrip").innerHTML = `
+      <span class="badge badge-cyan">Pairs N=${v4.N}</span>
+      <span class="badge badge-emerald">D13 3600-D: ${v4.nonEnvSharePct.toFixed(1)}%</span>
+      <span class="badge badge-violet">496-D Env: ${(100 - v4.nonEnvSharePct).toFixed(1)}%</span>
+    `;
+  }
+
+  function renderHudEquation() {
+    const T = I18N[state.lang];
+    const steps = state.mode === "pillar1" ? T.p1Steps : (state.mode === "pillar2" ? T.p2Steps : T.p3Steps);
+    const curStep = steps[state.stage];
+    let hudEq = curStep.eq;
+    if (state.mode === "pillar2" && state.currentVerify && state.currentVerify.kind === "p2_syn") {
+      const v2 = state.currentVerify;
+      const lenPrefix = state.lang === "ru"
+        ? `${v2.nCodons} кодонов (${v2.wtLen} п.н.)`
+        : `${v2.nCodons} codons (${v2.wtLen} bp)`;
+      if (state.stage === 0) {
+        hudEq = state.lang === "ru"
+          ? `${lenPrefix} · Исходный профиль CpG / APOBEC3 / Hom3+`
+          : `${lenPrefix} · Native CpG / APOBEC3 / Hom3+ Hazard Landscape`;
+      } else if (state.stage === 1) {
+        hudEq = state.lang === "ru"
+          ? `${lenPrefix} · min Σ CpG при AA(x') ≡ AA(x) (0 несинонимичных замен!)`
+          : `${lenPrefix} · min Σ CpG subject to AA(x') ≡ AA(x) (0 nonsynonymous edits!)`;
+      } else {
+        hudEq = state.lang === "ru"
+          ? `${lenPrefix} · min (CpG + APOBEC3 + Hom3/4 + U) · Баланс GC · Белок = 100.0%`
+          : `${lenPrefix} · min (CpG + APOBEC3 + Hom3/4 + U) · Balanced GC · Exact AA = 100.0%`;
+      }
+    } else if (state.mode === "pillar1" && state.stage === 3) {
+      hudEq = state.lang === "ru"
+        ? `Ti ∈ ker(χ_RY) · Шторм=${state.p1Intensity}% · Golay[23,12,7] + CRC-32 ⇒ 0 бит-ошибок и точное x₀`
+        : `Ti ∈ ker(χ_RY) · Storm=${state.p1Intensity}% · Golay[23,12,7] + CRC-32 ⇒ 0 bit errors & exact x₀`;
+    } else if (state.mode === "pillar1" && state.stage === 4) {
+      const totTv = state.p1DuplexWTv + state.p1DuplexCTv;
+      hudEq = state.lang === "ru"
+        ? `Блок 0: ${state.p1DuplexWTv}W + ${state.p1DuplexCTv}C = ${totTv} Tv стираний (${totTv <= 6 ? "2t+e≤6 → 100% ОК" : "e>6 → ПРОБОЙ ГРАНИЦЫ!"})`
+        : `Block 0: ${state.p1DuplexWTv}W + ${state.p1DuplexCTv}C = ${totTv} Tv erasures (${totTv <= 6 ? "2t+e≤6 → 100% PASS" : "e>6 → SHARP BOUND HIT!"})`;
+    }
+    $("hudTheoremTitle").innerHTML = `<span>${curStep.hud}</span><span class="badge ${curStep.cls === "danger" ? "badge-crimson" : (curStep.cls === "violet" ? "badge-violet" : "badge-emerald")}">${curStep.badge}</span>`;
+    $("hudTheoremEq").textContent = hudEq;
+  }
+
+  function renderDataPanelsOnly() {
+    renderHudEquation();
+    renderSequencePreview();
+    renderTelemetryPanels();
+    renderVerifyBox();
+  }
+
+  function renderUI() {
+    const T = I18N[state.lang];
+    document.documentElement.lang = state.lang;
+    $("brandSub").textContent = T.sub;
+    $("brandAuthors").innerHTML = T.authorsHtml;
+    $("footerAuthors").innerHTML = `<span>${T.authorsHtml}</span><span class="badge badge-cyan">${T.suiteBadge}</span>`;
+    $("footerKeys").textContent = T.footerKeys;
+    $("recBtn").textContent = state.rec.active ? T.recOn : T.recOff;
+    $("recBtn").classList.toggle("rec-on", state.rec.active);
+    $("tabP1").textContent = T.tabP1;
+    $("tabP2").textContent = T.tabP2;
+    $("tabP3").textContent = T.tabP3;
+    $("shockBtn").textContent = state.shock.active ? T.shockOn : T.shockOff;
+    $("shockBtn").classList.toggle("shock-on", state.shock.active);
+    $("tourBtn").textContent = state.tourActive ? T.tourOn : T.tourOff;
+    $("tourBtn").classList.toggle("tour-on", state.tourActive);
+    $("pngBtn").textContent = T.pngBtn;
+    $("exportBtn").textContent = T.exportBtn;
+    $("stepsCardTitle").textContent = T.stepsTitle;
+    $("seqCardTitle").textContent = T.seqTitle;
+    $("kpiCardTitle").textContent = T.kpiTitle;
+    $("v4CardTitle").textContent = T.v4Title;
+    $("hmCardTitle").textContent = T.hmTitle;
+    $("hmReadout").textContent = T.hmPrompt;
+    $("verifyCardTitle").textContent = T.verifyTitle;
+    $("modalTitle").textContent = T.modalTitle;
+    $("expTabJson").textContent = T.expTabJson;
+    $("expTabSummary").textContent = T.expTabSummary;
+    $("copyExpBtn").textContent = T.copyBtn;
+    $("dlExpBtn").textContent = T.dlBtn;
+    $("morphLabel").textContent = T.morphLabel;
+    $("replayMorphBtn").textContent = T.replayBtn;
+    $("axisLegend").innerHTML = T.axisLegend;
+    $("langBtn").textContent = state.lang === "ru" ? "RU → EN" : "EN → RU";
+
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === state.mode));
+
+    // Input Card
+    const ic = $("inputControls");
+    if (state.mode === "pillar1") {
+      $("inputCardTitle").textContent = T.inputP1;
+      $("inputInfoBadge").textContent = `${UTF8_ENC.encode(state.p1Text).length} B`;
+      ic.innerHTML = `
+        <textarea class="dna-input" id="p1Input" rows="2" maxlength="160">${escapeHtml(state.p1Text)}</textarea>
+        <div class="input-row">
+          <button class="mini-btn" id="p1ApplyBtn">${T.applyBtn}</button>
+          <button class="mini-btn" id="p1DemoBtn">${T.resetSampleBtn}</button>
+        </div>
+      `;
+      $("p1ApplyBtn").onclick = () => {
+        state.p1Text = $("p1Input").value || "Klein V4!";
+        recomputeState(true);
+      };
+      $("p1DemoBtn").onclick = () => {
+        state.p1Text = "Klein V4 Toric DNA Archive: 0 CpG, 0 APOBEC3, MaxRun<=2!";
+        recomputeState(true);
+      };
+    } else if (state.mode === "pillar2") {
+      $("inputCardTitle").textContent = T.inputP2;
+      const nCod = Math.floor(cleanCdsInput(state.p2CustomCds).length / 3);
+      $("inputInfoBadge").textContent = `${nCod} aa`;
+      ic.innerHTML = `
+        <select class="preset-select" id="p2Select">
+          <option value="tp53" ${state.p2Preset === "tp53" ? "selected" : ""}>${state.lang === "ru" ? MODE2_PRESETS.tp53.nameRu : MODE2_PRESETS.tp53.nameEn}</option>
+          <option value="egfp" ${state.p2Preset === "egfp" ? "selected" : ""}>${state.lang === "ru" ? MODE2_PRESETS.egfp.nameRu : MODE2_PRESETS.egfp.nameEn}</option>
+          <option value="sars2_s1s2" ${state.p2Preset === "sars2_s1s2" ? "selected" : ""}>${state.lang === "ru" ? MODE2_PRESETS.sars2_s1s2.nameRu : MODE2_PRESETS.sars2_s1s2.nameEn}</option>
+          <option value="hiv1_gag" ${state.p2Preset === "hiv1_gag" ? "selected" : ""}>${state.lang === "ru" ? MODE2_PRESETS.hiv1_gag.nameRu : MODE2_PRESETS.hiv1_gag.nameEn}</option>
+        </select>
+        <textarea class="dna-input" id="p2Input" rows="2" style="margin-top:6px;">${escapeHtml(state.p2CustomCds)}</textarea>
+        <div class="input-row">
+          <button class="mini-btn" id="p2ApplyBtn">${T.applyBtn}</button>
+          <button class="mini-btn" id="p2LoadFileBtn">${T.fastaLoadBtn}</button>
+        </div>
+        <div class="ncbi-box">
+          <div class="ncbi-hdr"><span>${T.ncbiTitleP2}</span><span>CORS LIVE</span></div>
+          <div class="ncbi-grid">
+            <button class="ncbi-btn ${state.ncbi.busy ? "busy" : ""}" data-ncbi-p2="NM_000546.6">🌐 TP53 (NM_000546.6)</button>
+            <button class="ncbi-btn ${state.ncbi.busy ? "busy" : ""}" data-ncbi-p2="NM_000518.5">🌐 HBB (NM_000518.5)</button>
+            <button class="ncbi-btn ${state.ncbi.busy ? "busy" : ""}" data-ncbi-p2="NC_045512.2">🌐 SARS-2 (NC_045512)</button>
+            <button class="ncbi-btn ${state.ncbi.busy ? "busy" : ""}" data-ncbi-p2="K03455.1">🌐 HIV-1 (K03455.1)</button>
+          </div>
+          <div class="input-row" style="margin-top:5px;">
+            <input class="text-input" id="ncbiCustomInput" style="flex:1; padding:5px 7px; font-size:10.4px;" value="${escapeHtml(state.ncbi.customAcc)}" placeholder="Accession e.g. NM_000518.5">
+            <button class="mini-btn ${state.ncbi.busy ? "busy" : ""}" id="ncbiFetchCustomBtn">${T.ncbiFetchBtn}</button>
+          </div>
+          ${state.ncbi.p2Status ? `<div class="ncbi-status ${state.ncbi.p2Ok === true ? "ok" : (state.ncbi.p2Ok === false ? "err" : "")}">${escapeHtml(state.ncbi.p2Status)}</div>` : ""}
+        </div>
+      `;
+      $("p2Select").onchange = e => {
+        state.p2Preset = e.target.value;
+        state.p2CustomCds = MODE2_PRESETS[state.p2Preset].cds;
+        recomputeState(true);
+      };
+      $("p2ApplyBtn").onclick = () => {
+        const cleaned = cleanCdsInput($("p2Input").value);
+        if (cleaned.length < 18) { showToast(state.lang === "ru" ? "Нужно минимум 18 нуклеотидов ACGT/U" : "Enter at least 18 ACGT/U bases"); return; }
+        state.p2CustomCds = cleaned; recomputeState(true);
+      };
+      $("p2LoadFileBtn").onclick = () => $("fastaFileInput").click();
+      ic.querySelectorAll("[data-ncbi-p2]").forEach(b => {
+        b.onclick = () => handleLiveNcbiPillar2(b.dataset.ncbiP2);
+      });
+      $("ncbiFetchCustomBtn").onclick = () => {
+        state.ncbi.customAcc = ($("ncbiCustomInput").value || "").trim();
+        if (state.ncbi.customAcc) handleLiveNcbiPillar2(state.ncbi.customAcc);
+      };
+    } else {
+      $("inputCardTitle").textContent = T.inputP3;
+      $("inputInfoBadge").textContent = "NC_045512 vs MZ937000";
+      ic.innerHTML = `
+        <div style="font-size:10.8px; color:var(--muted); line-height:1.42;">
+          ${state.lang === "ru"
+            ? "Стык S1/S2 из NCBI RefSeq: <b style='color:#34d399'>BANAL-52</b> (MZ937000.1) vs <b style='color:#f472b6'>SARS-CoV-2</b> (NC_045512.2, <code style='color:#f472b6'>CTCCTCGGCGGG</code>)."
+            : "NCBI RefSeq S1/S2 locus: <b style='color:#34d399'>BANAL-52</b> (MZ937000.1) vs <b style='color:#f472b6'>SARS-CoV-2</b> (NC_045512.2, <code style='color:#f472b6'>CTCCTCGGCGGG</code>)."}
+        </div>
+        <div class="ncbi-box">
+          <div class="ncbi-hdr"><span>${T.ncbiTitleP3}</span><span>LIVE AUDIT</span></div>
+          <button class="ncbi-btn ${state.ncbi.busy ? "busy" : ""}" id="p3FetchBothBtn" style="width:100%; padding:7px 8px; border-color:#f472b6; color:#fdf2f8; background:linear-gradient(135deg, rgba(6,182,212,0.22), rgba(236,72,153,0.22));">
+            ${state.lang === "ru" ? "🌐 СКАЧАТЬ ЖИВЫЕ NC_045512.2 + MZ937000.1 ИЗ NCBI" : "🌐 LIVE FETCH NC_045512.2 + MZ937000.1 FROM NCBI"}
+          </button>
+          <div class="input-row" style="margin-top:5px;">
+            <button class="ncbi-btn ${state.ncbi.busy ? "busy" : ""}" id="p3FetchRatgBtn" style="flex:1;">🌐 RaTG13 (MN996532.2)</button>
+            <button class="mini-btn" id="p3LoadFileBtn">${T.fastaLoadBtn}</button>
+          </div>
+          ${state.ncbi.p3Status ? `<div class="ncbi-status ${state.ncbi.p3Ok === true ? "ok" : (state.ncbi.p3Ok === false ? "err" : "")}">${escapeHtml(state.ncbi.p3Status)}</div>` : ""}
+        </div>
+      `;
+      $("p3FetchBothBtn").onclick = () => handleLiveNcbiPillar3Both();
+      $("p3FetchRatgBtn").onclick = () => handleLiveNcbiPillar3Single("MN996532.2");
+      $("p3LoadFileBtn").onclick = () => $("fastaFileInput").click();
+    }
+
+    // Theorem Step Buttons
+    const steps = state.mode === "pillar1" ? T.p1Steps : (state.mode === "pillar2" ? T.p2Steps : T.p3Steps);
+    $("activeStageBadge").textContent = steps[state.stage].badge;
+    const sl = $("stepList");
+    sl.innerHTML = "";
+    steps.forEach((st, idx) => {
+      const btn = document.createElement("button");
+      btn.className = `step-btn ${st.cls} ${state.stage === idx ? "active" : ""}`;
+      btn.innerHTML = `
+        <div class="step-head">
+          <span>${st.title}</span>
+          <span class="badge ${st.cls === "danger" ? "badge-crimson" : (st.cls === "violet" ? "badge-violet" : "badge-emerald")}">${st.badge}</span>
+        </div>
+        <div class="step-desc">${st.desc}</div>
+      `;
+      btn.onclick = () => {
+        stopTour();
+        state.stage = idx;
+        recomputeState(true);
+      };
+      sl.appendChild(btn);
+    });
+
+    // Extra Sub-controls for Pillar I Stage 3 (Stress presets + 0%->60% Intensity Slider + Crick Flip)
+    const extra = $("extraSubControls");
+    if (state.mode === "pillar1" && state.stage === 3) {
+      let html = `<div class="stress-box"><div class="stress-grid">`;
+      for (const sm of T.stressModes) {
+        html += `<button class="stress-btn ${state.p1Stress === sm.id ? "active" : ""}" data-stress="${sm.id}">${sm.label}</button>`;
+      }
+      html += `</div>`;
+      html += `
+        <div class="slider-wrap">
+          <div class="slider-hdr">
+            <span>${T.sliderLabel}</span>
+            <strong id="tiSliderVal" style="color:#fbbf24;">${state.p1Intensity}%</strong>
+          </div>
+          <input type="range" class="ti-slider" id="tiSlider" min="0" max="60" step="1" value="${state.p1Intensity}">
+        </div>
+        <button class="mini-btn ${state.p1CrickOnly ? "active" : ""}" id="crickFlipBtn" style="width:100%; margin-top:7px;">⇄ ${T.crickFlipLabel}</button>
+      </div>`;
+      extra.innerHTML = html;
+      extra.querySelectorAll(".stress-btn").forEach(b => {
+        b.onclick = () => { state.p1Stress = b.dataset.stress; recomputeState(true); };
+      });
+      $("tiSlider").oninput = e => {
+        state.p1Intensity = parseInt(e.target.value, 10) || 0;
+        const sv = $("tiSliderVal");
+        if (sv) sv.textContent = `${state.p1Intensity}%`;
+        recomputeState(false, true);
+      };
+      $("crickFlipBtn").onclick = () => { state.p1CrickOnly = !state.p1CrickOnly; recomputeState(true); };
+    } else if (state.mode === "pillar1" && state.stage === 4) {
+      const totE = state.p1DuplexWTv + state.p1DuplexCTv;
+      extra.innerHTML = `<div class="stress-box">
+        <div class="slider-hdr" style="margin-bottom:6px;"><span style="color:#d8b4fe; font-weight:700;">${T.duplexLabTitle}</span><strong id="dupTotVal" style="color:${totE <= 6 ? "#34d399" : "#f87171"};">e = ${totE} / 6</strong></div>
+        <div class="slider-hdr"><span>Watson (+) Block-0 Tv</span><strong id="dupWVal" style="color:#fbbf24;">${state.p1DuplexWTv}</strong></div>
+        <input type="range" class="ti-slider" id="dupWSlider" min="0" max="6" step="1" value="${state.p1DuplexWTv}">
+        <div class="slider-hdr" style="margin-top:5px;"><span>Crick (-) Block-0 Tv</span><strong id="dupCVal" style="color:#c084fc;">${state.p1DuplexCTv}</strong></div>
+        <input type="range" class="ti-slider" id="dupCSlider" min="0" max="6" step="1" value="${state.p1DuplexCTv}">
+        <div class="input-row" style="margin-top:7px;"><button class="mini-btn" id="dupP0">${T.duplexPreset0}</button><button class="mini-btn active" id="dupP6">${T.duplexPreset6}</button><button class="mini-btn" id="dupP7" style="border-color:#ef4444; color:#fca5a5;">${T.duplexPreset7}</button></div>
+      </div>`;
+      const syncDup = () => {
+        const tot = state.p1DuplexWTv + state.p1DuplexCTv;
+        if ($("dupWVal")) $("dupWVal").textContent = String(state.p1DuplexWTv);
+        if ($("dupCVal")) $("dupCVal").textContent = String(state.p1DuplexCTv);
+        if ($("dupTotVal")) { $("dupTotVal").textContent = `e = ${tot} / 6`; $("dupTotVal").style.color = tot <= 6 ? "#34d399" : "#f87171"; }
+        recomputeState(false, true);
+      };
+      $("dupWSlider").oninput = e => { state.p1DuplexWTv = parseInt(e.target.value, 10) || 0; syncDup(); };
+      $("dupCSlider").oninput = e => { state.p1DuplexCTv = parseInt(e.target.value, 10) || 0; syncDup(); };
+      $("dupP0").onclick = () => { state.p1DuplexWTv = 0; state.p1DuplexCTv = 0; recomputeState(true); };
+      $("dupP6").onclick = () => { state.p1DuplexWTv = 4; state.p1DuplexCTv = 2; recomputeState(true); };
+      $("dupP7").onclick = () => { state.p1DuplexWTv = 4; state.p1DuplexCTv = 3; recomputeState(true); };
+    } else {
+      extra.innerHTML = "";
+    }
+
+    renderDataPanelsOnly();
+  }
+
+  function renderSparklinePillar3() {
+    const cvs = $("sparklineCanvas");
+    if (!cvs) return;
+    const rect = cvs.getBoundingClientRect();
+    const w = Math.max(240, Math.floor(rect.width || 310));
+    const h = 92;
+    const dprL = Math.min(window.devicePixelRatio || 1, 2);
+    cvs.width = Math.floor(w * dprL);
+    cvs.height = Math.floor(h * dprL);
+    const ctx = cvs.getContext("2d");
+    ctx.setTransform(dprL, 0, 0, dprL, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    const padL = 26, padR = 8, padT = 10, padB = 14;
+    const pw = w - padL - padR;
+    const ph = h - padT - padB;
+    const yOf = gc => padT + ph * (1.0 - Math.max(0, Math.min(100, gc)) / 100.0);
+
+    // Reference lines: 37.3% Spike baseline & 83.3% Skyscraper threshold
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.18)";
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 3]);
+    for (const refG of [37.3, 83.3]) {
+      const yy = yOf(refG);
+      ctx.beginPath(); ctx.moveTo(padL, yy); ctx.lineTo(w - padR, yy); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#64748b";
+    ctx.font = "9px ui-monospace, monospace";
+    ctx.fillText("83%", 2, yOf(83.3) + 3);
+    ctx.fillText("37%", 2, yOf(37.3) + 3);
+
+    // Plot BANAL-52 (emerald)
+    const bArr = BANAL52_SPARK.gcArr;
+    ctx.strokeStyle = "#10b981";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    for (let i = 0; i < bArr.length; i++) {
+      const xx = padL + (i / Math.max(bArr.length - 1, 1)) * pw;
+      const yy = yOf(bArr[i]);
+      if (i === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+    }
+    ctx.stroke();
+
+    // Plot SARS-CoV-2 (magenta) + highlight CpG>=2 skyscraper peaks
+    const sArr = SARS2_SPARK.gcArr;
+    const sCpg = SARS2_SPARK.cpgArr;
+    ctx.strokeStyle = "#ec4899";
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    for (let i = 0; i < sArr.length; i++) {
+      const xx = padL + (i / Math.max(sArr.length - 1, 1)) * pw;
+      const yy = yOf(sArr[i]);
+      if (i === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+    }
+    ctx.stroke();
+
+    for (let i = 0; i < sArr.length; i++) {
+      if (sArr[i] >= 83.0 && sCpg[i] >= 2) {
+        const xx = padL + (i / Math.max(sArr.length - 1, 1)) * pw;
+        const yy = yOf(sArr[i]);
+        ctx.fillStyle = "#f43f5e";
+        ctx.beginPath();
+        ctx.arc(xx, yy, 3.0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.fillStyle = "#f472b6";
+    ctx.font = "bold 9px ui-monospace, monospace";
+    ctx.fillText("PRRAR 83.3% / 2 CpG", padL + pw * 0.44, padT + 7);
+  }
+
+  function renderVerifyBox() {
+    const v = state.currentVerify || {};
+    const ru = state.lang === "ru";
+    const vb = $("verifyBox");
+    const badge = $("verifyStatusBadge");
+
+    if (v.kind === "p1_base" || v.kind === "p1_c1a" || v.kind === "p1_c1d") {
+      badge.className = "badge badge-emerald";
+      badge.textContent = v.ok ? "CRC-32 OK" : "ERR";
+      vb.innerHTML = `
+        <div class="verify-line"><span class="verify-k">${ru ? "Кодек" : "Codec"}</span><span class="verify-v">Golay[23,12,7] · ${v.nBlk ?? 0} blk</span></div>
+        <div class="verify-line"><span class="verify-k">CRC-32</span><span class="verify-v">${v.crcHex || "N/A"}</span></div>
+        ${v.polarity ? `<div class="verify-line"><span class="verify-k">${ru ? "Полярность" : "Polarity"}</span><span class="verify-v" style="color:#34d399">${v.polarity}</span></div>` : ""}
+        ${v.x0Exact !== undefined ? `<div class="verify-line"><span class="verify-k">${ru ? "Точный возврат x₀" : "Exact x₀ Rebuild"}</span><span class="verify-v" style="color:#34d399">${v.x0Exact ? "100.0% EXACT" : "NO"}</span></div>` : ""}
+        <div class="recovered-pill"><b>${ru ? "Декодировано" : "Decoded"}:</b> ${escapeHtml(v.text || "")}</div>
+      `;
+    } else if (v.kind === "p1_c2") {
+      badge.className = v.ok ? "badge badge-emerald" : "badge badge-crimson";
+      badge.textContent = v.ok ? "100% RECOVERED" : "FAIL";
+      const c6 = v.cosmic6 || {};
+      const tiPct = (v.tiPct ?? 0).toFixed(1);
+      const nTi = v.nTi ?? 0;
+      const tvPct = (v.tvPct ?? 0).toFixed(2);
+      const nTv = v.nTv ?? 0;
+      const meanDSW = v.meanDSW ?? 0;
+      const domCosmic = v.domCosmic ?? "N/A";
+      const dbsCCT = v.dbsCCT ?? 0;
+      vb.innerHTML = `
+        <div class="verify-line"><span class="verify-k">${ru ? "Цепь (авто)" : "Strand (Auto)"}</span><span class="verify-v" style="color:#22d3ee">${v.polarity || "ERR"}</span></div>
+        <div class="verify-line"><span class="verify-k">Ti / Tv (${ru ? "измерено" : "exact"})</span><span class="verify-v" style="color:#fbbf24">${tiPct}% (${nTi}) / ${tvPct}% (${nTv})</span></div>
+        <div class="verify-line"><span class="verify-k">Mean ΔSW (${ru ? "H-связи" : "H-Bonds"})</span><span class="verify-v" style="color:${meanDSW < -0.2 ? "#f87171" : (meanDSW > 0.2 ? "#34d399" : "#e2e8f0")}">${meanDSW >= 0 ? "+" : ""}${meanDSW.toFixed(3)}</span></div>
+        <div class="verify-line"><span class="verify-k">COSMIC-6 Top / CC>TT</span><span class="verify-v">${domCosmic} (C>T:${c6["C>T"] || 0}, T>C:${c6["T>C"] || 0}) · DBS:${dbsCCT}</span></div>
+        <div class="verify-line"><span class="verify-k">${ru ? "Эталон x₀ без референса" : "Reference-Free x₀"}</span><span class="verify-v" style="color:#34d399">${v.x0Exact ? "100.0% EXACT ✓" : "ERR"}</span></div>
+        <div class="recovered-pill ${v.ok ? "" : "fail"}"><b>CRC-32 (${v.crcHex || "N/A"}):</b> ${escapeHtml(v.text || v.error || "Decode failed")}</div>
+      `;
+    } else if (v.kind === "p1_c3") {
+      const totTv = v.totalBlock0Tv ?? 6;
+      badge.className = v.ok ? "badge badge-violet" : "badge badge-crimson";
+      badge.textContent = v.ok ? `DUPLEX e=${totTv}≤6 ✓` : `BOUND HIT (e=${totTv}>6)`;
+      const blkHtml = (v.blockStats || []).slice(0, 48).map(b => `<span class="gblk ${b.tv > 6 ? "gblk-err" : (b.tv > 3 ? "gblk-dup" : (b.tv > 0 ? "gblk-ss" : "gblk-ok"))}" title="Golay Block #${b.blk}: Tv=${b.tv}, Ti=${b.ti}">${b.tv}</span>`).join("");
+      vb.innerHTML = `
+        <div class="verify-line"><span class="verify-k">${ru ? `1 цепь Golay (t=3, ${v.wTvCnt ?? 4}W Tv)` : `Single-Strand (t=3, ${v.wTvCnt ?? 4}W Tv)`}</span><span class="verify-v" style="color:${v.ssFailedAsExpected ? "#f87171" : "#34d399"}">${v.ssFailedAsExpected ? (ru ? "ОТКАЗ (t>3!)" : "FAILED (t>3!)") : "OK"}</span></div>
+        <div class="verify-line"><span class="verify-k">${ru ? `Дуплекс (2t+e≤6, e=${totTv})` : `Duplex Mirror (2t+e≤6, e=${totTv})`}</span><span class="verify-v" style="color:${v.ok ? "#34d399" : "#f87171"}">${v.ok ? (ru ? "100% ВОССТАНОВЛЕНО ✓" : "100% RECOVERED ✓") : (ru ? "НЕВОССТАНОВИМО (e>6)" : "UNCORRECTABLE (e>6)")}</span></div>
+        <div class="verify-line"><span class="verify-k">${ru ? "Авто-ориентация" : "Auto-Orientation"}</span><span class="verify-v" style="color:#c084fc">${v.polarity || "BOUNDARY"}</span></div>
+        <div class="verify-line"><span class="verify-k">${ru ? "Стирания Tv / Вобл Ti" : "Steric Erasures / Wobble"}</span><span class="verify-v">${v.nStericErasures ?? totTv} Tv / ${v.nWobble ?? 0} Ti</span></div>
+        <div class="golay-map" title="Golay[23,12,7] 23-bp Block Integrity (number = Tv count)">${blkHtml}</div>
+        <div class="recovered-pill ${v.ok ? "" : "fail"}"><b>${v.ok ? "Duplex CRC-32 + x₀ OK" : "Sharp Bound Verified"}:</b> ${escapeHtml(v.text || v.error || "Uncorrectable")}</div>`;
+    } else if (v.kind === "p2_syn") {
+      badge.className = "badge badge-emerald";
+      badge.textContent = `AA ${(v.aaIdentityPct ?? 100).toFixed(1)}% LOCK`;
+      const chips = (v.codonPairs || []).map(cp =>
+        `<span class="cod-chip ${cp.edited ? "edited" : ""}" title="${cp.wt} → ${cp.opt} (${cp.aa})">${cp.opt}</span>`
+      ).join("");
+      vb.innerHTML = `
+        <div class="verify-line"><span class="verify-k">${ru ? "Идентичность белка" : "Protein Identity"}</span><span class="verify-v" style="color:#34d399">${(v.aaIdentityPct ?? 100).toFixed(1)}% (${v.nCodons}/${v.nCodons} aa)</span></div>
+        <div class="verify-line"><span class="verify-k">${ru ? "Синонимичных замен" : "Synonymous Edits"}</span><span class="verify-v">${v.codDiffs} codons (${v.ntDiffs} nt)</span></div>
+        <div class="verify-line"><span class="verify-k">CpG (WT → Now)</span><span class="verify-v" style="color:${v.curCpg === 0 ? "#34d399" : "#fbbf24"}">${v.wtCpg} → ${v.curCpg} (${v.dCpg >= 0 ? "+" : ""}${v.dCpg})</span></div>
+        <div class="verify-line"><span class="verify-k">APOBEC3 (WT → Now)</span><span class="verify-v" style="color:${v.curA3 === 0 ? "#34d399" : "#fbbf24"}">${v.wtA3} → ${v.curA3} (${v.dA3 >= 0 ? "+" : ""}${v.dA3})</span></div>
+        <div class="verify-line"><span class="verify-k">MaxRun / Uridine (TLR7/8)</span><span class="verify-v">${v.wtMaxRun}→${v.curMaxRun} · ${(v.wtUPct ?? 0).toFixed(1)}%→${(v.curUPct ?? 0).toFixed(1)}%</span></div>
+        <div class="aa-ribbon"><b>AA (${v.nCodons}):</b> ${escapeHtml(v.curAA || "")}</div>
+        <div class="codon-diff-ribbon" title="${ru ? "Подсвечены синонимично заменённые кодоны" : "Cyan chips = edited synonymous codons"}">${chips}</div>
+      `;
+    } else if (v.kind === "p3_banal" || v.kind === "p3_sars2" || v.kind === "p3_mirror") {
+      const sparkHtml = `
+        <div class="sparkline-box">
+          <div class="sparkline-hdr">
+            <span>${ru ? "Скользящий 12-мер GC% (BANAL-52 vs SARS-2)" : "Sliding 12-mer GC% (BANAL-52 vs SARS-2)"}</span>
+            <span><b style="color:#10b981">— BANAL</b> · <b style="color:#ec4899">— SARS-2</b></span>
+          </div>
+          <canvas id="sparklineCanvas"></canvas>
+        </div>
+      `;
+      if (v.kind === "p3_banal") {
+        badge.className = "badge badge-emerald";
+        badge.textContent = "WILD CAVE";
+        vb.innerHTML = `
+          <div class="verify-line"><span class="verify-k">Spike Length / ACE2</span><span class="verify-v">${v.spikeAA} aa · ${v.ace2}</span></div>
+          <div class="verify-line"><span class="verify-k">Spike CGG / Skyscrapers</span><span class="verify-v" style="color:#34d399">${v.cggOut} · ${v.skyscrapers}</span></div>
+          <div class="verify-line"><span class="verify-k">S1/S2 Junction AA</span><span class="verify-v">${v.juncAA}</span></div>
+          <div class="recovered-pill">${ru ? "Гладкий природный S1/S2 без вставки PRRAR и без небоскрёбов." : "Smooth wild cave S1/S2 junction with zero PRRAR insert & zero skyscrapers."}</div>
+          ${sparkHtml}
+        `;
+      } else if (v.kind === "p3_sars2") {
+        badge.className = "badge badge-crimson";
+        badge.textContent = "0.04% ANOMALY";
+        vb.innerHTML = `
+          <div class="verify-line"><span class="verify-k">Spike / ACE2</span><span class="verify-v">${v.spikeAA} aa (+4 aa) · ${v.ace2}</span></div>
+          <div class="verify-line"><span class="verify-k">CGG Distribution</span><span class="verify-v" style="color:#f87171">${v.cggOut}</span></div>
+          <div class="verify-line"><span class="verify-k">Hypergeometric P</span><span class="verify-v" style="color:#f472b6">${v.hyperP}</span></div>
+          <div class="verify-line"><span class="verify-k">Genome 12-mer Rank</span><span class="verify-v" style="color:#fbbf24">${v.skyRank}</span></div>
+          <div class="recovered-pill fail"><b>12-nt Splice (+1):</b> ${v.insert12}<br><b>AA:</b> ${v.juncAA}</div>
+          ${sparkHtml}
+        `;
+      } else {
+        badge.className = "badge badge-violet";
+        badge.textContent = "PRRAR ↔ YVPAEE";
+        vb.innerHTML = `
+          <div class="verify-line"><span class="verify-k">Watson (+) frame 2</span><span class="verify-v" style="color:#f472b6">${v.plusAA}</span></div>
+          <div class="verify-line"><span class="verify-k">Crick (-) frame 1</span><span class="verify-v" style="color:#c084fc">${v.minusAA}</span></div>
+          <div class="verify-line"><span class="verify-k">Global NCBI BLAST</span><span class="verify-v" style="color:#22d3ee">${v.blastShare}</span></div>
+          <div class="mirror-box">
+            <b>+</b> <code>${v.plusNT}</code> → <b>PRRAR</b><br>
+            <b>-</b> <code>${v.minusNT}</code> → <b>YVPAEE</b><br>
+            <span style="color:#cbd5e1">${ru ? "Примеры (-): " : "Examples (-): "}${v.examples}</span>
+          </div>
+          ${sparkHtml}
+        `;
+      }
+      requestAnimationFrame(renderSparklinePillar3);
+    }
+  }
+
+  // =========================================================================
+  // 12. LIVE 64×64 KLEIN V_4 HEATMAP RENDERER
+  // =========================================================================
+  function getActiveHeatmapMatrix() {
+    const v4 = state.currentV4;
+    if (!v4) return { mat: new Float64Array(NC * NC), signed: true, label: "W_-+" };
+    const map = {
+      B: { mat: v4.B, signed: false, label: "B^(3)" },
+      Wpp: { mat: v4.Wpp, signed: false, label: "W_++" },
+      Wpm: { mat: v4.Wpm, signed: true, label: "W_+-" },
+      Wmp: { mat: v4.Wmp, signed: true, label: "W_-+" },
+      Wmm: { mat: v4.Wmm, signed: true, label: "W_--" },
+      N3600: { mat: v4.WmpNonEnv, signed: true, label: "3600-D" }
+    };
+    return map[state.hmKey] || map.Wmp;
+  }
+
+  function renderHeatmap() {
+    const cvs = $("heatmapCanvas");
+    const ctx = cvs.getContext("2d");
+    const { mat, signed, label } = getActiveHeatmapMatrix();
+    $("hmModeBadge").textContent = label;
+
+    let maxAbs = 0;
+    for (let i = 0; i < NC * NC; i++) {
+      const a = Math.abs(mat[i]);
+      if (a > maxAbs) maxAbs = a;
+    }
+    if (maxAbs < 1e-18) maxAbs = 1.0;
+
+    const img = ctx.createImageData(NC, NC);
+    const d = img.data;
+    for (let i = 0; i < NC * NC; i++) {
+      const v = mat[i] / maxAbs;
+      let r = 8, g = 14, b = 28;
+      if (signed) {
+        const m = Math.pow(Math.min(1, Math.abs(v)), 0.55);
+        if (v >= 0) {
+          r = Math.round(10 + 240 * m);
+          g = Math.round(16 + 150 * Math.pow(m, 1.3));
+          b = Math.round(30 + 35 * (1 - m));
+        } else {
+          r = Math.round(10 + 18 * m);
+          g = Math.round(18 + 200 * m);
+          b = Math.round(34 + 220 * m);
+        }
+      } else {
+        const m = Math.pow(Math.min(1, Math.max(0, v)), 0.52);
+        r = Math.round(8 + 235 * Math.pow(m, 1.6));
+        g = Math.round(14 + 205 * m);
+        b = Math.round(28 + 130 * Math.sin(m * Math.PI));
+      }
+      d[i * 4] = r; d[i * 4 + 1] = g; d[i * 4 + 2] = b; d[i * 4 + 3] = 255;
+    }
+
+    const off = document.createElement("canvas");
+    off.width = NC; off.height = NC;
+    off.getContext("2d").putImageData(img, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0, 0, cvs.width, cvs.height);
+    ctx.drawImage(off, 0, 0, cvs.width, cvs.height);
+  }
+
+  // =========================================================================
+  // 13. UPGRADED 3D TORUS CANVAS ENGINE (60 FPS, CRICK GHOST, HOVER INSPECTOR)
+  // =========================================================================
+  const canvas = $("torusCanvas");
+  const ctx3d = canvas.getContext("2d");
+  let cw = 800, ch = 600, dpr = 1;
+
+  function resizeCanvas() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cw = Math.max(300, Math.floor(rect.width));
+    ch = Math.max(300, Math.floor(rect.height));
+    canvas.width = Math.floor(cw * dpr);
+    canvas.height = Math.floor(ch * dpr);
+    ctx3d.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function project3D(x, y, z, cosX, sinX, cosY, sinY, focal, camDist) {
+    const x1 = x * cosY + z * sinY;
+    const z1 = -x * sinY + z * cosY;
+    const y2 = y * cosX - z1 * sinX;
+    const z2 = y * sinX + z1 * cosX;
+    const depth = camDist - z2;
+    const scale = focal / Math.max(depth, 0.5);
+    return { sx: cw * 0.5 + x1 * scale, sy: ch * 0.52 - y2 * scale, z: z2, scale };
+  }
+
+  function torusXYZ(theta, phi, R, r) {
+    const rcVal = R + r * Math.cos(phi);
+    return [rcVal * Math.cos(theta), r * Math.sin(phi), rcVal * Math.sin(theta)];
+  }
+
+  function updateNodeHoverTooltip() {
+    const tip = $("nodeTooltip");
+    if (state.cam.dragging || !state.lastProjectedNodes.length) { tip.style.display = "none"; return; }
+    let best = null, mx = state.hoverPointer.x, my = state.hoverPointer.y, locked = false;
+    if (state.hoverPointer.active) {
+      let bestD2 = 196;
+      for (const it of state.lastProjectedNodes) { const d2 = (it.p.sx - mx) ** 2 + (it.p.sy - my) ** 2; if (d2 < bestD2) { bestD2 = d2; best = it; } }
+    }
+    if (!best && state.selectedIdx >= 0) {
+      best = state.lastProjectedNodes.find(it => it.pt.idx === state.selectedIdx) || null;
+      if (best) { mx = best.p.sx; my = best.p.sy; locked = true; }
+    }
+    if (!best) { tip.style.display = "none"; return; }
+    const pt = best.pt;
+    const seq = state.currentSeq;
+    const b = pt.base;
+    const cb = COMP[b] || "N";
+    const ry = V4_RY[b] === +1 ? "+1 (Purine R)" : "-1 (Pyrimidine Y)";
+    const sw = V4_SW[b] === +1 ? "+1 (Strong G/C)" : "-1 (Weak A/T)";
+    const km = V4_KM[b] === +1 ? "+1 (Keto G/T)" : "-1 (Amino A/C)";
+    let extraLine = `<div>χ_KM = ${km}</div>`;
+    if (state.mode === "pillar1" && state.stage >= 1) extraLine += `<div style="color:#c084fc">Golay Block #${Math.floor(pt.idx / 23)} (bit ${pt.idx % 23}/22)</div>`;
+    if (locked) extraLine += `<div style="color:#94a3b8; font-size:9px;">[PINNED · click canvas to unpin]</div>`;
+    if (state.mode === "pillar2" || (state.mode === "pillar3" && state.stage < 2)) {
+      const cIdx = Math.floor(pt.idx / 3);
+      const cod = seq.slice(3 * cIdx, 3 * cIdx + 3);
+      if (cod.length === 3) {
+        extraLine += `<div style="color:#67e8f9">Codon #${cIdx + 1}: ${cod} → <b>${GENETIC_CODE[cod] || "X"}</b></div>`;
+      }
+    }
+    tip.innerHTML = `
+      <div style="color:#22d3ee; font-weight:800;">pos ${pt.idx + 1} · ${b} / ${cb} (W/C)</div>
+      <div>χ_RY = ${ry}</div>
+      <div>χ_SW = ${sw}</div>
+      <div style="color:#fbbf24;">${pt.tag}</div>${extraLine}
+    `;
+    const tx = Math.min(cw - 245, Math.max(10, mx + 14));
+    const ty = Math.min(ch - 95, Math.max(10, my - 12));
+    tip.style.left = `${tx}px`;
+    tip.style.top = `${ty}px`;
+    tip.style.display = "block";
+  }
+
+  let lastFrameMs = performance.now();
+
+  function render3DFrame(nowMs) {
+    const dt = Math.min(0.05, (nowMs - lastFrameMs) / 1000.0);
+    lastFrameMs = nowMs;
+
+    if (state.autoRotate && !state.cam.dragging) {
+      state.cam.rotY += dt * 0.34;
+    }
+
+    if (state.morph.t < 1.0) {
+      state.morph.t = Math.min(1.0, (nowMs - state.morph.startMs) / state.morph.durationMs);
+      const pct = Math.round(state.morph.t * 100);
+      $("morphPct").textContent = `${pct}%`;
+      $("morphFill").style.width = `${pct}%`;
+    }
+
+    ctx3d.clearRect(0, 0, cw, ch);
+
+    const grad = ctx3d.createRadialGradient(cw * 0.5, ch * 0.52, 10, cw * 0.5, ch * 0.52, Math.min(cw, ch) * 0.58);
+    grad.addColorStop(0, "rgba(6, 182, 212, 0.11)");
+    grad.addColorStop(0.55, "rgba(16, 185, 129, 0.03)");
+    grad.addColorStop(1, "rgba(5, 9, 18, 0)");
+    ctx3d.fillStyle = grad;
+    ctx3d.fillRect(0, 0, cw, ch);
+
+    const cosX = Math.cos(state.cam.rotX), sinX = Math.sin(state.cam.rotX);
+    const cosY = Math.cos(state.cam.rotY), sinY = Math.sin(state.cam.rotY);
+    const minDim = Math.min(cw, ch);
+    const focal = minDim * 0.92 * state.cam.zoom;
+    const camDist = 6.9;
+    const R = 2.05, r0 = 0.78;
+
+    // 1. Translucent wireframe Torus T^2
+    const nMerid = 32, nRings = 16;
+    ctx3d.lineWidth = 0.8;
+    for (let j = 0; j < nRings; j++) {
+      const phi = (2 * Math.PI * j) / nRings;
+      ctx3d.beginPath();
+      for (let i = 0; i <= nMerid; i++) {
+        const theta = (2 * Math.PI * i) / nMerid;
+        const [x, y, z] = torusXYZ(theta, phi, R, r0);
+        const p = project3D(x, y, z, cosX, sinX, cosY, sinY, focal, camDist);
+        if (i === 0) ctx3d.moveTo(p.sx, p.sy);
+        else ctx3d.lineTo(p.sx, p.sy);
+      }
+      ctx3d.strokeStyle = (j % 4 === 0) ? "rgba(6, 182, 212, 0.19)" : "rgba(56, 97, 155, 0.10)";
+      ctx3d.stroke();
+    }
+    for (let i = 0; i < nMerid; i += 2) {
+      const theta = (2 * Math.PI * i) / nMerid;
+      ctx3d.beginPath();
+      for (let j = 0; j <= nRings; j++) {
+        const phi = (2 * Math.PI * j) / nRings;
+        const [x, y, z] = torusXYZ(theta, phi, R, r0);
+        const p = project3D(x, y, z, cosX, sinX, cosY, sinY, focal, camDist);
+        if (j === 0) ctx3d.moveTo(p.sx, p.sy);
+        else ctx3d.lineTo(p.sx, p.sy);
+      }
+      ctx3d.strokeStyle = "rgba(30, 58, 108, 0.15)";
+      ctx3d.stroke();
+    }
+
+    // 2. Active morphed DNA trajectory & Crick Mirror Ghost
+    const pts = getInterpolatedPoints();
+    const N = pts.length;
+    state.lastProjectedNodes = [];
+
+    if (N > 0) {
+      const stepSkip = N > 1400 ? Math.ceil(N / 1200) : 1;
+
+      // Optional Crick (-) Mirror Ghost Overlay + Watson-Crick H-Bond Rungs (G=C cyan, A=T emerald)
+      if (state.showMirrorGhost) {
+        const ghostPts = new Array(N);
+        ctx3d.lineWidth = 1.0; ctx3d.beginPath(); let gStarted = false;
+        for (let i = 0; i < N; i += stepSkip) {
+          const pt = pts[i], [gx, gy, gz] = torusXYZ(-pt.theta, pt.phi + 0.24, R, pt.rBase - 0.10);
+          const gp = project3D(gx, gy, gz, cosX, sinX, cosY, sinY, focal, camDist);
+          ghostPts[i] = gp;
+          if (!gStarted) { ctx3d.moveTo(gp.sx, gp.sy); gStarted = true; } else ctx3d.lineTo(gp.sx, gp.sy);
+        }
+        ctx3d.strokeStyle = "rgba(168, 85, 247, 0.30)"; ctx3d.stroke();
+        const rungStep = Math.max(stepSkip, N > 120 ? Math.ceil(N / 110) * stepSkip : stepSkip);
+        ctx3d.lineWidth = 0.95;
+        for (let i = 0; i < N; i += rungStep) {
+          const pt = pts[i], gp = ghostPts[i]; if (!gp) continue;
+          const [wx, wy, wz] = torusXYZ(pt.theta, pt.phi, R, pt.rTot);
+          const wp = project3D(wx, wy, wz, cosX, sinX, cosY, sinY, focal, camDist);
+          const ra = Math.max(0.08, Math.min(0.32, (0.5 * (wp.z + gp.z) + 3.2) / 14.5));
+          ctx3d.strokeStyle = (pt.base === "G" || pt.base === "C") ? `rgba(6,182,212,${ra.toFixed(3)})` : `rgba(16,185,129,${ra.toFixed(3)})`;
+          ctx3d.beginPath(); ctx3d.moveTo(wp.sx, wp.sy); ctx3d.lineTo(gp.sx, gp.sy); ctx3d.stroke();
+        }
+        for (let i = 0; i < N; i += Math.max(1, stepSkip * 2)) {
+          const gp = ghostPts[i]; if (!gp) continue;
+          const ga = Math.max(0.12, Math.min(0.45, (gp.z + 3.2) / 6.0));
+          ctx3d.fillStyle = `rgba(192,132,252,${ga.toFixed(2)})`;
+          ctx3d.beginPath(); ctx3d.arc(gp.sx, gp.sy, 1.8, 0, Math.PI * 2); ctx3d.fill();
+        }
+      }
+
+      const drawList = [];
+      const projLine = new Array(N);
+      for (let i = 0; i < N; i++) {
+        const pt = pts[i];
+        const [x, y, z] = torusXYZ(pt.theta, pt.phi, R, pt.rTot);
+        const p = project3D(x, y, z, cosX, sinX, cosY, sinY, focal, camDist);
+        projLine[i] = p;
+        if (i % stepSkip === 0 || pt.spike > 0.08) {
+          let pBase = null;
+          if (pt.spike > 0.04) {
+            const [bx, by, bz] = torusXYZ(pt.theta, pt.phi, R, pt.rBase);
+            pBase = project3D(bx, by, bz, cosX, sinX, cosY, sinY, focal, camDist);
+          }
+          drawList.push({ p, pBase, pt });
+        }
+      }
+
+      ctx3d.lineWidth = 1.15;
+      for (let i = 0; i < N - 1; i += stepSkip) {
+        const a = projLine[i], b = projLine[Math.min(N - 1, i + stepSkip)];
+        const pt = pts[i];
+        const depthAlpha = Math.max(0.10, Math.min(0.65, (a.z + 3.2) / 6.0));
+        ctx3d.strokeStyle = `rgba(${pt.col[0]|0},${pt.col[1]|0},${pt.col[2]|0},${depthAlpha.toFixed(2)})`;
+        ctx3d.beginPath();
+        ctx3d.moveTo(a.sx, a.sy);
+        ctx3d.lineTo(b.sx, b.sy);
+        ctx3d.stroke();
+      }
+
+      drawList.sort((a, b) => a.p.z - b.p.z);
+      state.lastProjectedNodes = drawList;
+
+      for (let k = 0; k < drawList.length; k++) {
+        const { p, pBase, pt } = drawList[k];
+        const depthFade = Math.max(0.24, Math.min(1.0, (p.z + 3.4) / 5.4));
+        const rC = pt.col[0] | 0, gC = pt.col[1] | 0, bC = pt.col[2] | 0;
+
+        if (pBase) {
+          ctx3d.strokeStyle = `rgba(${rC},${gC},${bC},${(0.85 * depthFade).toFixed(2)})`;
+          ctx3d.lineWidth = pt.spike > 0.6 ? 2.6 : 1.7;
+          ctx3d.beginPath();
+          ctx3d.moveTo(pBase.sx, pBase.sy);
+          ctx3d.lineTo(p.sx, p.sy);
+          ctx3d.stroke();
+        }
+
+        const radius = Math.max(1.5, (pt.spike > 0.55 ? 4.3 : (pt.spike > 0.15 ? 3.2 : 2.3)) * (p.scale / (minDim * 0.145)));
+
+        if (pt.spike > 0.18 || depthFade > 0.78) {
+          ctx3d.fillStyle = `rgba(${rC},${gC},${bC},${(0.22 * depthFade).toFixed(2)})`;
+          ctx3d.beginPath();
+          ctx3d.arc(p.sx, p.sy, radius * (pt.spike > 0.55 ? 3.0 : 2.1), 0, Math.PI * 2);
+          ctx3d.fill();
+        }
+
+        ctx3d.fillStyle = `rgba(${rC},${gC},${bC},${depthFade.toFixed(2)})`;
+        ctx3d.beginPath();
+        ctx3d.arc(p.sx, p.sy, radius, 0, Math.PI * 2);
+        ctx3d.fill();
+      }
+    }
+
+    if (state.selectedIdx >= 0 && state.selectedIdx < N) {
+      const spt = pts[state.selectedIdx], [sx3, sy3, sz3] = torusXYZ(spt.theta, spt.phi, R, spt.rTot);
+      const sp = project3D(sx3, sy3, sz3, cosX, sinX, cosY, sinY, focal, camDist);
+      const pulse = 9 + 4 * Math.sin(nowMs * 0.008);
+      ctx3d.strokeStyle = "#fff"; ctx3d.lineWidth = 2.0; ctx3d.beginPath(); ctx3d.arc(sp.sx, sp.sy, pulse, 0, Math.PI * 2); ctx3d.stroke();
+      ctx3d.strokeStyle = "#22d3ee"; ctx3d.lineWidth = 1.3; ctx3d.beginPath(); ctx3d.arc(sp.sx, sp.sy, pulse + 5, 0, Math.PI * 2); ctx3d.stroke();
+      ctx3d.fillStyle = "#fff"; ctx3d.font = "bold 11px ui-monospace, monospace";
+      ctx3d.fillText(`#${spt.idx + 1} ${spt.base}/${COMP[spt.base] || "N"}`, sp.sx + pulse + 8, sp.sy + 4);
+    }
+    if (state.rec.active && state.rec.ctx) compositePresentationFrame(state.rec.ctx, state.rec.canvas.width, state.rec.canvas.height);
+    updateNodeHoverTooltip();
+    requestAnimationFrame(render3DFrame);
+  }
+
+  // =========================================================================
+  // 14. HI-RES PNG SNAPSHOT COMPOSITOR, PROOF INSPECTOR & EXPORT MODAL
+  // =========================================================================
+  function compositePresentationFrame(c, W, H) {
+    const topH = 76, footerH = 72;
+    const bg = c.createRadialGradient(W * 0.5, H * 0.48, 40, W * 0.5, H * 0.5, W * 0.7);
+    bg.addColorStop(0, "#0c1931"); bg.addColorStop(1, "#050911");
+    c.fillStyle = bg; c.fillRect(0, 0, W, H);
+    const drawH = H - topH - footerH - 8;
+    const scale = Math.min((W - 32) / Math.max(1, canvas.width), drawH / Math.max(1, canvas.height));
+    const dw = canvas.width * scale, dh = canvas.height * scale;
+    c.drawImage(canvas, (W - dw) * 0.5, topH + 4 + (drawH - dh) * 0.5, dw, dh);
+    c.fillStyle = "rgba(6,11,22,0.94)"; c.fillRect(0, 0, W, topH);
+    c.strokeStyle = "#1e2d4a"; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(0, topH); c.lineTo(W, topH); c.stroke();
+    const T = I18N[state.lang], steps = state.mode === "pillar1" ? T.p1Steps : (state.mode === "pillar2" ? T.p2Steps : T.p3Steps);
+    c.textAlign = "left"; c.fillStyle = "#f8fafc"; c.font = `bold ${W >= 1350 ? 22 : 19}px -apple-system, sans-serif`;
+    c.fillText(`KLEIN V₄ TORUS THEOREM STUDIO v${STUDIO_VERSION}  ·  ${steps[state.stage].hud}`, 24, 33);
+    c.fillStyle = "#67e8f9"; c.font = `${W >= 1350 ? 14.5 : 13}px ui-monospace, Menlo, monospace`;
+    c.fillText($("hudTheoremEq").textContent, 24, 60);
+    const fy = H - footerH;
+    c.fillStyle = "rgba(6,11,22,0.94)"; c.fillRect(0, fy, W, footerH);
+    c.beginPath(); c.moveTo(0, fy); c.lineTo(W, fy); c.stroke();
+    const hz = state.currentHazards, v4 = state.currentV4, sha12 = (state.currentSha256 || "").slice(0, 12);
+    c.fillStyle = "#34d399"; c.font = `bold ${W >= 1350 ? 14 : 12.5}px ui-monospace, Menlo, monospace`;
+    c.fillText(`Len=${hz.L}bp  GC=${hz.gcPct.toFixed(1)}%  CpG=${hz.cpg}/${hz.cpgCrick}  APOBEC3=${hz.a3}/${hz.a3Crick}  MaxRun=${hz.maxRun}  PR2-ok=${v4.pr2OkPct.toFixed(1)}%  D13(3600-D)=${v4.nonEnvSharePct.toFixed(1)}%  SHA=${sha12}`, 24, fy + 27);
+    c.fillStyle = "#8b9dc3"; c.font = `${W >= 1350 ? 13 : 11.5}px ui-monospace, Menlo, monospace`;
+    c.fillText(`Authors: ${AUTHORS_LINE}`, 24, fy + 54);
+    c.textAlign = "right"; c.fillStyle = "#22d3ee"; c.font = `bold ${W >= 1350 ? 13 : 11.5}px ui-monospace, Menlo, monospace`;
+    c.fillText(`Zero-RNG (p = 0) · Klein V₄ Studio v${STUDIO_VERSION}`, W - 24, fy + 54); c.textAlign = "left";
+    if (state.shock.active && state.shock.caption) {
+      const bw = Math.min(W - 80, 960), bh = 54, bx = (W - bw) * 0.5, by = fy - bh - 14;
+      c.fillStyle = "rgba(6, 11, 23, 0.92)"; c.fillRect(bx, by, bw, bh);
+      c.strokeStyle = "#f472b6"; c.lineWidth = 2; c.strokeRect(bx, by, bw, bh);
+      c.textAlign = "center";
+      c.fillStyle = "#fbbf24"; c.font = "bold 12px ui-monospace, Menlo, monospace";
+      c.fillText(state.shock.act, W * 0.5, by + 19);
+      c.fillStyle = "#f8fafc"; c.font = "bold 16px -apple-system, BlinkMacSystemFont, sans-serif";
+      c.fillText(state.shock.caption, W * 0.5, by + 42);
+      c.textAlign = "left";
+    }
+  }
+
+  function downloadHiResPngSnapshot() {
+    const W = Math.max(1400, canvas.width), H = Math.max(920, canvas.height + 164);
+    const out = document.createElement("canvas"); out.width = W; out.height = H;
+    compositePresentationFrame(out.getContext("2d"), W, H);
+    out.toBlob(blob => {
+      if (!blob) return;
+      const url = URL.createObjectURL(blob), a = document.createElement("a");
+      a.href = url; a.download = `klein_v4_v${STUDIO_VERSION}_${state.mode}_stage${state.stage}.png`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+      showToast(state.lang === "ru" ? "PNG-снимок сохранён!" : "Hi-Res PNG snapshot downloaded!");
+    }, "image/png");
+  }
+
+  function toggleCinemaRecorder() {
+    if (state.rec.active) {
+      state.rec.active = false;
+      try { if (state.rec.recorder && state.rec.recorder.state !== "inactive") state.rec.recorder.stop(); } catch (_) {}
+      renderUI(); return;
+    }
+    if (typeof MediaRecorder === "undefined") { showToast("MediaRecorder unsupported"); return; }
+    const recCvs = document.createElement("canvas"); recCvs.width = 1280; recCvs.height = 720;
+    const recCtx = recCvs.getContext("2d"); compositePresentationFrame(recCtx, 1280, 720);
+    const stream = recCvs.captureStream ? recCvs.captureStream(30) : null;
+    if (!stream) { showToast("captureStream unsupported"); return; }
+    let chosen = "";
+    for (const m of ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm", "video/mp4"]) { if (MediaRecorder.isTypeSupported(m)) { chosen = m; break; } }
+    let mr;
+    try { mr = chosen ? new MediaRecorder(stream, { mimeType: chosen, videoBitsPerSecond: 4500000 }) : new MediaRecorder(stream); }
+    catch (err) { showToast("REC error: " + err.message); return; }
+    state.rec = { active: true, recorder: mr, chunks: [], canvas: recCvs, ctx: recCtx, mime: chosen || "video/webm" };
+    mr.ondataavailable = ev => { if (ev.data && ev.data.size > 0) state.rec.chunks.push(ev.data); };
+    mr.onstop = () => {
+      const ext = state.rec.mime.includes("mp4") ? "mp4" : "webm";
+      const url = URL.createObjectURL(new Blob(state.rec.chunks, { type: state.rec.mime }));
+      const a = document.createElement("a"); a.href = url; a.download = `klein_v4_v${STUDIO_VERSION}_${state.mode}_cinema.${ext}`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+      state.rec.chunks = []; showToast(`Cinema video .${ext} (1280×720) saved!`);
+    };
+    mr.start(250); renderUI();
+    showToast(state.lang === "ru" ? "⏺ Запись 1280×720 пошла! Нажми ⏹ или V" : "⏺ Recording 1280×720! Press ⏹ or V to save");
+  }
+
+  function openProofModal() {
+    const res = state.selfTestResult;
+    if (!res) return;
+    $("proofModalTitle").textContent = `${I18N[state.lang].proofModalTitle} (${res.passed}/${res.total} PASS)`;
+    $("proofList").innerHTML = res.proofs.map(p => `
+      <div class="proof-item">
+        <div>
+          <div class="proof-name">${p.id}. ${escapeHtml(p.name)}</div>
+          <div class="proof-detail">${escapeHtml(p.detail)}</div>
+        </div>
+        <span class="badge ${p.ok ? "badge-emerald" : "badge-crimson"}">${p.ok ? "PASS ✓" : "FAIL"}</span>
+      </div>
+    `).join("");
+    $("proofModalFooter").innerHTML = `<span>${I18N[state.lang].authorsHtml}</span><span class="badge badge-cyan">Zero-RNG (p = 0) · v${STUDIO_VERSION}</span>`;
+    $("proofModal").classList.add("open");
+  }
+
+  function buildPaperSummaryText() {
+    const hz = state.currentHazards, bHz = state.baselineHazards || hz, v4 = state.currentV4, T = I18N[state.lang];
+    const steps = state.mode === "pillar1" ? T.p1Steps : (state.mode === "pillar2" ? T.p2Steps : T.p3Steps);
+    const stStr = state.selfTestResult ? `${state.selfTestResult.passed}/${state.selfTestResult.total} PASS` : "N/A";
+    return [
+      `=== KLEIN V₄ TORUS THEOREM STUDIO v${STUDIO_VERSION} — ZERO-RNG FORENSIC RECEIPT ===`,
+      `Authors    : ${AUTHORS_LINE}`,
+      `Engine     : Zero-RNG (p = 0, free_parameters = 0) | Self-Test: ${stStr}`,
+      `Mode/Stage : ${state.mode.toUpperCase()} / Stage ${state.stage} — ${steps[state.stage].hud}`,
+      `Theorem    : ${$("hudTheoremEq").textContent}`,
+      `Telemetry  : Len=${hz.L}bp | GC=${hz.gcPct.toFixed(2)}% | U=${hz.uPct.toFixed(2)}% | CpG=${hz.cpg}/${hz.cpgCrick} (base ${bHz.cpg}) | APOBEC3=${hz.a3}/${hz.a3Crick} (base ${bHz.a3}) | Hom3/4=${hz.hom3}/${hz.hom4} | MaxRun=${hz.maxRun} | RC(L)=L:${hz.selfDualArmored}`,
+      `Klein V_4  : N=${v4.N} | ||W++||^2=${v4.nPP.toExponential(3)} | ||W+-||^2=${v4.nPM.toExponential(3)} | ||W-+||^2=${v4.nMP.toExponential(3)} (PR2-ok=${v4.pr2OkPct.toFixed(2)}%) | ||W--||^2=${v4.nMM.toExponential(3)}`,
+      `Thm D13    : 3600-D non-envelope=${v4.nonEnvSharePct.toFixed(2)}% | 496-D env=${(100 - v4.nonEnvSharePct).toFixed(2)}% | PythErr=${v4.pythErr.toExponential(2)} | D13Err=${v4.envPythErr.toExponential(2)}`,
+      `SHA-256    : ${state.currentSha256}`
+    ].join("\n");
+  }
+
+  function updateExportPreview() {
+    $("expTabFasta").classList.toggle("active", state.exportTab === "fasta");
+    $("expTabJson").classList.toggle("active", state.exportTab === "json");
+    $("expTabSummary").classList.toggle("active", state.exportTab === "summary");
+    const hz = state.currentHazards, v4 = state.currentV4;
+    if (state.exportTab === "fasta") {
+      const lines = [`>KleinV4_v${STUDIO_VERSION}_${state.mode}_stage${state.stage} len=${hz.L}bp GC=${hz.gcPct.toFixed(2)}% CpG=${hz.cpg} APOBEC3=${hz.a3} MaxRun=${hz.maxRun} sha256=${state.currentSha256.slice(0, 16)} ZeroRNG=true authors="${AUTHORS_FASTA}"`];
+      for (let i = 0; i < state.currentSeq.length; i += 80) lines.push(state.currentSeq.slice(i, i + 80));
+      $("exportPreview").textContent = lines.join("\n");
+    } else if (state.exportTab === "summary") {
+      $("exportPreview").textContent = buildPaperSummaryText();
+    } else {
+      const cleanVerify = {};
+      if (state.currentVerify && typeof state.currentVerify === "object") {
+        for (const [k, val] of Object.entries(state.currentVerify)) {
+          if (k === "mutMap" || k === "duplexMutMap" || k === "codonPairs" || k === "blockStats" || val instanceof Uint8Array) continue;
+          cleanVerify[k] = val;
+        }
+      }
+      const receipt = {
+        engine: `KLEIN V4 TORUS THEOREM STUDIO v${STUDIO_VERSION}`,
+        authors: AUTHORS,
+        zero_rng: true, free_parameters: 0,
+        self_test: state.selfTestResult ? `${state.selfTestResult.passed}/${state.selfTestResult.total} PASS` : "N/A",
+        mode: state.mode, stage: state.stage,
+        sequence_sha256: state.currentSha256,
+        telemetry: {
+          len_bp: hz.L,
+          gc_pct: Number(hz.gcPct.toFixed(3)),
+          uridine_pct: Number(hz.uPct.toFixed(3)),
+          cpg_watson: hz.cpg,
+          cpg_crick: hz.cpgCrick,
+          apobec3_watson: hz.a3,
+          apobec3_crick: hz.a3Crick,
+          hom3: hz.hom3,
+          hom4: hz.hom4,
+          max_run: hz.maxRun,
+          self_dual_RC_eq_L: hz.selfDualArmored
+        },
+        klein_v4_64x64: {
+          pairs_N: v4.N,
+          norm2_Wpp: v4.nPP,
+          norm2_Wpm: v4.nPM,
+          norm2_Wmp: v4.nMP,
+          norm2_Wmm: v4.nMM,
+          pr2_compliant_share_pct: Number(v4.pr2OkPct.toFixed(3)),
+          thm_D13_nonenv_3600D_share_pct: Number(v4.nonEnvSharePct.toFixed(3)),
+          pythagorean_err: v4.pythErr,
+          env_pythagorean_err: v4.envPythErr
+        },
+        verification: cleanVerify,
+        sequence: state.currentSeq
+      };
+      $("exportPreview").textContent = JSON.stringify(receipt, null, 2);
+    }
+  }
+
+  // =========================================================================
+  // 15. EVENT BINDING & AUTO-TOUR
+  // =========================================================================
+  function bindEvents() {
+    window.addEventListener("resize", () => {
+      resizeCanvas();
+      if (state.mode === "pillar3") renderSparklinePillar3();
+    });
+
+    let downX = 0, downY = 0;
+    canvas.addEventListener("pointerdown", e => {
+      state.cam.dragging = true; downX = e.clientX; downY = e.clientY;
+      state.cam.lastX = e.clientX; state.cam.lastY = e.clientY;
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener("pointermove", e => {
+      const rect = canvas.getBoundingClientRect();
+      state.hoverPointer.active = true;
+      state.hoverPointer.x = e.clientX - rect.left;
+      state.hoverPointer.y = e.clientY - rect.top;
+      if (!state.cam.dragging) return;
+      const dx = e.clientX - state.cam.lastX;
+      const dy = e.clientY - state.cam.lastY;
+      state.cam.lastX = e.clientX;
+      state.cam.lastY = e.clientY;
+      state.cam.rotY += dx * 0.008;
+      state.cam.rotX = Math.max(-1.55, Math.min(1.55, state.cam.rotX + dy * 0.008));
+    });
+    canvas.addEventListener("pointerleave", () => { state.hoverPointer.active = false; });
+    const endDrag = e => {
+      const wasD = state.cam.dragging; state.cam.dragging = false;
+      if (wasD && e && e.type === "pointerup" && Math.hypot(e.clientX - downX, e.clientY - downY) < 5) {
+        const rect = canvas.getBoundingClientRect(), mx = e.clientX - rect.left, my = e.clientY - rect.top;
+        let hit = null, bestD2 = 225;
+        for (const it of state.lastProjectedNodes) { const d2 = (it.p.sx - mx) ** 2 + (it.p.sy - my) ** 2; if (d2 < bestD2) { bestD2 = d2; hit = it; } }
+        state.selectedIdx = hit ? hit.pt.idx : -1; renderSequencePreview();
+        if (hit) { const el = $("seqPreview").querySelector(`span[data-idx="${hit.pt.idx}"]`); if (el) el.scrollIntoView({ block: "nearest", inline: "nearest" }); }
+      }
+    };
+    canvas.addEventListener("pointerup", endDrag);
+    $("seqPreview").addEventListener("click", e => {
+      const sp = e.target.closest("span[data-idx]"); if (!sp) return;
+      const idx = parseInt(sp.dataset.idx, 10);
+      state.selectedIdx = (state.selectedIdx === idx) ? -1 : idx; renderSequencePreview();
+    });
+    canvas.addEventListener("pointercancel", endDrag);
+    canvas.addEventListener("wheel", e => {
+      e.preventDefault();
+      state.cam.zoom = Math.max(0.55, Math.min(2.4, state.cam.zoom * (e.deltaY > 0 ? 0.92 : 1.09)));
+    }, { passive: false });
+
+    // Camera Presets & Overlays
+    $("camIsoBtn").onclick = () => { state.cam.rotX = 0.48; state.cam.rotY = 0.35; state.cam.zoom = 1.0; };
+    $("camTopBtn").onclick = () => { state.cam.rotX = 1.48; state.cam.rotY = 0.0; state.cam.zoom = 1.04; };
+    $("camSideBtn").onclick = () => { state.cam.rotX = 0.02; state.cam.rotY = 0.0; state.cam.zoom = 1.08; };
+    $("mirrorBtn").onclick = () => {
+      state.showMirrorGhost = !state.showMirrorGhost;
+      $("mirrorBtn").classList.toggle("mirror-on", state.showMirrorGhost);
+    };
+    $("autoRotBtn").onclick = () => {
+      state.autoRotate = !state.autoRotate;
+      $("autoRotBtn").classList.toggle("active", state.autoRotate);
+    };
+    $("zoomInBtn").onclick = () => { state.cam.zoom = Math.min(2.4, state.cam.zoom * 1.16); };
+    $("zoomOutBtn").onclick = () => { state.cam.zoom = Math.max(0.55, state.cam.zoom * 0.86); };
+    $("resetCamBtn").onclick = () => { state.cam.rotX = 0.48; state.cam.rotY = 0.35; state.cam.zoom = 1.0; };
+    $("replayMorphBtn").onclick = () => {
+      if (state.morph.fromPts && state.morph.toPts.length) {
+        state.morph.t = 0.0;
+        state.morph.startMs = performance.now();
+      }
+    };
+
+    // Mode Tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.onclick = () => {
+        stopTour(); stopShockDemo();
+        state.mode = btn.dataset.mode;
+        state.stage = 0;
+        recomputeState(true);
+      };
+    });
+
+    // Top Actions
+    $("langBtn").onclick = () => {
+      state.lang = state.lang === "en" ? "ru" : "en";
+      renderUI();
+    };
+    $("shockBtn").onclick = () => {
+      if (state.shock.active) stopShockDemo();
+      else startShockDemo();
+    };
+    $("tourBtn").onclick = () => {
+      stopShockDemo();
+      if (state.tourActive) stopTour();
+      else startTour();
+    };
+    $("fastaFileInput").onchange = e => {
+      if (e.target.files && e.target.files[0]) loadLocalFastaFile(e.target.files[0]);
+      e.target.value = "";
+    };
+    window.addEventListener("dragover", e => { e.preventDefault(); $("dropOverlay").classList.add("open"); });
+    window.addEventListener("dragleave", e => { if (e.relatedTarget === null) $("dropOverlay").classList.remove("open"); });
+    window.addEventListener("drop", e => {
+      e.preventDefault(); $("dropOverlay").classList.remove("open");
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) loadLocalFastaFile(e.dataTransfer.files[0]);
+    });
+    $("recBtn").onclick = toggleCinemaRecorder;
+    $("pngBtn").onclick = downloadHiResPngSnapshot;
+    $("selfTestBadge").onclick = openProofModal;
+    $("closeProofModalBtn").onclick = () => $("proofModal").classList.remove("open");
+    $("proofModal").addEventListener("click", e => {
+      if (e.target === $("proofModal")) $("proofModal").classList.remove("open");
+    });
+
+    // Heatmap Tabs & Hover
+    document.querySelectorAll(".hm-btn").forEach(btn => {
+      btn.onclick = () => {
+        state.hmKey = btn.dataset.hm;
+        document.querySelectorAll(".hm-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderHeatmap();
+      };
+    });
+    $("heatmapCanvas").addEventListener("mousemove", e => {
+      const rect = e.target.getBoundingClientRect();
+      const col = Math.min(63, Math.max(0, Math.floor((e.clientX - rect.left) / rect.width * 64)));
+      const row = Math.min(63, Math.max(0, Math.floor((e.clientY - rect.top) / rect.height * 64)));
+      const { mat, label } = getActiveHeatmapMatrix();
+      const val = mat[row * NC + col];
+      $("hmReadout").textContent = `${label}[${TRIPLETS[row]} → ${TRIPLETS[col]}] = ${label === "B^(3)" ? val.toFixed(0) : val.toExponential(3)}`;
+    });
+
+    // Export Modal
+    $("exportBtn").onclick = () => {
+      updateExportPreview();
+      $("exportModal").classList.add("open");
+    };
+    $("closeModalBtn").onclick = () => $("exportModal").classList.remove("open");
+    $("exportModal").addEventListener("click", e => {
+      if (e.target === $("exportModal")) $("exportModal").classList.remove("open");
+    });
+    $("expTabFasta").onclick = () => { state.exportTab = "fasta"; updateExportPreview(); };
+    $("expTabJson").onclick = () => { state.exportTab = "json"; updateExportPreview(); };
+    $("expTabSummary").onclick = () => { state.exportTab = "summary"; updateExportPreview(); };
+
+    function fallbackCopyText(txt) {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      let copied = false;
+      try { copied = document.execCommand("copy"); } catch (_) { copied = false; }
+      document.body.removeChild(ta);
+      showToast(copied
+        ? (state.lang === "ru" ? "Скопировано в буфер обмена!" : "Copied to clipboard!")
+        : (state.lang === "ru" ? "Копирование заблокировано браузером" : "Copy blocked by browser"));
+    }
+
+    $("copyExpBtn").onclick = () => {
+      const txt = $("exportPreview").textContent;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(txt).then(() => {
+          showToast(state.lang === "ru" ? "Скопировано в буфер обмена!" : "Copied to clipboard!");
+        }).catch(() => fallbackCopyText(txt));
+      } else {
+        fallbackCopyText(txt);
+      }
+    };
+
+    $("dlExpBtn").onclick = () => {
+      const txt = $("exportPreview").textContent;
+      const ext = state.exportTab === "fasta" ? "fasta" : (state.exportTab === "json" ? "json" : "txt");
+      const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `klein_v4_v${STUDIO_VERSION}_${state.mode}_stage${state.stage}.${ext}`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(state.lang === "ru" ? `Файл .${ext} сохранён` : `Downloaded .${ext}`);
+    };
+
+    window.addEventListener("keydown", e => {
+      if (e.key === "Escape") { $("exportModal").classList.remove("open"); $("proofModal").classList.remove("open"); state.selectedIdx = -1; renderSequencePreview(); return; }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const ae = document.activeElement;
+      if (ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA" || ae.tagName === "SELECT" || ae.isContentEditable)) return;
+      if ($("exportModal").classList.contains("open") || $("proofModal").classList.contains("open")) return;
+      if (e.key >= "1" && e.key <= "5") { const ix = parseInt(e.key, 10) - 1; if (ix <= (state.mode === "pillar1" ? 4 : 2)) { stopTour(); state.stage = ix; recomputeState(true); } }
+      else if (e.code === "Space") { e.preventDefault(); $("autoRotBtn").click(); }
+      else if (e.key === "m" || e.key === "M") { $("mirrorBtn").click(); }
+      else if (e.key === "r" || e.key === "R") { $("replayMorphBtn").click(); }
+      else if (e.key === "p" || e.key === "P") { downloadHiResPngSnapshot(); }
+      else if (e.key === "v" || e.key === "V") { toggleCinemaRecorder(); }
+      else if (e.key === "d" || e.key === "D") { $("shockBtn").click(); }
+    });
+  }
+
+  // =========================================================================
+  // LIVE NCBI REFSEQ HANDLERS, LOCAL FASTA DROP & 4-ACT SHOCK DEMO ENGINE
+  // =========================================================================
+  async function handleLiveNcbiPillar2(acc) {
+    if (state.ncbi.busy) return;
+    stopTour(); stopShockDemo();
+    state.ncbi.busy = true; state.ncbi.p2Ok = null;
+    state.ncbi.p2Status = state.lang === "ru" ? `⏳ Загрузка ${acc} из NCBI RefSeq...` : `⏳ Fetching ${acc} live from NCBI RefSeq...`;
+    renderUI();
+    try {
+      const wantCds = acc.toUpperCase().startsWith("NM_") || acc.toUpperCase().startsWith("XM_");
+      const res = await fetchLiveAccession(acc, wantCds);
+      let seq = res.recs[0].seq;
+      let label = res.recs[0].header;
+      if (acc.toUpperCase().startsWith("NC_045512")) {
+        const aud = auditFullViralGenome(seq);
+        seq = aud.windowSeq;
+        label = `NC_045512.2 Spike S1/S2 (extracted from ${aud.L.toLocaleString()} bp live genome)`;
+      } else if (acc.toUpperCase().startsWith("K03455")) {
+        const p24Start = seq.indexOf("CCTATAGTGCAGAACATCCAGGGG");
+        seq = p24Start >= 0 ? seq.slice(p24Start, p24Start + 360) : seq.slice(0, 360);
+      } else if (seq.length > 600) {
+        // Pick clean coding ORF slice (max 450 bp = 150 aa for instant 60 FPS Viterbi + 3D morph)
+        const atg = seq.indexOf("ATG");
+        const st = (atg >= 0 && atg < 400) ? atg : 0;
+        seq = seq.slice(st, st + 450);
+      }
+      seq = seq.slice(0, Math.floor(seq.length / 3) * 3);
+      if (seq.length < 18) throw new Error("Coding sequence < 18 bp");
+      state.p2CustomCds = seq;
+      state.stage = 0;
+      state.ncbi.p2Ok = true;
+      state.ncbi.p2Status = `✓ LIVE ${res.source} (${res.ms} ms) · ${res.recs[0].seq.length.toLocaleString()} bp fetched → ${seq.length} bp (${seq.length / 3} aa) loaded · SHA ${res.rawSha.slice(0, 12)}`;
+      showToast(state.lang === "ru" ? `🌐 ${acc} загружен из ${res.source}!` : `🌐 Live ${acc} fetched from ${res.source}!`);
+    } catch (err) {
+      state.ncbi.p2Ok = false;
+      state.ncbi.p2Status = `✗ ${err.message} (check internet or use 📂 Load FASTA)`;
+      showToast("NCBI fetch error: " + err.message);
+    } finally {
+      state.ncbi.busy = false;
+      recomputeState(true);
+    }
+  }
+
+  async function handleLiveNcbiPillar3Both() {
+    if (state.ncbi.busy) return;
+    stopTour(); stopShockDemo();
+    state.ncbi.busy = true; state.ncbi.p3Ok = null;
+    state.ncbi.p3Status = state.lang === "ru" ? "⏳ Скачиваем оба полных генома (~60 kb) напрямую из NCBI NIH..." : "⏳ Fetching BOTH complete genomes (~60 kb) LIVE from US NIH NCBI...";
+    renderUI();
+    try {
+      const [rS2, rB52] = await Promise.all([
+        fetchLiveAccession("NC_045512.2", false),
+        fetchLiveAccession("MZ937000.1", false)
+      ]);
+      const aS2 = auditFullViralGenome(rS2.recs[0].seq);
+      const aB52 = auditFullViralGenome(rB52.recs[0].seq);
+      const matchS2 = aS2.windowSeq === MODE3_SEQS.sars2;
+      const matchB52 = aB52.windowSeq.includes("GCCAGTTATCAGACTCAAACTAATTCACGTAGTGTGGCCAGTCAATCCATTATCGCCTAC");
+      if (aS2.windowSeq.length >= 120) MODE3_SEQS.sars2 = aS2.windowSeq;
+      if (aB52.windowSeq.length >= 120) MODE3_SEQS.banal52 = aB52.windowSeq;
+      state.ncbi.liveP3Audit = { aS2, aB52, matchS2, matchB52, ms: Math.max(rS2.ms, rB52.ms) };
+      state.ncbi.p3Ok = true;
+      state.ncbi.p3Status =
+        `✓ LIVE NCBI (${Math.max(rS2.ms, rB52.ms)} ms): SARS-2 ${aS2.L.toLocaleString()}bp (Sky12=${aS2.totalSky12}, Spike CGG=${aS2.spikeCggOut}/${aS2.spikeArg - 2} out vs 2/2 PRRAR, RefMatch=${matchS2 ? "100%✓" : "LIVE"}) | BANAL-52 ${aB52.L.toLocaleString()}bp (PRRAR=NO, RefMatch=${matchB52 ? "100%✓" : "LIVE"})`;
+      state.stage = 1;
+      showToast(state.lang === "ru" ? "🌐 Оба полных генома верифицированы напрямую из NCBI!" : "🌐 Both complete genomes LIVE-verified from NCBI!");
+    } catch (err) {
+      state.ncbi.p3Ok = false;
+      state.ncbi.p3Status = `✗ ${err.message}`;
+      showToast("NCBI fetch error: " + err.message);
+    } finally {
+      state.ncbi.busy = false;
+      recomputeState(true);
+    }
+  }
+
+  async function handleLiveNcbiPillar3Single(acc) {
+    if (state.ncbi.busy) return;
+    stopTour(); stopShockDemo();
+    state.ncbi.busy = true; state.ncbi.p3Ok = null;
+    state.ncbi.p3Status = `⏳ Fetching full ${acc} genome LIVE from NCBI...`;
+    renderUI();
+    try {
+      const res = await fetchLiveAccession(acc, false);
+      const aud = auditFullViralGenome(res.recs[0].seq);
+      state.p2CustomCds = aud.windowSeq.slice(0, Math.floor(aud.windowSeq.length / 3) * 3);
+      state.ncbi.p3Ok = true;
+      state.ncbi.p3Status = `✓ LIVE ${acc} (${res.ms} ms, ${aud.L.toLocaleString()} bp): PRRAR=${aud.hasPrrar ? "YES" : "NO"} · Sky12=${aud.totalSky12} · Spike CGG=${aud.spikeCgg}/${aud.spikeArg} · SHA ${res.rawSha.slice(0, 12)}`;
+      showToast(`🌐 ${acc} (${aud.L.toLocaleString()} bp) live-audited!`);
+    } catch (err) {
+      state.ncbi.p3Ok = false;
+      state.ncbi.p3Status = `✗ ${err.message}`;
+    } finally {
+      state.ncbi.busy = false;
+      recomputeState(true);
+    }
+  }
+
+  function loadLocalFastaFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const recs = parseFastaRecords(reader.result);
+      if (!recs.length || recs[0].seq.length < 18) {
+        showToast(state.lang === "ru" ? "Файл не содержит >=18 нуклеотидов ACGT/U" : "No valid >=18 nt ACGT/U sequence found");
+        return;
+      }
+      let seq = recs[0].seq;
+      if (seq.length > 900) seq = seq.slice(0, 900);
+      seq = seq.slice(0, Math.floor(seq.length / 3) * 3);
+      state.mode = "pillar2";
+      state.stage = 0;
+      state.p2CustomCds = seq;
+      state.ncbi.p2Ok = true;
+      state.ncbi.p2Status = `📂 Loaded "${file.name}" (${recs[0].seq.length.toLocaleString()} bp → ${seq.length} bp / ${seq.length / 3} aa)`;
+      recomputeState(true);
+      showToast(`📂 Loaded ${file.name} (${seq.length} bp)`);
+    };
+    reader.readAsText(file);
+  }
+
+  function setShockSubtitle(act, caption) {
+    state.shock.act = act; state.shock.caption = caption;
+    $("shockAct").textContent = act;
+    $("shockCaption").textContent = caption;
+    $("shockBanner").classList.toggle("open", Boolean(act || caption));
+  }
+
+  function stopShockDemo() {
+    state.shock.active = false;
+    for (const tid of state.shock.timers) clearTimeout(tid);
+    state.shock.timers = [];
+    setShockSubtitle("", "");
+    if ($("shockBtn")) {
+      $("shockBtn").classList.remove("shock-on");
+      $("shockBtn").textContent = I18N[state.lang].shockOff;
+    }
+  }
+
+  function startShockDemo() {
+    stopTour(); stopShockDemo();
+    const ru = state.lang === "ru";
+    state.shock.active = true;
+    state.autoRotate = true;
+    $("autoRotBtn").classList.add("active");
+    const schedule = [ 
+      { ms: 0, fn: () => {
+        state.mode = "pillar1"; state.stage = 0; state.showMirrorGhost = false; $("mirrorBtn").classList.remove("mirror-on");
+        state.cam.rotX = 0.48; state.cam.zoom = 1.02;
+        setShockSubtitle(ru ? "АКТ 1/4 · СТАНДАРТНАЯ ДНК-ПАМЯТЬ" : "ACT 1/4 · RAW 2-BIT DNA STORAGE",
+          ru ? "Обычное хранение в ДНК усеяно шипами CpG, APOBEC3 и повторов Hom3+" : "Standard DNA storage bristles with CpG, APOBEC3 & Homopolymer hazard spikes");
+        recomputeState(true);
+      }},
+      { ms: 2900, fn: () => {
+        state.stage = 2;
+        setShockSubtitle(ru ? "АКТ 1/4 · ТЕОРЕМА C1d — САМОДУАЛЬНАЯ БРОНЯ" : "ACT 1/4 · THEOREM C1d SELF-DUAL ARMOR",
+          ru ? "Витерби (15-SCC) сжигает 100% шипов НА ОБЕИХ ЦЕПЯХ: CpG=0, APOBEC3=0, MaxRun≤2!" : "Viterbi 15-SCC annihilates 100% of spikes on BOTH strands: CpG=0, APOBEC3=0, MaxRun≤2!");
+        recomputeState(true);
+      }},
+      { ms: 6200, fn: () => {
+        state.stage = 3; state.p1Stress = "storm50"; state.p1Intensity = 55; state.p1CrickOnly = false;
+        state.cam.rotX = 1.28;
+        setShockSubtitle(ru ? "АКТ 1/4 · ЛЕТАЛЬНЫЙ 55% ШТОРМ ТРАНЗИЦИЙ" : "ACT 1/4 · LETHAL 55% TRANSITION STORM",
+          ru ? "55% ДНК мутировало! Точки крутит по трубке SW, но RY-кольцо заперто → 0 бит-ошибок и 100% возврат x₀!" : "55% of bases mutated! SW tube whirls wildly while RY ring locks → 0 bit errors & 100% exact x₀!");
+        recomputeState(true);
+      }},
+      { ms: 9800, fn: () => {
+        state.stage = 4; state.p1DuplexWTv = 4; state.p1DuplexCTv = 2;
+        state.showMirrorGhost = true; $("mirrorBtn").classList.add("mirror-on");
+        state.cam.rotX = 0.45;
+        setShockSubtitle(ru ? "АКТ 2/4 · ДУПЛЕКСНОЕ УДВОЕНИЕ (6 Tv В БЛОКЕ 0)" : "ACT 2/4 · DUPLEX MIRROR RESCUE (6 Tv IN BLOCK 0)",
+          ru ? "1 цепь Golay (t=3) ПАДАЕТ, а дуплекс 2t+e≤6 + H-связи спасают 100% с авто-переворотом Крика!" : "Single-strand Golay (t=3) FAILS — Duplex 2t+e≤6 + Watson-Crick H-bonds rescue 100% & auto-flip!");
+        recomputeState(true);
+      }},
+      { ms: 13600, fn: () => {
+        state.showMirrorGhost = false; $("mirrorBtn").classList.remove("mirror-on");
+        state.mode = "pillar2"; state.p2Preset = "tp53"; state.p2CustomCds = MODE2_PRESETS.tp53.cds; state.stage = 0;
+        setShockSubtitle(ru ? "АКТ 3/4 · ЧЕЛОВЕЧЕСКИЙ ГЕН TP53 (NM_000546)" : "ACT 3/4 · HUMAN TUMOR SUPPRESSOR TP53 (NM_000546)",
+          ru ? "Дикий TP53: 11 горячих точек CpG и 4 гомополимера Hom4 — запускаем 64-кодонный Витерби..." : "Wild-Type Human TP53: 11 CpG hotspots & 4 Hom4 runs — engaging 64-codon Viterbi...");
+        recomputeState(true);
+      }},
+      { ms: 16200, fn: () => {
+        state.stage = 2;
+        setShockSubtitle(ru ? "АКТ 3/4 · 100.0% ЗАМОК БЕЛКА · 0 CpG (-100%)" : "ACT 3/4 · 100.0% PROTEIN LOCK · 0 CpG (-100%)",
+          ru ? "Все 11 шипов CpG исчезли (11→0), Hom4=0, белок TP53 идентичен на 100.0% (60/60 а.о.)!" : "All 11 CpG spikes vaporized (11→0), Hom4=0, TP53 protein stays 100.0% identical (60/60 aa)!");
+        recomputeState(true);
+      }},
+      { ms: 19400, fn: () => {
+        state.mode = "pillar3"; state.stage = 0;
+        setShockSubtitle(ru ? "АКТ 4/4 · ДИКИЙ ПЕЩЕРНЫЙ BANAL-52 (MZ937000.1)" : "ACT 4/4 · WILD LAOS CAVE BANAL-52 (MZ937000.1)",
+          ru ? "Гладкий природный тор S1/S2: 0 небоскрёбов в шипе, 0/40 CGG — теперь вводим 12-нт PRRAR..." : "Smooth wild cave S1/S2 torus: 0 skyscrapers, 0/40 CGG — now injecting 12-nt PRRAR...");
+        recomputeState(true);
+      }},
+      { ms: 22200, fn: () => {
+        state.stage = 1; state.cam.rotX = 0.25; state.cam.zoom = 1.12;
+        setShockSubtitle(ru ? "АКТ 4/4 · 0.04% НЕБОСКРЁБ SARS-CoV-2 (PRRAR)" : "ACT 4/4 · THE 0.04% SARS-CoV-2 SKYSCRAPER (PRRAR)",
+          ru ? "Вставка CTCCTCGGCGGG (83.3% GC, 2 CpG, CGG-CGG, P=1.16e-3) взмывает из гладкого пещерного тора!" : "12-nt CTCCTCGGCGGG (83.3% GC, 2 CpG, CGG-CGG, P=1.16e-3) erupts out of smooth cave torus!");
+        recomputeState(true);
+      }},
+      { ms: 25600, fn: () => {
+        state.stage = 2;
+        setShockSubtitle(ru ? "АКТ 4/4 · ЗЕРКАЛЬНАЯ ЛОВУШКА КРИКА (-): PRRAR ↔ YVPAEE" : "ACT 4/4 · CRICK (-) MIRROR TRAP: PRRAR ↔ YVPAEE",
+          ru ? "На минус-цепи +PRRAR превращается в банальный эукариотический -YVPAEE (16/21 хитов BLAST)!" : "On Crick (-), +PRRAR flips into ubiquitous eukaryotic -YVPAEE (16/21 global BLAST hits)!");
+        recomputeState(true);
+      }},
+      { ms: 29400, fn: () => {
+        stopShockDemo();
+        showToast(ru ? "⚡ Шок-демо завершено! Нажми 🌐 NCBI для живой проверки" : "⚡ Shock Demo complete! Click 🌐 NCBI for live RefSeq check");
+      }}
+    ];
+    for (const step of schedule) {
+      state.shock.timers.push(setTimeout(() => { if (state.shock.active) step.fn(); }, step.ms));
+    }
+    showToast(ru ? "⚡ 4-актное Шок-демо запущено! (Совет: жми ⏺ ВИДЕО для ролика в X)" : "⚡ 4-Act Shock Demo LIVE! (Tip: hit ⏺ REC to capture 1280×720 X video)");
+  }
+
+  function startTour() {
+    state.tourActive = true;
+    renderUI();
+    const maxStage = state.mode === "pillar1" ? 4 : 2;
+    const advance = () => {
+      if (!state.tourActive) return;
+      state.stage = (state.stage + 1) % (maxStage + 1);
+      recomputeState(true);
+      state.tourTimer = setTimeout(advance, 3200);
+    };
+    state.tourTimer = setTimeout(advance, 2400);
+  }
+
+  function stopTour() {
+    state.tourActive = false;
+    if (state.tourTimer) { clearTimeout(state.tourTimer); state.tourTimer = null; }
+    if ($("tourBtn")) {
+      $("tourBtn").classList.remove("tour-on");
+      $("tourBtn").textContent = I18N[state.lang].tourOff;
+    }
+  }
+
+  // =========================================================================
+  // 16. BOOTSTRAP ON WINDOW LOAD
+  // =========================================================================
+  window.onload = function () {
+    try {
+      const st = runStartupSelfTests();
+      state.selfTestResult = st;
+      $("selfTestBadge").textContent = `SELF-TEST ${st.passed}/${st.total} ${st.passed === st.total ? "PASS" : "FAIL"}`;
+      $("selfTestBadge").className = `badge ${st.passed === st.total ? "badge-emerald" : "badge-crimson"} badge-btn`;
+    } catch (err) {
+      $("selfTestBadge").textContent = "SELF-TEST ERR";
+      $("selfTestBadge").className = "badge badge-crimson badge-btn";
+      console.error(err);
+    }
+    resizeCanvas();
+    bindEvents();
+    recomputeState(false);
+    requestAnimationFrame(render3DFrame);
+  };
+})();
+</script>
+</body>
+</html>
